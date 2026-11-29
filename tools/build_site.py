@@ -411,7 +411,7 @@ def press_strip(wash=False):
         img, word = PRESS_LOGO[o]
         inner = (f'<img src="{img}" alt="{o}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode(this.alt))">' if word else
                  f'<img src="{img}" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>{o}</span>')
-        tiles.append(f'<li><a class="{"word" if word else "icon"}" href="{first[o]}" target="_blank" rel="noopener" aria-label="Read the {o} coverage" data-press="{o}">{inner}</a></li>')
+        tiles.append(f'<li><a class="{"pl-word" if word else "pl-ico"}" href="{first[o]}" target="_blank" rel="noopener" aria-label="Read the {o} coverage" data-press="{o}">{inner}</a></li>')
     cls = ' wash' if wash else ''
     return f'''<section id="press" class="press{cls}" aria-label="Valeem in the news">
   <div class="wrap">
