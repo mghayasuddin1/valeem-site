@@ -223,3 +223,4 @@ details.fold[open] .fold-toggle .icon{transform:rotate(180deg)}
 .press-logos a.pl-ico img{width:32px;height:32px;border-radius:8px;flex:none}
 @media (max-width:900px){.press-logos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.press-logos{grid-template-columns:1fr 1fr}.press-logos a{height:62px;padding:10px 12px;font-size:.88rem}.press-logos li:last-child{grid-column:1/-1}}
+.press-logos a[data-press="ProPakistani"] img{filter:brightness(0)}
