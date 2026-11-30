@@ -1,7 +1,21 @@
-<!-- Google tag (Google Analytics, Valeem website) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KT2D7QNG"></script>
+<!-- Google tag (Google Analytics, Valeem website), with a bot guard.
+     Headless browsers, crawlers and the square-screen desktop bots seen in Analytics
+     (1366x1366, 1280x1280, 1024x1024, 800x600) don't load GTM, so they stop counting as visits.
+     window.VALEEM_BOT is also read by the Meta Pixel snippet. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+(function(w,d){
+  var n = w.navigator || {}, ua = n.userAgent || '', s = w.screen || {};
+  var bot = n.webdriver === true
+    || /HeadlessChrome|PhantomJS|Lighthouse|PageSpeed|GTmetrix|Pingdom|bot|crawl|spider|slurp|facebookexternalhit/i.test(ua)
+    || (s.width >= 800 && s.width === s.height)
+    || (s.width === 800 && s.height === 600);
+  w.VALEEM_BOT = !!bot;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function(){ w.dataLayer.push(arguments); };
+  w.gtag('js', new Date());
+  if (bot) return;
+  var j = d.createElement('script'); j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KT2D7QNG';
+  (d.head || d.documentElement).appendChild(j);
+})(window, document);
 </script>

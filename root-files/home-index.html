@@ -4,15 +4,30 @@
 <!-- valeem.com homepage (public_html/index.html). Built from new-home/index.html. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google tag (Google Analytics, Valeem website) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KT2D7QNG"></script>
+<!-- Google tag (Google Analytics, Valeem website), with a bot guard.
+     Headless browsers, crawlers and the square-screen desktop bots seen in Analytics
+     (1366x1366, 1280x1280, 1024x1024, 800x600) don't load GTM, so they stop counting as visits.
+     window.VALEEM_BOT is also read by the Meta Pixel snippet. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+(function(w,d){
+  var n = w.navigator || {}, ua = n.userAgent || '', s = w.screen || {};
+  var bot = n.webdriver === true
+    || /HeadlessChrome|PhantomJS|Lighthouse|PageSpeed|GTmetrix|Pingdom|bot|crawl|spider|slurp|facebookexternalhit/i.test(ua)
+    || (s.width >= 800 && s.width === s.height)
+    || (s.width === 800 && s.height === 600);
+  w.VALEEM_BOT = !!bot;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function(){ w.dataLayer.push(arguments); };
+  w.gtag('js', new Date());
+  if (bot) return;
+  var j = d.createElement('script'); j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KT2D7QNG';
+  (d.head || d.documentElement).appendChild(j);
+})(window, document);
 </script>
 <!-- Meta Pixels: Valeem Pixel + ERC Ad Account's Pixel (ads run from the ERC ad account) -->
 <script>
+if (window.VALEEM_BOT) { window.fbq = function(){}; } else
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','764437094106319');
 fbq('init','1415742608629210');
