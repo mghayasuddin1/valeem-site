@@ -69,9 +69,16 @@ def head(title, desc, canonical, og_title, og_desc, og_img, jsonld, preload='', 
          open(T + 'gtag.html').read(), open(T + 'pixel.html').read(),
          f'<title>{title}</title>', f'<meta name="description" content="{esc(desc)}">', f'<link rel="canonical" href="{canonical}">']
     if noindex: s.append('<meta name="robots" content="noindex, follow"><!-- REMOVE this robots line when this page becomes the real homepage -->')
+    # share image: one 1200x630 JPG per programme (WhatsApp/Facebook ignore webp); served from valeem.com
+    _path = canonical.split('valeem.com', 1)[-1]
+    if _path.startswith(('/online-tuition', '/in-the-news')): og_img = '/online-tuition/images/share.jpg'
+    elif _path.startswith('/skills-courses'): og_img = '/skills-courses/images/share.jpg'
+    elif _path.startswith('/homeschool-pathways'): og_img = '/homeschool-pathways/images/share.jpg'
+    else: og_img = '/new-home/images/share.jpg'
+    og_img = 'https://valeem.com' + og_img + '?v=2'
     s += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Valeem">',
           f'<meta property="og:title" content="{esc(og_title)}">', f'<meta property="og:description" content="{esc(og_desc)}">',
-          f'<meta property="og:url" content="{canonical}">', f'<meta property="og:image" content="{og_img}">',
+          f'<meta property="og:url" content="{canonical}">', f'<meta property="og:image" content="{og_img}">', f'<meta property="og:image:secure_url" content="{og_img}">', '<meta property="og:image:type" content="image/jpeg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', f'<meta name="twitter:image" content="{og_img}">',
           '<meta name="twitter:card" content="summary_large_image">', preload,
           '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
           '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">',
