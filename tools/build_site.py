@@ -142,8 +142,11 @@ def sticky(label='Book a Free Demo'):
 def page(head_html, body_attrs, active, main, cta='Book a Free Demo', sticky_label='Book a Free Demo', folds=()):
     if folds: main = fold_sections(main, folds)
     main = live_wording(main)
-    return (head_html + f'<body{body_attrs}>\n\n' + ICONS + '\n\n' + header(active, cta) + '\n<main id="top">\n' + main +
+    body = (f'<body{body_attrs}>\n\n' + ICONS + '\n\n' + header(active, cta) + '\n<main id="top">\n' + main +
             '\n</main>\n\n' + FOOTER + '\n' + sticky(sticky_label) + '\n' + SCRIPT + '\n</body>\n</html>\n')
+    # internal links stay on whichever host the visitor used (valeem.com or www.valeem.com)
+    body = body.replace('href="https://www.valeem.com/', 'href="/')
+    return head_html + body
 
 # ---------- shared sections ----------
 CHECKS = [('i-file', 'Application', 'Teachers apply and share their subjects, levels and teaching background.'),
