@@ -62,6 +62,8 @@ js = js.replace("  /* Programme preselect", r'''  /* Location: the visitor's tim
   /* Programme preselect''')
 assert "if($('#leadForm'))" in js and 'infinity_form_view' in js and 'LEAD + ' in js and "if(document.getElementById('slides'))" in js and 'if(strip){' in js and 'resolvedOptions' in js
 SCRIPT = js
+# Website chat bot (files live in public_html/chat/ on the server, not in this repo)
+CHAT = '<script src="/chat/valeem-chat.js" data-color="#502380" defer></script>'
 
 # ---------- shared parts ----------
 def head(title, desc, canonical, og_title, og_desc, og_img, jsonld, preload='', noindex=False):
@@ -150,7 +152,7 @@ def page(head_html, body_attrs, active, main, cta='Book a Free Demo', sticky_lab
     if folds: main = fold_sections(main, folds)
     main = live_wording(main)
     body = (f'<body{body_attrs}>\n\n' + ICONS + '\n\n' + header(active, cta) + '\n<main id="top">\n' + main +
-            '\n</main>\n\n' + FOOTER + '\n' + sticky(sticky_label) + '\n' + SCRIPT + '\n</body>\n</html>\n')
+            '\n</main>\n\n' + FOOTER + '\n' + sticky(sticky_label) + '\n' + SCRIPT + '\n' + CHAT + '\n</body>\n</html>\n')
     # internal links stay on whichever host the visitor used (valeem.com or www.valeem.com)
     body = body.replace('href="https://www.valeem.com/', 'href="/')
     return head_html + body

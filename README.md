@@ -23,6 +23,12 @@ Standalone pages for valeem.com that live alongside the Moodle site.
 
 `new-home/` carries a `noindex` tag while it is a draft. Remove that line when it becomes the real homepage.
 
+## Website chat bot
+
+Every page loads `/chat/valeem-chat.js` (added in `page()` in `tools/build_site.py`, and by hand in `homeschool-pathways/index.html` and `root-files/home-index.html`).
+The chat files and its PHP backend live on the server only, in `public_html/chat/` and `/home/wwwvalee/valeem_chat_private/` (settings and lead database). They are not in this repository, and `.cpanel.yml` never touches them.
+Hot leads are emailed to contact@valeem.com; unhandled leads escalate to ghayas@valeem.com after 4 hours.
+
 ## Forms
 
 Both pages post to the same Apps Script web app, which writes to the "Enquiries" tab of the
