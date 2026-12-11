@@ -58,7 +58,7 @@ def faq_html(q, a, link):
 
 
 def city_section(c):
-    subs = ''.join(f'<li><a href="/online-tuition/{s}/">{html.escape(t)}</a></li>' for t, s in SUBJECTS)
+    subs = ' · '.join(f'<a href="/online-tuition/{s}/">{html.escape(t)}</a>' for t, s in SUBJECTS)
     return f'''<section id="city" class="wash">
   <div class="wrap">
     <div class="head">
@@ -68,11 +68,10 @@ def city_section(c):
     <ul class="ticks" style="grid-template-columns:1fr">
       <li><svg class="icon"><use href="#i-check"/></svg>A teacher matched to your child's board (Cambridge or Pearson Edexcel) and syllabus code, the same teacher every week.</li>
       <li><svg class="icon"><use href="#i-check"/></svg>Classes at home in Saudi time, after school on Sunday to Thursday or at the weekend, so there is no evening drive to a tuition centre.</li>
-      <li><svg class="icon"><use href="#i-check"/></svg>Sitting exams privately? {html.escape(c["bc_line"])} <a href="{SA}private-candidate-guide/">Read our private candidate guide</a> or the <a href="{BC}" rel="noopener">British Council's page</a>.</li>
+      <li><svg class="icon"><use href="#i-check"/></svg><span>Sitting exams privately? {html.escape(c["bc_line"])} <a href="{SA}private-candidate-guide/">Read our private candidate guide</a> or the <a href="{BC}" rel="noopener">British Council's page</a>.</span></li>
       <li><svg class="icon"><use href="#i-check"/></svg>A free live demo class first, then a monthly plan built around your child's subjects and week.</li>
     </ul>
-    <p class="note" style="margin-top:16px">Popular subjects with students in {html.escape(c["name"])}:</p>
-    <ul class="places">{subs}</ul>
+    <p class="note" style="margin-top:16px;line-height:1.9">Popular subjects with students in {html.escape(c["name"])}: {subs}</p>
     <div class="cta-row" style="margin-top:16px"><a class="btn btn-primary" href="#demo" data-cta="city">Book a Free Demo</a><a class="btn btn-ghost" data-wa="city" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
   </div>
 </section>
