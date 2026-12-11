@@ -63,7 +63,7 @@ js = js.replace("  /* Programme preselect", r'''  /* Location: the visitor's tim
 assert "if($('#leadForm'))" in js and 'infinity_form_view' in js and 'LEAD + ' in js and "if(document.getElementById('slides'))" in js and 'if(strip){' in js and 'resolvedOptions' in js
 SCRIPT = js
 # Website chat bot (files live in public_html/chat/ on the server, not in this repo)
-CHAT = '<script src="/chat/valeem-chat.js?v=2" data-color="#502380" defer></script>'
+CHAT = '<script src="/chat/valeem-chat.js?v=3" data-color="#502380" defer></script>'
 
 # ---------- shared parts ----------
 def head(title, desc, canonical, og_title, og_desc, og_img, jsonld, preload='', noindex=False):
