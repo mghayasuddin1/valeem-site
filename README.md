@@ -6,7 +6,7 @@ Standalone pages for valeem.com that live alongside the Moodle site.
 | --- | --- | --- |
 | `homeschool-pathways/` | https://www.valeem.com/homeschool-pathways/ | Live, under internal review |
 | `new-home/` | https://www.valeem.com/new-home/ | Draft of the new homepage, for internal review |
-| `online-tuition-saudi-arabia/` | https://www.valeem.com/online-tuition-saudi-arabia/ | Saudi Arabia page; price guidance pending |
+| `online-tuition-saudi-arabia/` | https://www.valeem.com/online-tuition-saudi-arabia/ | Saudi Arabia page; price guidance pending. City pages in `riyadh/`, `jeddah/`, `dammam-khobar/` are built from it by `tools/build_city_pages.py` |
 | `online-tuition-uae/` | https://www.valeem.com/online-tuition-uae/ | UAE page; price guidance pending |
 | `online-tuition/` | https://www.valeem.com/online-tuition/ | Online Tuition category page |
 | `skills-courses/` | https://www.valeem.com/skills-courses/ | Skills & Courses category page |

@@ -139,7 +139,9 @@ for cc, c in COUNTRIES.items():
     service = {"@context": "https://schema.org", "@type": "Service", "name": f"Online tuition in {c['the']}", "serviceType": "Online tutoring",
                "description": f"Live one-to-one online tuition for IGCSE, O Level and A Level for families in {c['the']}, in {c['short']}.",
                "url": url, "provider": ORG, "areaServed": {"@type": "Country", "name": 'Saudi Arabia' if cc == 'SA' else 'United Arab Emirates'}}
-    cities = ''.join(f'<li>{x}</li>' for x in c['cities'])
+    CITY_LINKS = {'Riyadh': '/online-tuition-saudi-arabia/riyadh/', 'Jeddah': '/online-tuition-saudi-arabia/jeddah/',
+                  'Dammam': '/online-tuition-saudi-arabia/dammam-khobar/', 'Al Khobar': '/online-tuition-saudi-arabia/dammam-khobar/'}
+    cities = ''.join((f'<li><a href="{CITY_LINKS[x]}">{x}</a></li>' if x in CITY_LINKS else f'<li>{x}</li>') for x in c['cities'])
     guide = f'''
 <section id="private-candidates">
   <div class="wrap feat rev">
