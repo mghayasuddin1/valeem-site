@@ -17,9 +17,9 @@
 - Homeschool Pathways: a structured online academic programme for homeschooled children,
   with three stages (Explorers ages 7-9, Innovators ages 10-12, Scholars ages 13-14) and
   guidance towards O Level, IGCSE and A Level. Valeem is not a Cambridge school or examination centre.
-  Homeschool fees (PKR): enrolment 9,500 for all stages; monthly 11,000 (Explorers), 12,500 (Innovators),
-  14,000 (Scholars); 10% sibling discount on monthly fees. Same fees for families outside Pakistan.
   Live online classes in small batches of 12-15 students. Page: https://www.valeem.com/homeschool-pathways/
+  Fees are not listed here because they change. For current Homeschool Pathways fees, see
+  https://www.valeem.com/homeschool-pathways/ or ask a Valeem counsellor (contact@valeem.com, WhatsApp +92 332 2636574).
 
 ## How teachers are selected
 Every Valeem teacher passes four checks:
@@ -75,4 +75,3 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 - A Level Chemistry (9701): https://www.valeem.com/online-tuition/a-level-chemistry-9701/
 - A Level Biology (9700): https://www.valeem.com/online-tuition/a-level-biology-9700/
 - A Level Economics (9708): https://www.valeem.com/online-tuition/a-level-economics-9708/
-- Blog: https://www.valeem.com/blog/
