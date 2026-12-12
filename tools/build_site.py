@@ -77,7 +77,7 @@ def head(title, desc, canonical, og_title, og_desc, og_img, jsonld, preload='', 
     elif _path.startswith('/skills-courses'): og_img = '/skills-courses/images/share.jpg'
     elif _path.startswith('/homeschool-pathways'): og_img = '/homeschool-pathways/images/share.jpg'
     else: og_img = '/new-home/images/share.jpg'
-    og_img = 'https://valeem.com' + og_img + '?v=2'
+    og_img = 'https://www.valeem.com' + og_img + '?v=2'
     s += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Valeem">',
           f'<meta property="og:title" content="{esc(og_title)}">', f'<meta property="og:description" content="{esc(og_desc)}">',
           f'<meta property="og:url" content="{canonical}">', f'<meta property="og:image" content="{og_img}">', f'<meta property="og:image:secure_url" content="{og_img}">', '<meta property="og:image:type" content="image/jpeg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', f'<meta name="twitter:image" content="{og_img}">',
@@ -90,7 +90,7 @@ def head(title, desc, canonical, og_title, og_desc, og_img, jsonld, preload='', 
 
 NAV = [('Home', B + '/', 'home'), ('Online Tuition', B + '/online-tuition/', 'tuition'), ('Skills &amp; Courses', B + '/skills-courses/', 'skills'),
        ('Homeschool Pathways', B + '/homeschool-pathways/', 'homeschool'), ('Teach With Us', B + '/teach-at-valeem/', 'teach'),
-       ('About Us', B + '/mod/page/view.php?id=2', 'about'), ('Contact', '#contact', 'contact'), ('Log In', B + '/login/index.php', 'login')]
+       ('About Us', B + '/about/', 'about'), ('Contact', '#contact', 'contact'), ('Log In', B + '/login/index.php', 'login')]
 def header(active, cta='Book a Free Demo', cta_href='#demo', home_href=B + '/'):
     links = '\n'.join(f'      <a href="{h}"' + (' aria-current="page"' if k == active else '') + f'>{t}</a>' for t, h, k in NAV)
     return f'''<header class="site-header">
@@ -122,7 +122,7 @@ FOOTER = f'''<footer>
         <li><a href="{B}/online-tuition-uae/">Tuition in the UAE</a></li>
       </ul></div>
       <div><h4>Valeem</h4><ul>
-        <li><a href="{B}/mod/page/view.php?id=2">About us</a></li>
+        <li><a href="{B}/about/">About us</a></li>
         <li><a href="{B}/teach-at-valeem/">Teach with Valeem</a></li>
         <li><a href="{B}/in-the-news/">Valeem in the news</a></li>
         <li><a href="{B}/blog/">Blog</a></li>
@@ -133,7 +133,7 @@ FOOTER = f'''<footer>
       <div><h4>Contact</h4><ul>
         <li><a href="mailto:contact@valeem.com">contact@valeem.com</a></li>
         <li><a href="tel:+923322636574">+92 332 2636574</a></li>
-        <li><a data-wa="footer" href="#" target="_blank" rel="noopener">WhatsApp us</a></li>
+        <li><a data-wa="footer" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener">WhatsApp us</a></li>
         <li><a href="https://www.facebook.com/studyatvaleem" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/valeemonline" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@ValeemOnline" rel="noopener">YouTube</a> · <a href="https://www.linkedin.com/company/valeem-online" rel="noopener">LinkedIn</a></li>
       </ul></div>
     </div>
@@ -144,7 +144,7 @@ FOOTER = f'''<footer>
 def sticky(label='Book a Free Demo'):
     return f'''<div class="sticky" id="sticky">
   <a class="btn btn-primary" href="#demo" data-cta="sticky">{label}</a>
-  <a class="btn wa" data-wa="sticky" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="icon"><use href="#i-wa"/></svg></a>
+  <a class="btn wa" data-wa="sticky" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="icon"><use href="#i-wa"/></svg></a>
 </div>
 '''
 
@@ -260,7 +260,7 @@ def form_section(options, kicker='Contact us', title='Book a Free Demo Class.', 
                    thanks_h="Thank you. We've received your request.", thanks_p='A Valeem counsellor will contact you shortly to understand what you need and arrange a free demo.')
     side = '' if teacher else f'''
       <ul class="contact-list">
-        <li><a data-wa="contact" href="#" target="_blank" rel="noopener"><span class="badge"><svg class="icon"><use href="#i-wa"/></svg></span>WhatsApp +92 332 2636574</a></li>
+        <li><a data-wa="contact" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><span class="badge"><svg class="icon"><use href="#i-wa"/></svg></span>WhatsApp +92 332 2636574</a></li>
         <li><a href="mailto:contact@valeem.com"><span class="badge"><svg class="icon"><use href="#i-mail"/></svg></span>contact@valeem.com</a></li>
         <li><a href="tel:+923322636574"><span class="badge"><svg class="icon"><use href="#i-phone"/></svg></span>Call +92 332 2636574</a></li>
       </ul>'''
@@ -276,7 +276,7 @@ def form_section(options, kicker='Contact us', title='Book a Free Demo Class.', 
         kind = 'teacher' if teacher else 'student'
         card = f'''    <div class="form-card embed" id="demo">
       <iframe data-infinity="{kind}" src="https://app.startinfinity.com/form/{fid}" title="{esc(form_title)}" loading="lazy" class="inf inf-{kind}"></iframe>
-      <p class="form-alt">Form not loading? <a href="https://app.startinfinity.com/form/{fid}" target="_blank" rel="noopener" data-cta="infinity-open">Open it in a new tab</a> or <a data-wa="form" href="#" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+      <p class="form-alt">Form not loading? <a href="https://app.startinfinity.com/form/{fid}" target="_blank" rel="noopener" data-cta="infinity-open">Open it in a new tab</a> or <a data-wa="form" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener">WhatsApp us</a>.</p>
     </div>'''
         return f'''<section id="start"{' class="wash"' if wash else ''}>
   <div class="wrap start-grid" id="contact">
@@ -328,13 +328,13 @@ def form_section(options, kicker='Contact us', title='Book a Free Demo Class.', 
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <button class="btn btn-primary" type="submit" id="submitBtn">{submit}</button>
         <div class="form-msg" id="formMsg" role="alert" hidden></div>
-        <p class="form-alt">Prefer to talk now? <a data-wa="form" href="#" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
+        <p class="form-alt">Prefer to talk now? <a data-wa="form" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
       </form>
       <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
         <span class="tick"><svg class="icon" style="width:32px;height:32px"><use href="#i-check"/></svg></span>
         <h3>{lab['thanks_h']}</h3>
         <p>{lab['thanks_p']}</p>
-        <a class="btn btn-ghost" data-wa="thanks" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Message us on WhatsApp</a>
+        <a class="btn btn-ghost" data-wa="thanks" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Message us on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -502,7 +502,7 @@ def page_hero(crumb, kicker, h1, lede, ctas, pills, img, alt):
   </div>
 </section>
 '''
-WA_BTN = '<a class="btn btn-ghost" data-wa="hero" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a>'
+WA_BTN = '<a class="btn btn-ghost" data-wa="hero" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a>'
 
 # =====================================================================
 # HOMEPAGE
@@ -521,7 +521,7 @@ rep('''      <a class="btn btn-accent" href="#demo" data-cta="tuition" data-prog
 rep('<!-- 6. ABOUT -->', vet_section(title='Every Valeem Teacher Passes Four Checks.') + '\n<!-- 6. ABOUT -->')
 rep('<figure class="photo"><img src="images/g3.webp" alt="Two students working through a coding exercise together" width="747" height="560" loading="lazy" style="object-position:50% 40%"></figure>',
     '<figure class="photo"><img src="images/skills.webp" alt="Two boys working through a coding exercise on a laptop" width="900" height="945" loading="lazy"></figure>')
-rep('''        <a class="btn btn-ghost" data-wa="skills" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a>''',
+rep('''        <a class="btn btn-ghost" data-wa="skills" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a>''',
     f'''        <a class="btn btn-ghost" href="{B}/skills-courses/">See All Courses</a>''')
 rep('with our largest community of families in the Middle East.', 'and 70% of our families live in the Middle East, most of them in Saudi Arabia.')
 rep('<figure class="photo"><img src="images/g3.webp" alt="Two students working together on a laptop" width="747" height="560" loading="lazy"></figure>',
@@ -556,7 +556,7 @@ home_faq = [
  ("General", [
   ("What is Valeem?", "Valeem is an online education company, teaching live since 2019. It offers Online Tuition for IGCSE, O Level and A Level, Skills & Courses such as coding, IELTS, English and Quran, and Homeschool Pathways for homeschooled children aged 7 to 14. Over 650 vetted educators teach students in more than 14 countries."),
   ("Do you teach students in Saudi Arabia and the Gulf?", "Yes. About 70% of our families live in the Middle East, most of them in Saudi Arabia. Classes are scheduled after school, in your time zone."),
-  ("How are Valeem teachers selected?", "Every teacher passes four checks: an application, proof of subject expertise (an A or B grade in the subject, or a relevant degree such as an MSc or PhD), an interview on subject depth and communication, and onboarding and training before they teach."),
+  ("How are Valeem teachers selected?", "Every teacher passes four checks: an application, proof of subject expertise (an A or B grade in the subject, or a relevant degree such as a BSc, MSc or PhD), an interview on subject depth and communication, and onboarding and training before they teach."),
  ]),
  ("Online Tuition", [
   ("Which levels does Valeem teach?", "One-to-one live tuition for IGCSE, O Level and A Level students, usually from Grade 8 upwards. We also support younger students from Grade 5 with English, Maths and homework."),
@@ -622,7 +622,7 @@ tq = [
   ("How do we pay?", "We send a monthly invoice and the plan renews each month. Many families pay from a Saudi or Pakistani bank account."),
   ("What time are classes for families in Saudi Arabia?", "Classes are scheduled after school in Saudi time (AST, UTC+3), at times that suit your child.", ("Saudi time", B + "/online-tuition-saudi-arabia/")),
   ("Can my child try a class first?", "Yes. The first class is a free live demo at your time. If the teacher isn't the right fit later, we arrange another."),
-  ("How are teachers selected?", "Every teacher passes four checks: an application, proof of subject expertise (an A or B grade, or a relevant degree such as an MSc or PhD), an interview on subject depth and communication, and onboarding and training."),
+  ("How are teachers selected?", "Every teacher passes four checks: an application, proof of subject expertise (an A or B grade, or a relevant degree such as a BSc, MSc or PhD), an interview on subject depth and communication, and onboarding and training."),
  ])]
 fs, ld = faq(tq, title='Online Tuition: Your Questions Answered.')
 service = {"@context": "https://schema.org", "@type": "Service", "name": "Online Tuition for IGCSE, O Level and A Level", "serviceType": "Online tutoring",

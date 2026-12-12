@@ -22,6 +22,8 @@ deployment:
     - /bin/mkdir -p $DEPLOYPATH/in-the-news
     - /bin/cp -R teach-at-valeem/. $DEPLOYPATH/teach-at-valeem/
     - /bin/cp -R in-the-news/. $DEPLOYPATH/in-the-news/
+    - /bin/mkdir -p $DEPLOYPATH/about
+    - /bin/cp -R about/. $DEPLOYPATH/about/
     - /bin/cp root-files/home-index.html $DEPLOYPATH/index.html
     - /bin/cp root-files/htaccess $DEPLOYPATH/.htaccess
     - /bin/cp root-files/llms.txt $DEPLOYPATH/llms.txt

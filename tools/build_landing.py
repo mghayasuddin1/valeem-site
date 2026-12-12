@@ -351,3 +351,103 @@ h = head('Valeem in the News | Press Coverage and Recognition', 'Press coverage 
          url, 'Valeem in the News', 'Funding, LEAP 2023 and IBA Karachi: what has been written about Valeem.', url + 'images/share.jpg', [coll, crumbs_ld('Valeem in the news', url)])
 write(f'{R}/in-the-news/index.html', page(h, ' data-lead="PRESS PAGE"', '', main))
 print('built', len(SUBJECTS), 'subject pages, 2 country pages, 1 guide, press page')
+
+# =====================================================================
+# ABOUT  /about/
+# =====================================================================
+url = f'{B}/about/'
+FOUNDERS = [
+  ('Muhammad Ghayas Uddin', 'Co-Founder', 'An MBA from IBA Karachi who has taught since 2010. He is a visiting university lecturer and trainer, and leads Valeem’s growth and its work with schools.', 'https://www.linkedin.com/in/mghayas'),
+  ('Ali Rehan', 'Co-Founder', 'Co-founded Valeem in 2018 to make good teachers reachable from any home, in any country.', ''),
+  ('Muhammad Shoaib Jamil', 'Co-Founder and Chief Technology Officer', 'Leads Valeem’s technology, including the learning platform that teachers, students and parents use every day.', ''),
+]
+TEAM = [
+  ('Anisa Saba Abbasi', 'Programme Head, Homeschool Pathways', 'Leads the Homeschool Pathways programme and its academic planning.'),
+  ('Mariam Bashir', 'Academic Counsellor', 'Guides parents from the first message to the free demo and the right teacher.'),
+  ('Qarba Shariq', 'Academic Counsellor', 'Works with parents on subjects, schedules and progress.'),
+  ('Bilal', 'Teacher Coordination', 'Recruits, onboards and coordinates Valeem’s teachers.'),
+  ('Faizan', 'Technology', 'Keeps the learning platform and classes running smoothly.'),
+  ('Urooj Siddiqui', 'Marketing', 'Looks after Valeem’s content and how families find us.'),
+]
+def _ini(n): 
+    p = n.split(); return (p[0][0] + (p[1][0] if len(p) > 1 else '')).upper()
+fcards = '\n'.join(f'      <article class="card person"><span class="ini" aria-hidden="true">{_ini(n)}</span><h3>{n}</h3><p class="role">{r}</p><p>{b}</p>' + (f'<a class="more" href="{l}" target="_blank" rel="noopener">LinkedIn profile</a>' if l else '') + '</article>' for n, r, b, l in FOUNDERS)
+tcards = '\n'.join(f'      <article class="card person"><span class="ini" aria-hidden="true">{_ini(n)}</span><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></article>' for n, r, b in TEAM)
+FACTS = [
+  ('What Valeem is', 'An online education company that teaches live, one-to-one and in small groups.'),
+  ('Founded', 'Late 2018 in Karachi, Pakistan. Teaching live online since 2019.'),
+  ('Programmes', f'<a href="{B}/online-tuition/">Online Tuition</a> for IGCSE, O Level and A Level, <a href="{B}/skills-courses/">Skills &amp; Courses</a>, and <a href="{B}/homeschool-pathways/">Homeschool Pathways</a>.'),
+  ('Teachers', '650+ vetted educators. Each one passes four checks before teaching.'),
+  ('Students', 'Families in 14+ countries. About 70% live in the Middle East and about half are in Saudi Arabia. Most are Pakistani families living abroad; the rest are in Pakistan.'),
+  ('How classes run', 'Live online, at the family’s local time, with a free demo class first.'),
+  ('Fees', 'A monthly plan based on level, classes per week and class length. A counsellor shares it after the free demo.'),
+  ('Company', 'Valeem is operated by E-Resource Center (Pvt) Ltd, Pakistan.'),
+  ('Contact', '<a href="mailto:contact@valeem.com">contact@valeem.com</a>, phone and WhatsApp +92 332 2636574.'),
+]
+frows = '\n'.join(f'      <div class="fact"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in FACTS)
+main = page_hero('About Valeem', 'About us', 'Good Teachers, <em>Reachable From Any Home.</em>',
+    'Valeem is an online education company from Karachi. Since 2019 our 650+ vetted teachers have taught students in 14+ countries, live and one-to-one. Most of our families are Pakistanis living in Saudi Arabia and the Gulf.',
+    '<a class="btn btn-primary" href="#demo" data-cta="hero">Book a Free Demo</a>' + WA_BTN,
+    [('i-users', '650+ educators'), ('i-globe', '14+ countries'), ('i-award', 'Teaching since 2019')], 'about.webp',
+    'A Valeem teacher and student in a live online class') + f'''
+<section id="story">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Our story</p>
+      <h2>Why We Started Valeem.</h2>
+      <p class="lede">Three co-founders started Valeem in late 2018 with one idea: a child’s teacher should not depend on the city the family lives in. A Pakistani family in Riyadh, Jeddah or Dubai should be able to reach the same strong O Level and A Level teachers as a family in Karachi.</p>
+      <p class="lede">Today Valeem teaches IGCSE, O Level and A Level subjects, skills such as coding and IELTS, and a full Homeschool Pathways programme. Every family starts with a free demo class and a counsellor who stays with them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="founders" class="wash">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Founders</p>
+      <h2>The People Who Started Valeem.</h2>
+    </div>
+    <div class="cards">
+{fcards}
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Our team</p>
+      <h2>The People You Will Talk To.</h2>
+      <p class="lede">Counsellors, coordinators and specialists who work with parents, students and teachers every day.</p>
+    </div>
+    <div class="cards">
+{tcards}
+    </div>
+  </div>
+</section>
+
+<section id="facts" class="wash">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Valeem at a glance</p>
+      <h2>Key Facts About Valeem.</h2>
+    </div>
+    <dl class="facts">
+{frows}
+    </dl>
+  </div>
+</section>
+
+''' + vet_section() + press_strip() + testimonials(wash=True) + form_section([], title='Book a Free Demo Class.', lede='Tell us what your child needs. A counsellor will call you to arrange a free demo at your time.', form_title='Register for a free trial lesson')
+org_full = {"@context": "https://schema.org", "@type": "EducationalOrganization", "@id": B + "/#org", "name": "Valeem", "legalName": "E-Resource Center (Pvt) Ltd", "url": B + "/",
+  "foundingDate": "2018", "foundingLocation": {"@type": "Place", "name": "Karachi, Pakistan"}, "email": "contact@valeem.com", "telephone": "+923322636574",
+  "numberOfEmployees": {"@type": "QuantitativeValue", "value": 16},
+  "founder": [{"@type": "Person", "name": n, "jobTitle": r, **({"sameAs": [l]} if l else {})} for n, r, b, l in FOUNDERS],
+  "employee": [{"@type": "Person", "name": n, "jobTitle": r} for n, r, b in TEAM if ' ' in n],
+  "sameAs": ["https://www.facebook.com/studyatvaleem", "https://www.instagram.com/valeemonline", "https://www.youtube.com/@ValeemOnline", "https://www.linkedin.com/company/valeem-online/"]}
+aboutpg = {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Valeem", "url": url, "mainEntity": {"@id": B + "/#org"}}
+h = head('About Valeem | Founders, Team and Key Facts', 'Valeem is an online education company from Karachi: 650+ vetted teachers, students in 14+ countries, live one-to-one classes since 2019. Meet the founders and team.',
+         url, 'About Valeem', 'The founders, the team and the key facts about Valeem.', B + '/new-home/images/share.jpg', [org_full, aboutpg, crumbs_ld('About Valeem', url)])
+h = h.replace('</style>', '.person .ini{width:52px;height:52px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:700 1.05rem/1 var(--display)}.person .role{color:var(--plum-deep);font-weight:600;font-size:.95rem}.facts{margin:24px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}.fact{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}.fact dt{font-weight:700;color:var(--plum-deep)}.fact dd{margin:0;color:var(--muted)}@media (max-width:600px){.fact{grid-template-columns:1fr;gap:4px}}</style>', 1)
+write(f'{R}/about/index.html', absimg(page(h, ' data-lead="ABOUT PAGE"', 'about', main), 'new-home'))
+print('built about page')

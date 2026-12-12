@@ -101,7 +101,7 @@ def city_section(c, k):
       <li><svg class="icon"><use href="#i-check"/></svg>A free live demo class first, then a monthly plan built around your child's subjects and week.</li>
     </ul>
     <p class="note" style="margin-top:16px;line-height:1.9">Popular subjects with students in {n}: {subs}</p>
-    <div class="cta-row" style="margin-top:16px"><a class="btn btn-primary" href="#demo" data-cta="city">Book a Free Demo</a><a class="btn btn-ghost" data-wa="city" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
+    <div class="cta-row" style="margin-top:16px"><a class="btn btn-primary" href="#demo" data-cta="city">Book a Free Demo</a><a class="btn btn-ghost" data-wa="city" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
   </div>
 </section>
 

@@ -4,7 +4,7 @@
 > Online Tuition (one-to-one live classes for IGCSE, O Level and A Level, plus support from Grade 5),
 > Skills & Courses (coding, IELTS, English, languages and Quran) and Homeschool Pathways.
 > Valeem has 650+ vetted educators and students in 14+ countries. About 70% of its families live in
-> the Middle East, most of them in Saudi Arabia; many are Pakistani families living in the Gulf.
+> the Middle East, about half of all families are in Saudi Arabia; most are Pakistani families living abroad.
 
 ## Programmes
 - Online Tuition: one-to-one live online classes for IGCSE, O Level and A Level (usually Grade 8 upwards),
@@ -43,6 +43,11 @@ after a free demo class. Many families pay from a Saudi or Pakistani bank accoun
 ## Where we teach
 Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwait, Bahrain, Oman and Pakistan.
 
+## People
+- Founders: Muhammad Ghayas Uddin (Co-Founder), Ali Rehan (Co-Founder) and Muhammad Shoaib Jamil (Co-Founder and Chief Technology Officer). Valeem was founded in late 2018 in Karachi, Pakistan.
+- Homeschool Pathways is led by Anisa Saba Abbasi, Programme Head.
+- About Valeem, with founders, team and key facts: https://www.valeem.com/about/
+
 ## Contact
 - Email: contact@valeem.com
 - Phone and WhatsApp: +92 332 2636574
@@ -50,6 +55,7 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 
 ## Key pages
 - Home: https://www.valeem.com/
+- About Valeem: https://www.valeem.com/about/
 - Online Tuition: https://www.valeem.com/online-tuition/
 - Skills & Courses: https://www.valeem.com/skills-courses/
 - Homeschool Pathways: https://www.valeem.com/homeschool-pathways/
