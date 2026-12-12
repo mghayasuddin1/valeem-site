@@ -357,9 +357,9 @@ print('built', len(SUBJECTS), 'subject pages, 2 country pages, 1 guide, press pa
 # =====================================================================
 url = f'{B}/about/'
 FOUNDERS = [
-  ('Muhammad Ghayas Uddin', 'Co-Founder', 'An MBA from IBA Karachi who has taught since 2010. He is a visiting university lecturer and trainer, and leads Valeem’s growth and its work with schools.', 'https://www.linkedin.com/in/mghayas'),
-  ('Ali Rehan', 'Co-Founder', 'Co-founded Valeem in 2018 to make good teachers reachable from any home, in any country.', ''),
-  ('Muhammad Shoaib Jamil', 'Co-Founder and Chief Technology Officer', 'Leads Valeem’s technology, including the learning platform that teachers, students and parents use every day.', ''),
+  ('Ali Rehan', 'Co-Founder and Chief Executive Officer', 'Holds a BBA and an MBA from IBA Karachi and has seven years of teaching experience. He has set up and run online campuses for more than 30,000 students for partner institutions.', '', 'ali-rehan'),
+  ('Muhammad Ghayas Uddin', 'Co-Founder', 'Holds a BBA and an MBA from IBA Karachi and has taught since 2010, including as a visiting university lecturer. Before Valeem he was National Sales Manager at Philips and led marketing communications at Dawlance.', 'https://www.linkedin.com/in/mghayas', 'ghayas-uddin'),
+  ('Muhammad Shoaib Jamil', 'Co-Founder and Chief Technology Officer', 'Has spent 17 years building software and setting up engineering teams in the UK, the UAE and Pakistan. He holds an MS in Software Engineering from SZABIST and a BCIT from NED University.', '', 'shoaib-jamil'),
 ]
 TEAM = [
   ('Anisa Saba Abbasi', 'Programme Head, Homeschool Pathways', 'Leads the Homeschool Pathways programme and its academic planning.'),
@@ -371,7 +371,7 @@ TEAM = [
 ]
 def _ini(n): 
     p = n.split(); return (p[0][0] + (p[1][0] if len(p) > 1 else '')).upper()
-fcards = '\n'.join(f'      <article class="card person"><span class="ini" aria-hidden="true">{_ini(n)}</span><h3>{n}</h3><p class="role">{r}</p><p>{b}</p>' + (f'<a class="more" href="{l}" target="_blank" rel="noopener">LinkedIn profile</a>' if l else '') + '</article>' for n, r, b, l in FOUNDERS)
+fcards = '\n'.join(f'      <article class="card person"><img class="face" src="/about/images/{p}.webp" alt="{n}, {r} of Valeem" width="480" height="480" loading="lazy"><h3>{n}</h3><p class="role">{r}</p><p>{b}</p>' + (f'<a class="more" href="{l}" target="_blank" rel="noopener">LinkedIn profile</a>' if l else '') + '</article>' for n, r, b, l, p in FOUNDERS)
 tcards = '\n'.join(f'      <article class="card person"><span class="ini" aria-hidden="true">{_ini(n)}</span><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></article>' for n, r, b in TEAM)
 FACTS = [
   ('What Valeem is', 'An online education company that teaches live, one-to-one and in small groups.'),
@@ -395,7 +395,7 @@ main = page_hero('About Valeem', 'About us', 'Good Teachers, <em>Reachable From 
     <div class="head">
       <p class="kicker">Our story</p>
       <h2>Why We Started Valeem.</h2>
-      <p class="lede">Three co-founders started Valeem in late 2018 with one idea: a child’s teacher should not depend on the city the family lives in. A Pakistani family in Riyadh, Jeddah or Dubai should be able to reach the same strong O Level and A Level teachers as a family in Karachi.</p>
+      <p class="lede">Three co-founders, all teachers at some point in their careers, started Valeem in late 2018 with one idea: a child’s teacher should not depend on the city the family lives in. A Pakistani family in Riyadh, Jeddah or Dubai should be able to reach the same strong O Level and A Level teachers as a family in Karachi.</p>
       <p class="lede">Today Valeem teaches IGCSE, O Level and A Level subjects, skills such as coding and IELTS, and a full Homeschool Pathways programme. Every family starts with a free demo class and a counsellor who stays with them.</p>
     </div>
   </div>
@@ -442,12 +442,110 @@ main = page_hero('About Valeem', 'About us', 'Good Teachers, <em>Reachable From 
 org_full = {"@context": "https://schema.org", "@type": "EducationalOrganization", "@id": B + "/#org", "name": "Valeem", "legalName": "E-Resource Center (Pvt) Ltd", "url": B + "/",
   "foundingDate": "2018", "foundingLocation": {"@type": "Place", "name": "Karachi, Pakistan"}, "email": "contact@valeem.com", "telephone": "+923322636574",
   "numberOfEmployees": {"@type": "QuantitativeValue", "value": 16},
-  "founder": [{"@type": "Person", "name": n, "jobTitle": r, **({"sameAs": [l]} if l else {})} for n, r, b, l in FOUNDERS],
+  "founder": [{"@type": "Person", "name": n, "jobTitle": r, **({"sameAs": [l]} if l else {})} for n, r, b, l, p in FOUNDERS],
   "employee": [{"@type": "Person", "name": n, "jobTitle": r} for n, r, b in TEAM if ' ' in n],
   "sameAs": ["https://www.facebook.com/studyatvaleem", "https://www.instagram.com/valeemonline", "https://www.youtube.com/@ValeemOnline", "https://www.linkedin.com/company/valeem-online/"]}
 aboutpg = {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Valeem", "url": url, "mainEntity": {"@id": B + "/#org"}}
 h = head('About Valeem | Founders, Team and Key Facts', 'Valeem is an online education company from Karachi: 650+ vetted teachers, students in 14+ countries, live one-to-one classes since 2019. Meet the founders and team.',
          url, 'About Valeem', 'The founders, the team and the key facts about Valeem.', B + '/new-home/images/share.jpg', [org_full, aboutpg, crumbs_ld('About Valeem', url)])
-h = h.replace('</style>', '.person .ini{width:52px;height:52px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:700 1.05rem/1 var(--display)}.person .role{color:var(--plum-deep);font-weight:600;font-size:.95rem}.facts{margin:24px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}.fact{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}.fact dt{font-weight:700;color:var(--plum-deep)}.fact dd{margin:0;color:var(--muted)}@media (max-width:600px){.fact{grid-template-columns:1fr;gap:4px}}</style>', 1)
+h = h.replace('</style>', '.person .face{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--wash)}.person .ini{width:52px;height:52px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:700 1.05rem/1 var(--display)}.person .role{color:var(--plum-deep);font-weight:600;font-size:.95rem}.facts{margin:24px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}.fact{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}.fact dt{font-weight:700;color:var(--plum-deep)}.fact dd{margin:0;color:var(--muted)}@media (max-width:600px){.fact{grid-template-columns:1fr;gap:4px}}</style>', 1)
 write(f'{R}/about/index.html', absimg(page(h, ' data-lead="ABOUT PAGE"', 'about', main), 'new-home'))
 print('built about page')
+
+
+# =====================================================================
+# CONTACT, PRIVACY, TERMS
+# =====================================================================
+PROSE_CSS = '.prose{max-width:760px}.prose h2{font:700 1.35rem/1.3 var(--display);color:var(--plum-deep);margin:34px 0 10px}.prose p,.prose li{color:var(--ink);font-size:1.02rem;line-height:1.7}.prose ul{padding-left:22px;margin:8px 0 0}.prose li{margin:6px 0}.prose .upd{color:var(--muted);font-size:.92rem}.prose a{color:var(--plum);font-weight:600}'
+def prose_page(slug, crumb, h1, lede, updated, sections, title, desc, lead):
+    url = f'{B}/{slug}/'
+    body = ''
+    for h, items in sections:
+        body += f'      <h2>{h}</h2>\n'
+        for it in items:
+            if isinstance(it, list): body += '      <ul>\n' + ''.join(f'        <li>{x}</li>\n' for x in it) + '      </ul>\n'
+            else: body += f'      <p>{it}</p>\n'
+    main = f'''<section class="page-hero" style="padding-bottom:8px">
+  <div class="wrap">
+    <p class="crumbs"><a href="{B}/">Home</a> / {crumb}</p>
+    <h1>{h1}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+</section>
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="prose">
+      <p class="upd">Last updated: {updated}</p>
+{body}    </div>
+  </div>
+</section>
+''' + form_section([], title='Talk to a Counsellor.', lede='Questions about this page or about joining Valeem? Send us a message and a counsellor will call you.', form_title='Register for a free trial lesson', wash=True)
+    pg = {"@context": "https://schema.org", "@type": "WebPage", "name": crumb, "url": url, "dateModified": "2026-12-13", "publisher": {"@id": B + "/#org"}}
+    h = head(title, desc, url, crumb + ' | Valeem', desc, B + '/new-home/images/share.jpg', [pg, crumbs_ld(crumb, url)])
+    h = h.replace('</style>', PROSE_CSS + '</style>', 1)
+    write(f'{R}/{slug}/index.html', absimg(page(h, f' data-lead="{lead}"', '', main), 'new-home'))
+
+MAIL = '<a href="mailto:contact@valeem.com">contact@valeem.com</a>'
+prose_page('privacy', 'Privacy Policy', 'Privacy Policy', 'What we collect when you use valeem.com or learn with Valeem, why we collect it, and the choices you have.', '13 December 2026', [
+  ('Who we are', ['Valeem is an online education service operated by E-Resource Center (Pvt) Ltd, Pakistan. This policy covers valeem.com, our learning platform and the ways you contact us.']),
+  ('What we collect', ['We collect only what we need to arrange and run classes:', [
+    '<b>Details you give us.</b> The parent’s or student’s name, phone or WhatsApp number, email address, city and country, the student’s grade and subjects, and anything you write in a form, a chat or a message.',
+    '<b>Learning records.</b> Class schedules, attendance, progress notes and work shared on the learning platform.',
+    '<b>Payment records.</b> Invoices and the fact that a payment was made. We do not store bank or card details on this website.',
+    '<b>Usage data.</b> Pages visited, the date and time of a visit, the device and browser type, an approximate location from the IP address, and the site or advert that brought you here.']]),
+  ('How we use it', [[
+    'To contact you about your enquiry and arrange a free demo class.',
+    'To match the student with a suitable teacher and run the classes.',
+    'To send invoices, progress updates and service messages.',
+    'To understand which pages and adverts are useful, so we can improve them.',
+    'To keep our platform and classes safe.'],
+    'We do not sell personal information.']),
+  ('Children and students', ['Most of our students are under 18. We ask a parent or guardian to make the enquiry and to agree to the classes. We use a student’s details only to teach them and to report progress to their parent or guardian. Photographs or results of a student are published only with the family’s permission.']),
+  ('Cookies and analytics', ['We use cookies and similar tools, including Google Analytics and the Meta Pixel, to measure visits and the results of our advertising. You can block or delete cookies in your browser settings. The site will still work, though some features may not.']),
+  ('Who we share it with', ['We share information only with people and services that help us run Valeem:', [
+    'The teacher and counsellor assigned to the student.',
+    'Service providers we use for forms, messaging, hosting, analytics and payments. They may use the information only to provide that service to us.',
+    'Authorities, when the law requires it.']]),
+  ('How long we keep it', ['We keep enquiry details while we are in contact with you, and student records for as long as the student learns with us and for a reasonable period afterwards. You can ask us to delete your details at any time.']),
+  ('Security', ['We use reasonable technical and organisational measures to protect personal information. No method of storing or sending data is completely secure, so we cannot promise absolute security.']),
+  ('Your choices', [f'You can ask to see, correct or delete the personal information we hold about you or your child, or ask us to stop contacting you. Write to {MAIL} and we will respond.']),
+  ('Links to other sites', ['Our site links to other websites, such as news articles and exam boards. We are not responsible for their content or their privacy practices.']),
+  ('Changes to this policy', ['When we change this policy we will post the new version on this page and update the date at the top.']),
+  ('Contact us', [f'Email {MAIL}, or call or WhatsApp +92 332 2636574.']),
+], 'Privacy Policy | Valeem', 'How Valeem collects, uses and protects personal information from parents and students, and how to ask for your details to be corrected or deleted.', 'PRIVACY PAGE')
+
+prose_page('terms', 'Terms and Conditions', 'Terms and Conditions', 'The plain-language terms for using valeem.com and for learning with Valeem.', '13 December 2026', [
+  ('About these terms', ['Valeem is operated by E-Resource Center (Pvt) Ltd, Pakistan. By using valeem.com, booking a demo or enrolling in classes, you agree to these terms. If the student is under 18, a parent or guardian agrees on their behalf.']),
+  ('What Valeem provides', ['Valeem provides live online teaching: one-to-one tuition, skills courses and the Homeschool Pathways programme. Valeem is not a school, a Cambridge or Pearson centre, or an examination centre. Exam registration is done by the family with the exam board or its local partner, and we are glad to guide you through it.']),
+  ('Free demo class', ['Every programme starts with a free live demo class, arranged at a time that suits the family. There is no obligation to enrol after the demo.']),
+  ('Teachers', ['Every teacher passes four checks before teaching: an application, proof of subject expertise, an interview, and onboarding and training. We match a teacher to the student’s level, subject and schedule.']),
+  ('Fees and payment', [[
+    'Tuition is a monthly plan. The fee depends on the level, the number of classes each week, the length of each class and whether you want a fixed time slot.',
+    'Your counsellor shares the plan and the fee after the demo. Nothing is charged before you agree to it.',
+    'We send an invoice each month. Classes for the month are confirmed once the invoice is paid.',
+    'Homeschool Pathways fees are listed on the <a href="' + B + '/homeschool-pathways/">Homeschool Pathways page</a>.']]),
+  ('Scheduling and missed classes', ['Classes are booked in the family’s local time. If you need to move a class, tell your counsellor or teacher as early as you can and we will do our best to rearrange it. If a teacher has to cancel, the class is rescheduled.']),
+  ('Changing your teacher', ['If a teacher is not the right fit, tell your counsellor. We will arrange another teacher and keep the student on track.']),
+  ('Refunds', [f'Fees are covered by our refund policy. Your counsellor explains the refund terms before you start, and they are confirmed with your plan. To ask for a refund, write to {MAIL} with the student’s name and the reason, and we will review it under those terms.']),
+  ('Progress and results', ['You meet the teacher every month to review progress. Teachers and counsellors work hard for every student, but results depend on many things, including the student’s own effort, so we cannot guarantee a particular grade.']),
+  ('Conduct in class', ['We expect students, parents and teachers to treat each other with respect. Classes and learning materials are for the enrolled student only. We may pause or end classes if someone is abusive or misuses the service.']),
+  ('Your account', ['If you have a login for our learning platform, keep the password private and tell us if you think someone else has used it.']),
+  ('Our content', ['The website, the learning platform and the teaching materials belong to Valeem or its teachers. You may use them for the student’s own learning. Please do not copy, record, share or sell them without written permission.']),
+  ('Our responsibility', ['We take care to provide a reliable service. We are not responsible for problems outside our control, such as internet or power failures, or for indirect losses. Nothing in these terms removes any right you have under the law.']),
+  ('Changes to these terms', ['When we change these terms we will post the new version on this page and update the date at the top.']),
+  ('Contact us', [f'Email {MAIL}, or call or WhatsApp +92 332 2636574.']),
+], 'Terms and Conditions | Valeem', 'Plain-language terms for learning with Valeem: the free demo, monthly fees, changing a teacher, refunds, conduct and how to contact us.', 'TERMS PAGE')
+
+# CONTACT
+url = f'{B}/contact/'
+main = page_hero('Contact', 'Contact us', 'Talk to a <em>Valeem Counsellor.</em>',
+    'Message us on WhatsApp, call, email or fill in the form. A counsellor replies during office hours, usually within the next working hour.',
+    '<a class="btn btn-primary" href="#demo" data-cta="hero">Book a Free Demo</a>' + WA_BTN,
+    [('i-chat', 'WhatsApp +92 332 2636574'), ('i-globe', 'Families in 14+ countries'), ('i-play', 'Free demo class')], 'about.webp',
+    'A Valeem teacher and student in a live online class') + form_section([], title='Send Us a Message.', lede='Tell us what your child needs. A counsellor will call you to arrange a free demo at your time.', form_title='Register for a free trial lesson', wash=True)
+cp = {"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Valeem", "url": url, "mainEntity": {"@type": "EducationalOrganization", "@id": B + "/#org", "name": "Valeem", "email": "contact@valeem.com", "telephone": "+923322636574",
+      "contactPoint": {"@type": "ContactPoint", "contactType": "admissions", "telephone": "+923322636574", "email": "contact@valeem.com", "availableLanguage": ["English", "Urdu"]}}}
+h = head('Contact Valeem | WhatsApp, Phone and Email', 'Contact Valeem on WhatsApp or by phone at +92 332 2636574, or email contact@valeem.com. A counsellor will arrange a free demo class.',
+         url, 'Contact Valeem', 'WhatsApp, phone, email and a short form to reach a Valeem counsellor.', B + '/new-home/images/share.jpg', [cp, crumbs_ld('Contact', url)])
+write(f'{R}/contact/index.html', absimg(page(h, ' data-lead="CONTACT PAGE"', 'contact', main), 'new-home'))
+print('built contact, privacy, terms')

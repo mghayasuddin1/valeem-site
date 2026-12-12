@@ -127,8 +127,9 @@ FOOTER = f'''<footer>
         <li><a href="{B}/in-the-news/">Valeem in the news</a></li>
         <li><a href="{B}/blog/">Blog</a></li>
         <li><a href="{B}/login/index.php">Student log in</a></li>
-        <li><a href="{B}/mod/page/view.php?id=3">Terms &amp; Conditions</a></li>
-        <li><a href="{B}/mod/page/view.php?id=4">Privacy Policy</a></li>
+        <li><a href="{B}/terms/">Terms &amp; Conditions</a></li>
+        <li><a href="{B}/privacy/">Privacy Policy</a></li>
+        <li><a href="{B}/contact/">Contact us</a></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="mailto:contact@valeem.com">contact@valeem.com</a></li>

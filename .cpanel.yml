@@ -24,6 +24,12 @@ deployment:
     - /bin/cp -R in-the-news/. $DEPLOYPATH/in-the-news/
     - /bin/mkdir -p $DEPLOYPATH/about
     - /bin/cp -R about/. $DEPLOYPATH/about/
+    - /bin/mkdir -p $DEPLOYPATH/contact
+    - /bin/cp -R contact/. $DEPLOYPATH/contact/
+    - /bin/mkdir -p $DEPLOYPATH/privacy
+    - /bin/cp -R privacy/. $DEPLOYPATH/privacy/
+    - /bin/mkdir -p $DEPLOYPATH/terms
+    - /bin/cp -R terms/. $DEPLOYPATH/terms/
     - /bin/cp root-files/home-index.html $DEPLOYPATH/index.html
     - /bin/cp root-files/htaccess $DEPLOYPATH/.htaccess
     - /bin/cp root-files/llms.txt $DEPLOYPATH/llms.txt
