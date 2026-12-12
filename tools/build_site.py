@@ -379,10 +379,20 @@ TESTIMONIALS = [
  ("qudoos", "My son takes online classes with Valeem while we live in Saudi Arabia. I am satisfied with the services of Valeem and their teachers.", "Mother of Abdul Q.", "Saudi Arabia · Federal Board Chemistry and Biology", "", ""),
  ("shireen", "My sessions with Sir Murtaza Farooq have been very encouraging. He is always well prepared for class and keeps a check on whether his students are doing their work. I would recommend him.", "Shireen Khan", "O Level student", M+"O%20Levels.jpg", ""),
  ("ansari", "Ms. Javeria is a brilliant teacher with a very professional method of teaching and a full grip on her subjects. Wajih is now settled with her. Thank you Valeem.", "Mr & Mrs Imran Ansari", "Parents · online tuition", M+"k12%20Tuitions.jpg", ""),
+ # Parent and student feedback collected Dec 2026 (lightly edited for spelling; Urdu feedback translated)
+ ("mahrukh", "My son has been taking maths, physics and chemistry lessons through Valeem. The teachers are really hardworking and explain everything clearly. I'm pretty happy with his progress so far.", "Mahrukh B., parent", "UAE · Maths, Physics and Chemistry", "", ""),
+ ("naufal", "I am very happy with my learning experience at Valeem. The classes are well organised, and my tutor, Ms Urooj, is supportive, knowledgeable and encouraging. I have noticed improvement in my learning and confidence.", "Naufal M.", "Saudi Arabia · student", "", ""),
+ ("affan", "Alhamdulillah, Sir Ali is teaching very well and we are satisfied. He also gives Affan regular tests. (Translated from Urdu.)", "Parent of Affan A.", "Saudi Arabia · online tuition", "", ""),
+ ("nabiha", "I am truly satisfied with my progress. The teachers are really engaging and keep encouraging you to answer questions.", "Nabiha S.", "Saudi Arabia · student", "", ""),
+ ("akifa", "My experience with Valeem has been really good. The teachers explain concepts clearly, are patient, and make sure to address any difficulties I have during the lessons.", "Akifa S.", "Saudi Arabia · student", "", ""),
+ ("minahil", "Sir Raza is a very good tutor. He explains everything clearly and is always patient, supportive and helpful.", "Minahil F.", "Student · online tuition", "", ""),
+ ("kazmi", "Everything is going smoothly, and the teachers are cooperative.", "Mrs Kazmi, parent", "Australia · online tuition", "", ""),
+ ("taha", "I am very satisfied with Valeem's service and the teachers' cooperation.", "Muhammad T.", "Oman · student", "", ""),
 ]
 T_BY = {t[0]: t for t in TESTIMONIALS}
-T_HOME = ('aiza', 'zynah', 'dua', 'jeddah', 'fatima', 'ansari')
-T_KSA = ('aiza', 'zynah', 'jeddah', 'fatima', 'huzaifa', 'qudoos')
+T_HOME = ('aiza', 'mahrukh', 'naufal', 'zynah', 'affan', 'fatima')
+T_KSA = ('aiza', 'affan', 'naufal', 'jeddah', 'nabiha', 'fatima')
+T_UAE = ('mahrukh', 'taha', 'aiza', 'naufal', 'zynah', 'akifa')
 def _avatar(n, img):
     if img: return f'<img class="av" src="{img}" alt="{esc(n)}" width="56" height="56" loading="lazy">'
     return '<span class="av av-i" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>'

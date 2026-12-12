@@ -218,7 +218,7 @@ for cc, c in COUNTRIES.items():
   </div>
 </section>
 
-''' + testimonials(keys=T_KSA if cc == 'SA' else T_HOME, title=('What Families in Saudi Arabia Say.' if cc == 'SA' else 'What Parents and Students Say.'), lede=('From families and students in Riyadh, Jeddah, Dammam and across the Kingdom.' if cc == 'SA' else 'From families and students who learn with Valeem.')) + form_section([], title='Book a Free Demo Class.', lede=f'Tell us what your child needs. A counsellor will call you to arrange a free demo in {c["short"]}.', form_title='Register for a free trial lesson', wash=True) + fs
+''' + testimonials(keys=T_KSA if cc == 'SA' else T_UAE, title=('What Families in Saudi Arabia Say.' if cc == 'SA' else 'What Families in the Gulf Say.'), lede=('From families and students in Riyadh, Jeddah, Dammam and across the Kingdom.' if cc == 'SA' else 'From parents and students in the UAE, Oman and Saudi Arabia.')) + form_section([], title='Book a Free Demo Class.', lede=f'Tell us what your child needs. A counsellor will call you to arrange a free demo in {c["short"]}.', form_title='Register for a free trial lesson', wash=True) + fs
     h = head(f'Online O Level, IGCSE and A Level Tuition in {c['title']} | Valeem',
              f'Live one-to-one online tuition for O Level, IGCSE and A Level for families in {c["the"]}. Vetted teachers, classes in {c["short"]}, free demo, monthly plans.',
              url, f'Online Tuition in {c["the"]} | Valeem', f'One-to-one IGCSE, O Level and A Level classes in {c["short"]}. Free demo.',
