@@ -526,7 +526,10 @@ prose_page('terms', 'Terms and Conditions', 'Terms and Conditions', 'The plain-l
     'Homeschool Pathways fees are listed on the <a href="' + B + '/homeschool-pathways/">Homeschool Pathways page</a>.']]),
   ('Scheduling and missed classes', ['Classes are booked in the family’s local time. If you need to move a class, tell your counsellor or teacher as early as you can and we will do our best to rearrange it. If a teacher has to cancel, the class is rescheduled.']),
   ('Changing your teacher', ['If a teacher is not the right fit, tell your counsellor. We will arrange another teacher and keep the student on track.']),
-  ('Refunds', [f'Fees are covered by our refund policy. Your counsellor explains the refund terms before you start, and they are confirmed with your plan. To ask for a refund, write to {MAIL} with the student’s name and the reason, and we will review it under those terms.']),
+  ('Refunds', [[
+    'If classes have not started, we refund the full fee you paid.',
+    'If classes have started, we refund the class hours that are still remaining. Hours already taught are not refunded.'],
+    f'To ask for a refund, write to {MAIL} with the student’s name and the reason.']),
   ('Progress and results', ['You meet the teacher every month to review progress. Teachers and counsellors work hard for every student, but results depend on many things, including the student’s own effort, so we cannot guarantee a particular grade.']),
   ('Conduct in class', ['We expect students, parents and teachers to treat each other with respect. Classes and learning materials are for the enrolled student only. We may pause or end classes if someone is abusive or misuses the service.']),
   ('Your account', ['If you have a login for our learning platform, keep the password private and tell us if you think someone else has used it.']),

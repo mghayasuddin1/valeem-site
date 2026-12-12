@@ -188,7 +188,7 @@ QUALITY = [('i-shield', 'Vetted and trained tutors', 'Proven subject expertise, 
            ('i-users', 'Monthly parent-teacher meetings', 'Every month you meet the teacher to review progress and agree next steps.'),
            ('i-loop', 'Tutor replacement policy', 'Not the right fit? We replace the tutor and keep your child on track.'),
            ('i-chat', 'Counselling support', 'A counsellor guides you from the free demo to subject choices and exam planning.'),
-           ('i-invoice', 'Fee refund policy', 'Fees are covered by our refund policy. Your counsellor explains the terms before you start.')]
+           ('i-invoice', 'Fee refund policy', 'A full refund if classes have not started. Once they have, we refund the hours still remaining.')]
 def quality_section(sid='quality', wash=False, kicker='Why choose Valeem', title='Our Quality Checks, in Five Promises.',
                     lede='Live &amp; interactive classes are only half of it. This is how we make sure every month goes well.'):
     lis = '\n'.join(f'      <li><span class="badge"><svg class="icon"><use href="#{i}"/></svg></span><b>{t}</b><span>{d}</span></li>' for i, t, d in QUALITY)
