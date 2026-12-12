@@ -242,7 +242,7 @@ def timeline():
     return '<ol class="timeline">\n' + '\n'.join(f'        <li><span class="t-ic"><svg class="icon"><use href="#{i}"/></svg></span><div><b>{t}</b><span>{d}</span></div></li>' for i, t, d in STEPS) + '\n      </ol>'
 
 def form_section(options, kicker='Contact us', title='Book a Free Demo Class.', lede='Tell us what you need. A counsellor will call you to arrange a demo with a suitable teacher.',
-                 form_title='Request your free demo', submit='Book a Free Demo Class', teacher=False, wash=False, infinity=True):
+                 form_title='Request your free demo', submit='Book a Free Demo Class', teacher=False, wash=False, infinity=True, long_form=False):
     opts = []
     for o in options:
         if isinstance(o, tuple):
@@ -273,8 +273,8 @@ def form_section(options, kicker='Contact us', title='Book a Free Demo Class.', 
         <li><svg class="icon"><use href="#i-check"/></svg>Ready to teach live online</li>
       </ul>'''
     if infinity:
-        fid, h = (INF_TEACHER, 2350) if teacher else (INF_STUDENT, 980)
-        kind = 'teacher' if teacher else 'student'
+        fid, h = (INF_TEACHER, 2350) if teacher else ((INF_STUDENT_OLD, 980) if long_form else (INF_STUDENT, 860))
+        kind = 'teacher' if teacher else ('student' if long_form else 'short')
         card = f'''    <div class="form-card embed" id="demo">
       <iframe data-infinity="{kind}" src="https://app.startinfinity.com/form/{fid}" title="{esc(form_title)}" loading="lazy" class="inf inf-{kind}"></iframe>
       <p class="form-alt">Form not loading? <a href="https://app.startinfinity.com/form/{fid}" target="_blank" rel="noopener" data-cta="infinity-open">Open it in a new tab</a> or <a data-wa="form" href="https://wa.me/923322636574?text=Hello%2C%20I%27m%20interested%20in%20Valeem%27s%20classes.%20I%20would%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener">WhatsApp us</a>.</p>
@@ -480,7 +480,8 @@ def fold_sections(html_, ids):
         html_ = html_[:m.start()] + new_ + html_[end + len('</section>'):]
     return html_
 
-INF_STUDENT = 'iwRmYUkbwrC'
+INF_STUDENT_OLD = 'iwRmYUkbwrC'   # long form on 2025-2026 Student Leads (kept for Skills & Courses)
+INF_STUDENT = 'aohwLbYJjrd'       # short demo form on the Tuition Pipeline board (13 Dec 2026); redirects to /thank-you/
 INF_TEACHER = 'f5ff3893-4c5c-4b7b-82c1-f4bca5817094'
 ORG = {"@type": "EducationalOrganization", "@id": B + "/#org", "name": "Valeem", "url": B + "/"}
 def crumbs_ld(name, url):
@@ -814,7 +815,7 @@ main = page_hero('Skills &amp; Courses', 'Skills &amp; Courses · Children and a
 </section>
 
 ''' + form_section([('Skills &amp; Courses', ['Skills & Courses: Coding', 'Skills & Courses: IELTS, English or languages', 'Skills & Courses: Quran']), 'Not sure yet'],
-                   title='Ask About a Course.', lede='Tell us the course and your level. A counsellor will call you to arrange a free demo.', form_title='Ask about a course', submit='Ask About a Course', wash=True).replace('Skills &amp;amp; Courses', 'Skills &amp; Courses') + fs
+                   title='Ask About a Course.', lede='Tell us the course and your level. A counsellor will call you to arrange a free demo.', form_title='Ask about a course', submit='Ask About a Course', wash=True, long_form=True).replace('Skills &amp;amp; Courses', 'Skills &amp; Courses') + fs
 h = head('Coding, IELTS, English and Quran Classes Online | Valeem Skills &amp; Courses',
   'Live online courses with vetted teachers: Scratch coding for kids, Python, SQL and Power BI for teens and adults, IELTS, English, language and Quran classes. Free demo.',
   url, 'Valeem Skills & Courses: Coding, IELTS, English and Quran', 'Live courses for children, teens and adults with vetted Valeem teachers. Free demo.',

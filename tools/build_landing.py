@@ -549,3 +549,35 @@ h = head('Contact Valeem | WhatsApp, Phone and Email', 'Contact Valeem on WhatsA
          url, 'Contact Valeem', 'WhatsApp, phone, email and a short form to reach a Valeem counsellor.', B + '/new-home/images/share.jpg', [cp, crumbs_ld('Contact', url)])
 write(f'{R}/contact/index.html', absimg(page(h, ' data-lead="CONTACT PAGE"', 'contact', main), 'new-home'))
 print('built contact, privacy, terms')
+
+# =====================================================================
+# THANK YOU  /thank-you/   (the short Infinity demo form redirects here)
+# =====================================================================
+url = f'{B}/thank-you/'
+TY_JS = """<script>
+(function(){
+  /* The Infinity form sits in a frame, so the redirect can land inside it: move the whole window here. */
+  if (window.top !== window.self) { try { window.top.location.replace(window.location.href); return; } catch(e){} }
+  var KEY = 'valeem_demo_lead_sent';
+  try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch(e){}
+  var data = {form: 'infinity_short', lead_source: 'website_form'};
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({event: 'demo_form_submit_success', form: data.form, lead_source: data.lead_source});
+  if (typeof window.gtag === 'function') window.gtag('event', 'demo_form_submit_success', data);
+  var n = 0, t = setInterval(function(){ n++; if (typeof window.fbq === 'function') { window.fbq('track', 'Lead', data); clearInterval(t); } else if (n > 20) clearInterval(t); }, 300);
+})();
+</script>"""
+main = f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="form-card" id="demo" style="max-width:640px;margin:0 auto;text-align:center">
+      <span class="tick" style="display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--wash);color:var(--plum)"><svg class="icon" style="width:32px;height:32px"><use href="#i-check"/></svg></span>
+      <h1 style="margin-top:14px">Thank You. <em>We Have Your Request.</em></h1>
+      <p class="lede">A Valeem counsellor will message you on WhatsApp during office hours, usually within the next working hour, to arrange your free demo class.</p>
+      <div class="cta-row" style="justify-content:center;margin-top:18px">{WA_BTN.replace('WhatsApp Us', 'Message Us on WhatsApp Now').replace('btn-ghost', 'btn-primary')}<a class="btn btn-ghost" href="{B}/online-tuition/">See How Tuition Works</a></div>
+    </div>
+  </div>
+</section>
+''' + quality_section(wash=True) + testimonials()
+h = head('Thank You | Valeem', 'Your free demo request has reached Valeem. A counsellor will contact you on WhatsApp.', url, 'Thank You | Valeem', 'Your free demo request has reached Valeem.', B + '/new-home/images/share.jpg', [], noindex=True)
+write(f'{R}/thank-you/index.html', absimg(page(h, ' data-lead="THANK YOU PAGE"', '', main), 'new-home').replace('</body>', TY_JS + '\n</body>', 1))
+print('built thank-you page')
