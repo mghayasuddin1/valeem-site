@@ -25,6 +25,29 @@ def subj_quotes(code):
     rest = [k for k in ('aiza', 'zynah', 'jeddah', 'fatima', 'dua', 'ansari') if k not in first]
     return tuple(first + rest)[:3]
 # =====================================================================
+sys.path.insert(0, HERE)
+from subject_detail import DETAIL
+
+
+def exam_section(d, full, code):
+    rows = ''.join(f'<tr><td>{p}</td><td data-label="Time">{t}</td><td data-label="Marks">{m}</td><td data-label="What it tests">{w}</td></tr>' for p, t, m, w in d['papers'])
+    cards = ''.join(f'<div class="guide-card"><h3>{a}</h3><p>{b_}</p></div>' for a, b_ in d['loses'])
+    return f'''
+<section id="exam" class="wash">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">The exam</p>
+      <h2>How {full} {code} Is Assessed.</h2>
+    </div>
+    <div class="dates-wrap"><table class="dates stack"><thead><tr><th>Paper</th><th>Time</th><th>Marks</th><th>What it tests</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <p class="note">{d['note']} Always check the syllabus for your child's exam year.</p>
+    <div class="head" style="margin-top:36px"><h3 class="subj-h" style="margin:0">Where Students Most Often Lose Marks.</h3></div>
+    <div class="guide-cards">{cards}</div>
+  </div>
+</section>
+'''
+
+
 for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     full = f'{lvl} {name}'
     url = f'{B}/online-tuition/{slug}/'
@@ -36,7 +59,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
         ("Do you teach the latest syllabus?", f"Yes. Teachers follow the {name} {code} syllabus for your child's exam year, including any changes Cambridge has announced, and use past papers from recent series."),
         (f"How much is {full} tuition?", "Tuition is a monthly plan. The fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares the fee after the free demo."),
         ("Can students in Saudi Arabia and the Gulf join?", "Yes. About 70% of our families live in the Middle East, most of them in Saudi Arabia. Classes are scheduled after school in your time zone."),
-    ])]
+    ] + list(DETAIL.get(slug, {}).get('faq', [])))]
     fs, ld = faq(q, title=f'{full} {code}: Your Questions Answered.')
     course = {"@context": "https://schema.org", "@type": "Course", "name": f"{full} {name if False else ''}".strip() + f" {code} online tuition".replace(f'{full}  ', f'{full} '),
               "courseCode": code, "description": f"Live one-to-one online tuition for {lvl_full} {name} ({code}) with a vetted teacher. Free demo, monthly plans.",
@@ -69,6 +92,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     {boards_strip(label='Boards')}
   </div>
 </section>
+{exam_section(DETAIL[slug], full, code) if slug in DETAIL else ''}
 
 <section id="classes" class="wash">
   <div class="wrap feat">
