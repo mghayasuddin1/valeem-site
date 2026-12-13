@@ -30,6 +30,10 @@ deployment:
     - /bin/cp -R privacy/. $DEPLOYPATH/privacy/
     - /bin/mkdir -p $DEPLOYPATH/terms
     - /bin/cp -R terms/. $DEPLOYPATH/terms/
+    - /bin/mkdir -p $DEPLOYPATH/guides
+    - /bin/cp -R guides/. $DEPLOYPATH/guides/
+    - /bin/mkdir -p $DEPLOYPATH/private-candidate-programme
+    - /bin/cp -R private-candidate-programme/. $DEPLOYPATH/private-candidate-programme/
     - /bin/mkdir -p $DEPLOYPATH/thank-you
     - /bin/cp -R thank-you/. $DEPLOYPATH/thank-you/
     - /bin/cp root-files/home-index.html $DEPLOYPATH/index.html

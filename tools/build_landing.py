@@ -30,7 +30,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     url = f'{B}/online-tuition/{slug}/'
     lvl_full = {'O Level': 'Cambridge O Level', 'IGCSE': 'Cambridge IGCSE', 'A Level': 'Cambridge International AS & A Level'}[lvl]
     q = [("", [
-        (f"Do you offer one-to-one {full} tuition online?", f"Yes. Valeem teaches {lvl_full} {name} ({code}) live and one-to-one online. Your child's teacher has proven expertise in {name}, an A or B grade in the subject or a degree such as an MSc or PhD, and has passed our interview on subject depth and communication, then our training."),
+        (f"Do you offer one-to-one {full} tuition online?", f"Yes. Valeem teaches {lvl_full} {name} ({code}) live and one-to-one online. Your child's teacher has proven expertise in {name}, an A or B grade in the subject or a degree such as a BSc, MSc or PhD, and has passed our interview on subject depth and communication, then our training."),
         (f"What does {full} {code} tuition cover?", f"The full {name} {code} syllabus: " + ', '.join(t.lower() if i else t for i, t in enumerate(topics[:-1])) + f" and {topics[-1].lower()}, with past-paper practice and exam technique."),
         (f"Which {full} topics do students find hardest?", f"Most students we teach need extra help with {hard}. The teacher finds your child's gaps in the free demo and builds the plan around them."),
         ("Do you teach the latest syllabus?", f"Yes. Teachers follow the {name} {code} syllabus for your child's exam year, including any changes Cambridge has announced, and use past papers from recent series."),
@@ -143,19 +143,21 @@ for cc, c in COUNTRIES.items():
                   'Dammam': '/online-tuition-saudi-arabia/dammam-khobar/', 'Al Khobar': '/online-tuition-saudi-arabia/dammam-khobar/',
                   'Dubai': '/online-tuition-uae/dubai/', 'Abu Dhabi': '/online-tuition-uae/abu-dhabi/', 'Sharjah': '/online-tuition-uae/sharjah/'}
     cities = ''.join((f'<li><a href="{CITY_LINKS[x]}">{x}</a></li>' if x in CITY_LINKS else f'<li>{x}</li>') for x in c['cities'])
+    _pc = {'SA': ('Sitting exams in Saudi Arabia', 'the British Council in Saudi Arabia', '/online-tuition-saudi-arabia/private-candidate-guide/'),
+           'AE': ('Sitting exams in the UAE', 'the British Council in the UAE', '/online-tuition-uae/private-candidate-guide/')}[cc]
     guide = f'''
 <section id="private-candidates">
   <div class="wrap feat rev">
     <figure class="photo"><img src="images/a-level.webp" alt="A student revising for her exams at home" width="900" height="945" loading="lazy"></figure>
     <div class="head" style="margin-bottom:0">
-      <p class="kicker">Sitting exams in Saudi Arabia</p>
+      <p class="kicker">{_pc[0]}</p>
       <h2>Taking O Levels or IGCSEs as a Private Candidate?</h2>
-      <p class="lede">Many of our students sit Cambridge exams privately, through the British Council in Saudi Arabia. We prepare them for the syllabus and the exam, and help families plan the timeline.</p>
-      <div class="cta-row"><a class="btn btn-ghost" href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Read the Private Candidate Guide</a></div>
+      <p class="lede">Many of our students sit Cambridge exams privately, through {_pc[1]}. We prepare them for the syllabus and the exam, and help families plan the timeline. Registration for May/June 2027 closes in February.</p>
+      <div class="cta-row"><a class="btn btn-ghost" href="{B}{_pc[2]}">Read the Private Candidate Guide</a> <a class="btn btn-ghost" href="{B}/private-candidate-programme/">Private Candidate Programme</a></div>
     </div>
   </div>
 </section>
-''' if cc == 'SA' else ''
+'''
     main = page_hero(f'Tuition in {c["the"]}', f'Online Tuition · {c["adj"]} families', f'O Level, IGCSE and A Level Tuition in {c['title']}, <em>in {c["short"]}.</em>',
         f"One-to-one live classes with vetted teachers, scheduled after school in {c['tz']}.",
         '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
@@ -227,85 +229,8 @@ for cc, c in COUNTRIES.items():
     html_ = page(h, f' data-lead="{c["lead"]}" data-country="{cc}"', 'tuition', main, folds=('teachers', 'fees', 'process'))
     write(f"{R}/{c['folder']}/index.html", html_)
 
-# =====================================================================
-# PRIVATE CANDIDATE GUIDE (Saudi Arabia)
-# =====================================================================
-url = f'{B}/online-tuition-saudi-arabia/private-candidate-guide/'
-q = [("", [
-    ("Can my child sit O Level or IGCSE exams privately in Saudi Arabia?", "Yes. Students who can't enter through their school can register as private candidates. In Saudi Arabia this is usually done through the British Council, which registers private candidates for Cambridge, Pearson Edexcel and OxfordAQA exams."),
-    ("When are the Cambridge exams?", "Cambridge IGCSE, O Level and AS & A Level exams are held in two main series each year: May/June and October/November. Registration closes months before each series, so plan early."),
-    ("What documents are needed to register?", "A valid passport or national ID (Iqama for residents). If the candidate is under 18, a parent or guardian completes the registration. Check the British Council Saudi Arabia website for the current requirements and fees."),
-    ("Does Valeem register students for exams?", "No. Families register directly with the British Council. Valeem prepares the student: we teach the syllabus, practise past papers and plan the timeline to the exam series."),
-    ("Can a homeschooled child take O Levels?", "Yes. Many homeschooled children sit O Levels or IGCSEs as private candidates. Our Homeschool Pathways programme prepares younger children for that step.", ("Homeschool Pathways", B + "/homeschool-pathways/")),
-])]
-fs, ld = faq(q, title='Private Candidates: Your Questions Answered.')
-article = {"@context": "https://schema.org", "@type": "Article", "headline": "Sitting O Level, IGCSE or A Level exams as a private candidate in Saudi Arabia",
-           "description": "How families in Saudi Arabia register children as private candidates for Cambridge O Level, IGCSE and A Level exams, and how to prepare.",
-           "url": url, "author": ORG, "publisher": ORG, "dateModified": "2026-11-24", "inLanguage": "en"}
-crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
-    {"@type": "ListItem", "position": 2, "name": "Tuition in Saudi Arabia", "item": B + "/online-tuition-saudi-arabia/"},
-    {"@type": "ListItem", "position": 3, "name": "Private candidate guide", "item": url}]}
-main = page_hero(f'<a href="{B}/online-tuition-saudi-arabia/">Tuition in Saudi Arabia</a> / Private candidate guide', 'Guide · Families in Saudi Arabia',
-    'Sitting O Levels, IGCSEs or A Levels as a <em>Private Candidate in Saudi Arabia.</em>',
-    'If your child isn\'t entered through a school, they can still sit Cambridge exams. Here is how it works, and how to prepare.',
-    '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
-    [('i-file', 'Register privately'), ('i-calendar', 'Two exam series'), ('i-user', '1:1 preparation')], 'a-level.webp', 'A student revising for her exams at home') + f'''
-<section id="steps">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Step by step</p>
-      <h2>From Choosing Subjects to Exam Day.</h2>
-      <p class="lede">Dates, fees and rules change every series. Always confirm them with the British Council in Saudi Arabia before you register.</p>
-    </div>
-    <ol class="steps-plain">
-      <li><b>Choose the qualification and subjects</b>Decide between O Level and IGCSE (or AS and A Level), and check the syllabus code for each subject, for example O Level Mathematics 4024 or IGCSE Pakistan Studies 0448.</li>
-      <li><b>Pick the exam series</b>Cambridge exams run in May/June and October/November. Work back from the series to make sure there is enough time to finish the syllabus and practise past papers.</li>
-      <li><b>Register with the British Council</b>Register online as a private candidate during the registration window, with a valid passport or Iqama. A parent or guardian registers candidates under 18.</li>
-      <li><b>Pay the exam fees</b>The British Council lists the fees for each subject. Registration isn't complete until payment is received, and late entries cost more.</li>
-      <li><b>Prepare with a plan</b>Cover the full syllabus, then switch to timed past papers. Science subjects may include practical papers, so plan for those too.</li>
-      <li><b>Exam day and results</b>The British Council confirms the exam venue and timetable. Results are released by Cambridge after each series.</li>
-    </ol>
-    <p class="note">Official information: <a href="https://saudiarabia.britishcouncil.org/en/exam/igcse-school/register/private" rel="noopener">British Council Saudi Arabia, private candidate registration</a>.</p>
-  </div>
-</section>
+exec(open(os.path.join(HERE, 'guides_block.py')).read())
 
-<section id="prepare" class="wash">
-  <div class="wrap feat">
-    <figure class="photo"><img src="images/o-level.webp" alt="A student in a live online class" width="900" height="945" loading="lazy"></figure>
-    <div>
-      <div class="head" style="margin-bottom:24px">
-        <p class="kicker">How Valeem helps</p>
-        <h2>Private Candidates Need a Teacher and a Plan.</h2>
-        <p class="lede">Without a school timetable, it's easy to fall behind. A one-to-one teacher keeps your child on track to the exam series.</p>
-      </div>
-      <ul class="feature-list">
-        <li><span class="badge"><svg class="icon"><use href="#i-calendar"/></svg></span><div><h3>A timeline to the series</h3><p>Syllabus first, then past papers, with time for revision.</p></div></li>
-        <li><span class="badge"><svg class="icon"><use href="#i-user"/></svg></span><div><h3>A vetted subject teacher</h3><p>Proven subject expertise, interviewed and trained.</p></div></li>
-        <li><span class="badge"><svg class="icon"><use href="#i-clock"/></svg></span><div><h3>Classes in Saudi time</h3><p>Booked in AST (UTC+3), around your family's week.</p></div></li>
-        <li><span class="badge"><svg class="icon"><use href="#i-clip"/></svg></span><div><h3>Exam-style practice</h3><p>Past papers marked the way examiners mark them.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="subjects">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Popular subjects</p>
-      <h2>Subjects Private Candidates Choose Most.</h2>
-    </div>
-{subj_links()}
-  </div>
-</section>
-
-''' + testimonials(keys=('fatima', 'aiza', 'zynah'), title='Students in Saudi Arabia, in Their Words.', lede='Private candidates and school students who prepared with Valeem from the Kingdom.') + form_section([], title='Plan Your Child\'s Exams With Us.', lede='Tell us the subjects and the exam series. A counsellor will call you to arrange a free demo and a study plan.', form_title='Register for a free trial lesson', wash=True) + fs
-h = head('O Level and IGCSE as a Private Candidate in Saudi Arabia | Valeem Guide',
-         'How to sit Cambridge O Level, IGCSE and A Level exams as a private candidate in Saudi Arabia: subjects, exam series, British Council registration and how to prepare.',
-         url, 'Private Candidate Guide: Saudi Arabia | Valeem', 'Sitting O Levels or IGCSEs privately in Saudi Arabia, step by step.',
-         B + '/online-tuition-saudi-arabia/images/share.jpg', [article, ld, crumbs])
-html_ = page(h, ' data-lead="SAUDI PRIVATE CANDIDATE GUIDE" data-country="SA"', 'tuition', main)
-write(f'{R}/online-tuition-saudi-arabia/private-candidate-guide/index.html', absimg(html_, 'online-tuition-saudi-arabia'))
 
 # =====================================================================
 # IN THE NEWS  /in-the-news/
