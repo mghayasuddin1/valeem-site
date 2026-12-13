@@ -167,6 +167,7 @@ GUIDES = [
   (f"{B}/online-tuition-saudi-arabia/private-candidate-guide/", "Private candidates in Saudi Arabia", "Registering with the British Council in the Kingdom: June 2027 dates, fees and documents."),
   (f"{B}/online-tuition-uae/private-candidate-guide/", "Private candidates in the UAE", "Sitting IGCSEs or O Levels privately in Dubai, Abu Dhabi or Sharjah, step by step."),
   (f"{B}/guides/o-level-private-candidate-pakistan/", "Private candidates in Pakistan", "The British Council SRS, the 4 February 2027 deadline, fees and how to prepare."),
+  (f"{B}/guides/ibcc-equivalence-o-level-a-level/", "IBCC equivalence for students abroad", "Which O and A Level subjects Pakistani students in the Gulf need, including Urdu, Islamiyat and Pakistan Studies."),
   (PROG_URL, "The Valeem Private Candidate Programme", "One-to-one teachers and a plan to the exam series for students sitting exams privately."),
   (f"{B}/homeschool-pathways/", "Homeschooling towards IGCSE and O Level", "A structured online programme for ages 7 to 14, leading to Cambridge exams."),
   (f"{B}/online-tuition/", "Subjects and syllabus codes", "Every O Level, IGCSE and A Level subject we teach, with its syllabus code."),
@@ -243,3 +244,58 @@ main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / Private Ca
 h = head('Private Candidate Programme | Valeem', 'Programme', url, 'Private Candidate Programme | Valeem', 'Programme', B + '/online-tuition/images/share.jpg', [svc, ld, crumbs])
 write(f'{R}/private-candidate-programme/index.html', absimg(page(h, ' data-lead="PRIVATE CANDIDATE PROGRAMME" data-wa-text="Hello, I would like a free demo for the Private Candidate Programme."', 'tuition', main), 'online-tuition-saudi-arabia'))
 print('built 3 private candidate guides, guides hub, private candidate programme')
+
+# ---------- IBCC equivalence guide for Pakistani students abroad ----------
+url = f'{B}/guides/ibcc-equivalence-o-level-a-level/'
+IBCC_SRC = 'https://ibcc.edu.pk/wp-content/uploads/2024/08/E2-British.pdf'
+CAM_PK = 'https://www.cambridgeinternational.org/Images/505904-destination-pakistan-brochure.pdf'
+q = [("", [
+    ("What is IBCC equivalence?", "The Inter Boards Coordination Commission (IBCC) in Pakistan converts O Level and A Level results into their local equivalents: O Level to the Secondary School Certificate (Matric) and A Level to the Higher Secondary School Certificate (Intermediate). Pakistani universities and medical and engineering admissions ask for it."),
+    ("How many O Level subjects are needed for IBCC equivalence?", "Students who sit O Levels in Pakistan need eight subjects, including English, Mathematics, Urdu, Islamiyat and Pakistan Studies as compulsory subjects, plus three electives. Students who sit O Levels abroad need five subjects, including English and Mathematics."),
+    ("Does a Pakistani student in Saudi Arabia or the UAE need Urdu, Islamiyat and Pakistan Studies?", "It depends on where they sit A Levels. If O Level is taken abroad and A Level in Pakistan, or the other way round, IBCC requires Urdu, Islamiyat and Pakistan Studies at O Level. Families planning a move back to Pakistan for A Level or university should plan these three subjects early."),
+    ("Are dual or foreign nationals exempt?", "Yes. IBCC exempts dual and foreign nationals from Urdu, Islamiyat and Pakistan Studies, and notes the foreign nationality on the equivalence certificate."),
+    ("Which A Level subjects are needed for medicine or engineering in Pakistan?", "For the pre-medical group: Physics, Chemistry and Biology. For pre-engineering: Physics, Chemistry and Mathematics. For computer science: Physics, Computer Science and Mathematics. The matching science subjects are also expected at O Level."),
+    ("What documents does IBCC ask for?", "The fee receipt, original O and A Level certificates with attested copies, the candidate's CNIC, B-Form or birth certificate, a parent's CNIC and, for studies abroad, a passport copy with visas covering the study period. Statements of results older than six months and downloaded results are not accepted."),
+    ("Can my child take Urdu, Islamiyat or Pakistan Studies online from abroad?", "Yes. Valeem teaches O Level Urdu, Islamiyat and Pakistan Studies one-to-one online for families in Saudi Arabia, the UAE and across the Gulf, and students can sit the exams as private candidates through the British Council.", ("Islamiyat", B + "/online-tuition/o-level-islamiyat-2058/")),
+])]
+fs, ld = faq(q, title='IBCC Equivalence: Your Questions Answered.')
+article = {"@context": "https://schema.org", "@type": "Article", "headline": "IBCC equivalence for O Level and A Level students abroad: which subjects you need",
+           "description": "Which O Level and A Level subjects Pakistani students in Saudi Arabia, the UAE and the Gulf need for IBCC equivalence, including when Urdu, Islamiyat and Pakistan Studies are required.",
+           "url": url, "author": ORG, "publisher": ORG, "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "en"}
+crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": B + "/guides/"},
+    {"@type": "ListItem", "position": 3, "name": "IBCC equivalence", "item": url}]}
+rows = [('O Level in Pakistan', 'Eight subjects: English, Mathematics, Urdu, Islamiyat and Pakistan Studies, plus three electives'),
+        ('O Level abroad', 'Five subjects, including English and Mathematics'),
+        ('O Level abroad, A Level in Pakistan (or the reverse)', 'Urdu, Islamiyat and Pakistan Studies must be passed at O Level'),
+        ('Dual or foreign nationals', 'Exempt from Urdu, Islamiyat and Pakistan Studies'),
+        ('A Level, pre-medical', 'Physics, Chemistry and Biology'),
+        ('A Level, pre-engineering', 'Physics, Chemistry and Mathematics')]
+main = page_hero(f'<a href="{B}/guides/">Guides</a> / IBCC equivalence', 'Guide · Pakistani families abroad',
+    'IBCC Equivalence for O and A Levels: <em>Which Subjects You Need.</em>',
+    'Planning university in Pakistan after O or A Levels in Saudi Arabia or the Gulf? The subjects your child takes now decide whether IBCC equivalence is straightforward later.',
+    '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
+    [('i-file', 'IBCC rules'), ('i-globe', 'Gulf families'), ('i-user', 'Urdu, Islamiyat, Pak Studies')], 'a-level.webp', 'A student planning her subjects') + f'''
+<section id="rules">
+  <div class="wrap">
+    <div class="head"><p class="kicker">The rules at a glance</p><h2>What IBCC Asks For.</h2>
+    <p class="lede">The single most common surprise: a student who takes O Levels in Riyadh or Dubai and then moves to Pakistan for A Levels must have passed Urdu, Islamiyat and Pakistan Studies.</p></div>
+    {dates_table(rows).replace('<th>What</th><th>When</th>', '<th>Situation</th><th>What IBCC requires</th>')}
+    <p class="note">Sources: <a href="{IBCC_SRC}" rel="noopener">IBCC, equivalence of British system qualifications</a> and <a href="{CAM_PK}" rel="noopener">Cambridge, Destination Pakistan</a>. Rules can change, so check <a href="https://ibcc.edu.pk" rel="noopener">ibcc.edu.pk</a> before you choose subjects.</p>
+  </div>
+</section>
+<section id="plan" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Planning ahead</p><h2>Three Questions to Settle in Grade 8 or 9.</h2></div>
+    <ol class="steps-plain">
+      <li><b>Where will your child sit A Levels?</b>If there is any chance it will be in Pakistan, plan Urdu, Islamiyat and Pakistan Studies at O Level now.</li>
+      <li><b>Which university route?</b>Medicine needs Physics, Chemistry and Biology; engineering needs Physics, Chemistry and Mathematics. Choose the O Level sciences to match.</li>
+      <li><b>Does the school offer the subjects?</b>Many Gulf schools don't teach Urdu, Islamiyat or Pakistan Studies. Students can study them online and sit them as private candidates.</li>
+    </ol>
+    <div class="cta-row"><a class="btn btn-ghost" href="{B}/online-tuition/o-level-islamiyat-2058/">O Level Islamiyat</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-urdu-3247/">O Level Urdu</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-pakistan-studies-2059/">O Level Pakistan Studies</a></div>
+  </div>
+</section>
+''' + testimonials(keys=('affan', 'nabiha', 'fatima')) + form_section([], title='Plan the Right Subjects With Us.', lede='Tell us your child\'s grade and plans. A counsellor will call you to arrange a free demo and a subject plan.', form_title='Register for a free trial lesson', wash=False) + fs
+h = head('IBCC Equivalence | Valeem', 'IBCC', url, 'IBCC Equivalence | Valeem', 'IBCC', B + '/online-tuition-saudi-arabia/images/share.jpg', [article, ld, crumbs])
+write(f'{R}/guides/ibcc-equivalence-o-level-a-level/index.html', absimg(page(h, ' data-lead="IBCC GUIDE"', 'tuition', main), 'online-tuition-saudi-arabia'))
+print('built IBCC guide')

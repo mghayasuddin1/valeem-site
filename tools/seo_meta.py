@@ -45,6 +45,8 @@ META = {
        'How to sit IGCSE and O Level exams privately in the UAE: registration, May/June 2027 deadlines, fees, documents and how to prepare.'),
   'guides/o-level-private-candidate-pakistan/': ('O Level Private Candidate in Pakistan (2027 Guide)',
        'Register as an O Level or A Level private candidate in Pakistan: British Council SRS, 4 February 2027 deadline, fees and how to prepare.'),
+  'guides/ibcc-equivalence-o-level-a-level/': ('IBCC Equivalence for O & A Level Students Abroad',
+       'Which O and A Level subjects Pakistani students in Saudi Arabia and the Gulf need for IBCC equivalence, and when Urdu, Islamiyat and Pak Studies are required.'),
   'in-the-news/': ('Valeem in the News: Press and Recognition',
        'Press coverage of Valeem: pre-seed funding, LEAP 2023 in Riyadh and the story of an online school for Pakistani families in the Gulf.'),
   'about/': ('About Valeem: Founders, Team and Facts',

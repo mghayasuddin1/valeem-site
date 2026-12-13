@@ -22,6 +22,11 @@ RewriteCond %{QUERY_STRING} ^id=4$
 RewriteRule ^mod/page/view\.php$ /privacy/? [R=301,L]
 RewriteCond %{QUERY_STRING} ^id=14$
 RewriteRule ^mod/page/view\.php$ /? [R=301,L]
+# Old FAQ (marketplace model) and old template homepage (placeholder text, price tiers) (13 Dec 2026)
+RewriteCond %{QUERY_STRING} ^id=18$
+RewriteRule ^mod/page/view\.php$ /online-tuition/? [R=301,L]
+RewriteCond %{QUERY_STRING} ^id=11$
+RewriteRule ^mod/page/view\.php$ /? [R=301,L]
 RewriteCond %{QUERY_STRING} ^entryid=2$
 RewriteRule ^blog/index\.php$ /homeschool-pathways/? [R=301,L]
 RewriteCond %{QUERY_STRING} ^p=[0-9]+$
