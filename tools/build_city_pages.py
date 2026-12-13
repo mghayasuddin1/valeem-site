@@ -16,6 +16,13 @@ import html, json, os, re, sys
 
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 B = 'https://www.valeem.com'
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from city_local import LOCAL
+_src = open(os.path.join(HERE, 'build_site.py'), encoding='utf-8').read()
+_lib = {'__file__': os.path.join(HERE, 'build_site.py')}
+exec(_src[:_src.index('# =====================================================================\n# HOMEPAGE')], _lib)
+testimonials = _lib['testimonials']
 
 COUNTRIES = {
     'SA': dict(folder='/online-tuition-saudi-arabia/', crumb='Tuition in Saudi Arabia', kicker='Saudi families',
@@ -108,6 +115,27 @@ def city_section(c, k):
 '''
 
 
+DROP = ('levels', 'private-candidates', 'quality', 'press')
+
+
+def local_section(c):
+    L = LOCAL[c['slug']]
+    n = html.escape(c['name'])
+    cards = ''.join(f'<div class="guide-card"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div>' for t, d in L['cases'])
+    return f'''<section id="local">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Families in {n}</p>
+      <h2>{html.escape(L['h2'])}</h2>
+      <p class="lede">{html.escape(L['intro'])}</p>
+    </div>
+    <div class="guide-cards">{cards}</div>
+  </div>
+</section>
+
+'''
+
+
 def build(base, c, k):
     s = base
     F = k['folder']
@@ -131,9 +159,9 @@ def build(base, c, k):
                "url": url, "provider": {"@type": "EducationalOrganization", "@id": B + "/#org", "name": "Valeem", "url": B + "/"},
                "areaServed": [{"@type": "City", "name": x.strip()} for x in c['area'].replace(' and ', ', ').split(',')]}
     base_faq = json.loads(re.search(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "FAQPage".*?)</script>', s).group(1))
-    fq = faqs(c, k)
+    fq = faqs(c, k) + LOCAL[c['slug']]['faq']
     faq = {"@context": "https://schema.org", "@type": "FAQPage",
-           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in fq] + base_faq['mainEntity']}
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in fq]}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": k['crumb'], "item": B + F},
@@ -150,9 +178,19 @@ def build(base, c, k):
     s, cnt = re.subn(r'(<section class="page-hero">.*?<p class="lede">).*?(</p>)', lambda m: m.group(1) + html.escape(t['lede']) + m.group(2), s, count=1, flags=re.S)
     assert cnt == 1
     i = s.index('<section id="levels"')
-    s = s[:i] + city_section(c, k) + s[i:]
+    s = s[:i] + local_section(c) + city_section(c, k) + s[i:]
+    # drop the sections every city page shared word for word with its country page
+    for sid in DROP:
+        s, cnt = re.subn(r'<section id="' + sid + r'"[^>]*>.*?</section>\s*', '', s, count=1, flags=re.S)
+        assert cnt == 1, sid
+    s, cnt = re.subn(r'<section class="fold-wrap[^"]*">.*?</section>\s*', '', s, flags=re.S)
+    assert cnt >= 1
+    L = LOCAL[c['slug']]
+    s, cnt = re.subn(r'<section id="testimonials".*?</section>\n', lambda m: testimonials(keys=L['quotes'], lede=f"From families who learn with Valeem, in {c['name']} and across the region."), s, count=1, flags=re.S)
+    assert cnt == 1
     sub(re.escape(f"<h2>{k['faq_h2']}: Your Questions Answered.</h2>"), f"<h2>Tuition in {n}: Your Questions Answered.</h2>")
-    s = s.replace('    <div class="faq">\n', '    <div class="faq">\n' + ''.join(faq_html(*f) for f in fq), 1)
+    s, cnt = re.subn(r'(<section id="faqs".*?<div class="faq">\n).*?(\n    </div>\n  </div>\n</section>)', lambda m: m.group(1) + ''.join(faq_html(*f) for f in fq).rstrip('\n') + m.group(2), s, count=1, flags=re.S)
+    assert cnt == 1, 'faq block'
     s = s.replace('src="images/', f'src="{F}images/')
     return s
 
