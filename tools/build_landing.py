@@ -444,7 +444,7 @@ org_full = {"@context": "https://schema.org", "@type": "EducationalOrganization"
   "numberOfEmployees": {"@type": "QuantitativeValue", "value": 16},
   "founder": [{"@type": "Person", "name": n, "jobTitle": r, **({"sameAs": [l]} if l else {})} for n, r, b, l, p in FOUNDERS],
   "employee": [{"@type": "Person", "name": n, "jobTitle": r} for n, r, b in TEAM if ' ' in n],
-  "sameAs": ["https://www.facebook.com/studyatvaleem", "https://www.instagram.com/valeemonline", "https://www.youtube.com/@ValeemOnline", "https://www.linkedin.com/company/valeem-online/"]}
+  "sameAs": ["https://www.facebook.com/studyatvaleem", "https://www.instagram.com/valeemonline", "https://www.youtube.com/@ValeemOnline", "https://www.linkedin.com/company/valeem-online/", "https://www.trustpilot.com/review/valeem.com", "https://maps.google.com/?cid=5627347621402101272"]}
 aboutpg = {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Valeem", "url": url, "mainEntity": {"@id": B + "/#org"}}
 h = head('About Valeem | Founders, Team and Key Facts', 'Valeem is an online education company from Karachi: 650+ vetted teachers, students in 14+ countries, live one-to-one classes since 2019. Meet the founders and team.',
          url, 'About Valeem', 'The founders, the team and the key facts about Valeem.', B + '/new-home/images/share.jpg', [org_full, aboutpg, crumbs_ld('About Valeem', url)])
