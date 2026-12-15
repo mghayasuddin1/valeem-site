@@ -52,7 +52,7 @@ META = {
   'guides/o-level-a-level-exam-timeline-2027/': ('O Level & A Level June 2027 Dates, Month by Month',
        'June 2027 O Level, IGCSE and A Level timeline: registration deadlines, exam dates, results days, remarks, November retakes and certificates.'),
   'guides/british-council-exam-fees/': ('British Council O Level & A Level Exam Fees (2027)',
-       'How British Council fees work for O Level, IGCSE and A Level private candidates: where to see 2027 amounts, late fees and refunds by country.'),
+       'What the British Council publishes on O Level, IGCSE and A Level exam fees: where 2027 amounts are shown, late fees and refund rules by country.'),
   'guides/alternative-to-practical-o-level-science/': ('Alternative to Practical: O Level Science Paper 4 Guide',
        'What Paper 4 asks for in O Level Physics 5054, Chemistry 5070 and Biology 5090, and a six-step routine to prepare for it without a lab.'),
   'guides/a-levels-without-school/': ('Can You Do A Levels Without Going to School?',

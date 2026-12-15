@@ -3,7 +3,7 @@
 Paper structures checked against Cambridge syllabuses: 4024 (2025-2027, non-calculator and calculator papers),
 5054 / 5070 / 5090 (2026-2028: MCQ, Theory, Practical Test or Alternative to Practical),
 2281 (2027-2029: Paper 1 1 h 40 marks, Paper 2 2 h 80 marks; 2026: 45 min 30 marks, 2 h 15 min 90 marks).
-Checked 15 Dec 2026 against Cambridge syllabuses: 4037 (2025-2027), 2059 (2027), 1123 (2027-2028), 2058 (2026-2027),
+Checked 15 Dec 2026 against Cambridge syllabuses: 4037 (2025-2027), 2059 (2027), 0448 (2027, June only), 1123 (2027-2028), 2058 (2026-2027),
 3247 (2027), 0580 (2025-2027), 0493 (2026-2027), 0539 (2025-2027), 9709 (2026-2027), 9702 / 9701 / 9700 (2025-2027),
 9708 (2026-2028), 9866 (2027-2029; replaces 9686, whose last series was November 2026; centres in Pakistan only).
 'Where marks go' points are general teaching experience, not statistics.
@@ -21,7 +21,7 @@ DETAIL = {
     faq=[('Is O Level Maths 4024 Paper 1 non-calculator?', 'Yes. Paper 1 is a two-hour non-calculator paper worth 100 marks (50%). Paper 2 is a two-hour calculator paper, also worth 100 marks. This is the structure for exams in 2025, 2026 and 2027.'),
          ('How do you prepare students for the non-calculator paper?', 'Short daily practice on number skills, then timed Paper 1 questions. Most students gain marks quickly once arithmetic with fractions, surds and negative numbers stops slowing them down.')]),
  'o-level-physics-5054': dict(
-    papers=[('Paper 1: Multiple Choice', '1 hour', '40 marks, 30%', '40 four-option questions across the syllabus.'),
+    papers=[('Paper 1: Multiple Choice', '1 hour', '40 marks, 30%', 'Short calculations, graph reading and everyday physics, with four options each.'),
             ('Paper 2: Theory', '1 hour 45 minutes', '80 marks, 50%', 'Short-answer and structured questions, including calculations and explanations.'),
             ('Paper 3: Practical Test, or Paper 4: Alternative to Practical', '1 hour 30 minutes, or 1 hour', '20%', 'Experimental skills, including planning an experiment. Private candidates usually take Paper 4.')],
     note='This applies to exams in 2026, 2027 and 2028.',
@@ -32,7 +32,7 @@ DETAIL = {
     faq=[('Can a private candidate take O Level Physics without a lab?', 'Yes. Private candidates usually take Paper 4, the Alternative to Practical, a one-hour written paper on experimental skills. We practise it with past papers, since it is worth 20% of the grade.', ('Alternative to Practical', 'https://www.valeem.com/guides/alternative-to-practical-o-level-science/')),
          ('Which O Level Physics paper matters most?', 'Paper 2 Theory: 80 marks and half the grade. But Paper 1 (30%) and the practical paper (20%) are where well-prepared students pick up marks others lose.')]),
  'o-level-chemistry-5070': dict(
-    papers=[('Paper 1: Multiple Choice', '1 hour', '40 marks, 30%', '40 four-option questions across the syllabus.'),
+    papers=[('Paper 1: Multiple Choice', '1 hour', '40 marks, 30%', 'Four-option questions on formulas, the Periodic Table, reactions and separation methods.'),
             ('Paper 2: Theory', '1 hour 45 minutes', '80 marks, 50%', 'Short-answer and structured questions, including calculations and equations.'),
             ('Paper 3: Practical Test, or Paper 4: Alternative to Practical', '1 hour 30 minutes, or 1 hour', '20%', 'Experimental skills, tests for ions and gases, and planning. Private candidates usually take Paper 4.')],
     note='This applies to exams in 2026, 2027 and 2028.',
@@ -43,7 +43,7 @@ DETAIL = {
     faq=[('Which O Level Chemistry topics carry the most risk?', 'Mole calculations and organic chemistry. Both appear every year, and both reward regular practice more than last-minute revision.'),
          ('Can a private candidate take O Level Chemistry without a lab?', 'Yes. Private candidates usually take Paper 4, the Alternative to Practical, a one-hour written paper on experimental skills and chemical tests, worth 20% of the grade.', ('Alternative to Practical', 'https://www.valeem.com/guides/alternative-to-practical-o-level-science/'))]),
  'o-level-biology-5090': dict(
-    papers=[('Paper 1: Multiple Choice', '1 hour', '40 marks, 30%', '40 four-option questions across the syllabus.'),
+    papers=[('Paper 1: Multiple Choice', '1 hour', '40 marks, 30%', 'Four-option questions on cells, body systems, plants, genetics and ecology.'),
             ('Paper 2: Theory', '1 hour 45 minutes', '80 marks, 50%', 'Short-answer and structured questions, including data and diagrams.'),
             ('Paper 3: Practical Test, or Paper 4: Alternative to Practical', '1 hour 30 minutes, or 1 hour', '20%', 'Experimental skills, drawing, food tests and planning. Private candidates usually take Paper 4.')],
     note='This applies to exams in 2026, 2027 and 2028.',
@@ -125,6 +125,15 @@ DETAIL = {
            ('Working not shown', 'Correct methods that stay in the student\'s head earn nothing when the final answer is wrong.')],
     faq=[('Should my child take Core or Extended IGCSE Maths?', 'Extended for anyone who may take A Level Maths or a science: it leads to grades A* to E. Core leads to grades C to G. The teacher checks the level in the free demo and tells you honestly which fits.'),
          ('Does IGCSE Maths 0580 have a non-calculator paper?', 'Yes. Since 2025, one of the two papers is non-calculator: Paper 1 for Core and Paper 2 for Extended. Each is worth half the marks.')]),
+ 'igcse-pakistan-studies-0448': dict(
+    papers=[('Paper 1: The History and Culture of Pakistan', '1 hour 30 minutes', '75 marks, 50%', 'A compulsory four-part question with sources (25 marks), then two questions chosen from four (50 marks).'),
+            ('Paper 2: The Environment of Pakistan', '1 hour 30 minutes', '75 marks, 50%', 'Three questions chosen from five, 25 marks each.')],
+    note='This is the structure for exams in 2027. The exam is held in June only. Grades run from A* to G.',
+    loses=[('Guessing at the background', 'Sources mention people and places the student has never met, so the question makes little sense.'),
+           ('Lists in place of reasons', 'Five facts about the Khilafat Movement, and no line on why it failed.'),
+           ('Geography from memory of holidays', 'Knowing Murree is cold is a start. The paper wants relief, altitude and the effect on farming.'),
+           ('Skipping a topic', 'A student who leaves out power or trade has fewer questions to choose from on the day.')],
+    faq=[('When is the IGCSE Pakistan Studies exam held?', 'In June only, for the 2027 syllabus. There is no November sitting, so a student who misses June waits a year or looks at O Level Pakistan Studies 2059, which has both series.', ('O Level Pakistan Studies 2059', 'https://www.valeem.com/online-tuition/o-level-pakistan-studies-2059/'))]),
  'igcse-islamiyat-0493': dict(
     extra=('Learning it outside school', 'Who Takes IGCSE Islamiyat Privately?', "Often it is a child whose school doesn't have the subject on its timetable. The stories are familiar from home and the mosque. Writing about them in an English exam is the new part.", [('What a child already knows', 'Familiar events, such as the first revelation or the Hijra, are a real head start. The teacher checks which parts are solid and which are only half remembered, then fills the gaps in order.'), ('The set passages', 'Cambridge prints the Quran passages and Hadiths in the syllabus, in Arabic and English. We take them theme by theme: what is said, what it teaches, and how a Muslim would act on it today.'), ('Writing for marks', 'Knowledge carries 68% of the marks and understanding 32%. A child learns to finish a long answer with the second part: why the event or teaching matters, with a reason.'), ('IGCSE or O Level?', 'Check the plan first. If IBCC equivalence in Pakistan is likely, ask IBCC which version it wants to see. If not, take the one that your exam centre offers.')]),
     papers=[('Paper 1', '1 hour 30 minutes', '50 marks', 'Set Quran passages (8 marks), the history and importance of the Quran (14 marks), and two more questions on the life of the Prophet (PBUH) and the first Islamic community (14 marks each).'),
@@ -162,9 +171,9 @@ DETAIL = {
     faq=[('Which papers make up A Level Maths 9709?', 'Papers 1, 3 and 5, plus Paper 4 (Mechanics) or Paper 6 (Probability & Statistics 2). Paper 4 suits students heading to engineering or physics.'),
          ('Can A Level Maths be taken over two years?', 'Yes. A common route is Papers 1 and 5 (or 1 and 4) for AS in the first year, then Paper 3 and the remaining paper in the second. It can also be taken in one series.')]),
  'a-level-physics-9702': dict(
-    papers=[('Paper 1: Multiple Choice', '1 hour 15 minutes', '40 marks, 15.5% of A Level', '40 questions on the AS content.'),
-            ('Paper 2: AS Structured Questions', '1 hour 15 minutes', '60 marks, 23% of A Level', 'Structured questions on AS topics 1 to 11.'),
-            ('Paper 3: Advanced Practical Skills', '2 hours', '40 marks, 11.5% of A Level', 'A practical exam in a laboratory.'),
+    papers=[('Paper 1: Multiple Choice', '1 hour 15 minutes', '40 marks, 15.5% of A Level', 'Quick calculations and concepts from mechanics, waves and circuits, 40 in all.'),
+            ('Paper 2: AS Structured Questions', '1 hour 15 minutes', '60 marks, 23% of A Level', 'Written answers on topics 1 to 11, from measurement to particle physics.'),
+            ('Paper 3: Advanced Practical Skills', '2 hours', '40 marks, 11.5% of A Level', 'Two experiments in a laboratory: take readings, plot, find uncertainties, judge the method.'),
             ('Paper 4: A Level Structured Questions', '2 hours', '100 marks, 38.5% of A Level', 'A Level topics 12 to 25, using AS knowledge too.'),
             ('Paper 5: Planning, Analysis and Evaluation', '1 hour 15 minutes', '30 marks, 11.5% of A Level', 'Two written questions on planning an experiment and analysing data.')],
     note='AS Level is Papers 1, 2 and 3. This applies to exams in 2025, 2026 and 2027.',
@@ -175,8 +184,8 @@ DETAIL = {
     faq=[('Does A Level Physics 9702 have a practical exam?', 'Yes. Paper 3 is a two-hour practical in a laboratory, worth 11.5% of the A Level. There is no written alternative at this level, so private candidates should confirm that their centre runs it.', ('private candidates', 'https://www.valeem.com/guides/a-levels-without-school/')),
          ('Can you prepare for Paper 5 online?', 'Yes. Paper 5 is a written paper on planning, graphs and uncertainties. We practise it with past papers, one question type at a time.')]),
  'a-level-chemistry-9701': dict(
-    papers=[('Paper 1: Multiple Choice', '1 hour 15 minutes', '40 marks, 15.5% of A Level', '40 questions on the AS content.'),
-            ('Paper 2: AS Structured Questions', '1 hour 15 minutes', '60 marks, 23% of A Level', 'Structured questions on AS topics 1 to 22.'),
+    papers=[('Paper 1: Multiple Choice', '1 hour 15 minutes', '40 marks, 15.5% of A Level', 'Forty questions mixing mole work, bonding, energetics and simple organic reactions.'),
+            ('Paper 2: AS Structured Questions', '1 hour 15 minutes', '60 marks, 23% of A Level', 'Equations, calculations and explanations across AS topics 1 to 22.'),
             ('Paper 3: Advanced Practical Skills', '2 hours', '40 marks, 11.5% of A Level', 'A laboratory exam with quantitative work and qualitative analysis.'),
             ('Paper 4: A Level Structured Questions', '2 hours', '100 marks, 38.5% of A Level', 'A Level topics 23 to 37, using AS knowledge too.'),
             ('Paper 5: Planning, Analysis and Evaluation', '1 hour 15 minutes', '30 marks, 11.5% of A Level', 'A written paper on planning experiments and handling results.')],
@@ -188,8 +197,8 @@ DETAIL = {
     faq=[('How much of A Level Chemistry is organic?', 'It runs through both years and appears on Papers 1, 2 and 4. Students who keep one reaction map and add to it each week find the synthesis questions far easier.'),
          ('Is there a lab exam in A Level Chemistry 9701?', 'Yes. Paper 3 is a two-hour laboratory exam, worth 11.5% of the A Level. Private candidates should confirm with the centre that it runs the practical before they register.', ('Private candidates', 'https://www.valeem.com/guides/a-levels-without-school/'))]),
  'a-level-biology-9700': dict(
-    papers=[('Paper 1: Multiple Choice', '1 hour 15 minutes', '40 marks, 15.5% of A Level', '40 questions on the AS content.'),
-            ('Paper 2: AS Structured Questions', '1 hour 15 minutes', '60 marks, 23% of A Level', 'Structured questions on AS topics 1 to 11.'),
+    papers=[('Paper 1: Multiple Choice', '1 hour 15 minutes', '40 marks, 15.5% of A Level', 'Forty short questions on cells, enzymes, transport, immunity and the other AS chapters.'),
+            ('Paper 2: AS Structured Questions', '1 hour 15 minutes', '60 marks, 23% of A Level', 'Data, diagrams and explanations from the first 11 topics.'),
             ('Paper 3: Advanced Practical Skills', '2 hours', '40 marks, 11.5% of A Level', 'A laboratory exam that includes work with a light microscope.'),
             ('Paper 4: A Level Structured Questions', '2 hours', '100 marks, 38.5% of A Level', 'A Level topics 12 to 19, using AS knowledge too.'),
             ('Paper 5: Planning, Analysis and Evaluation', '1 hour 15 minutes', '30 marks, 11.5% of A Level', 'A written paper on experiment design, statistics and data.')],
@@ -240,7 +249,7 @@ ANSWER = {
  'o-level-islamiyat-2058': "O Level Islamiyat 2058 has two papers of 1 hour 30 minutes and 50 marks, covering the Quran, the life of the Prophet (PBUH), Hadith and the Caliphs. Answers are in English. Valeem teaches it one-to-one online, for school students and private candidates, with set passages and evaluation practised together. First class free.",
  'o-level-urdu-3247': "O Level First Language Urdu 3247 is examined in June only. Paper 1 tests reading and a composition, and Paper 2 covers an unseen passage with set poetry and prose. Valeem's Urdu teachers take students through all of it one-to-one online, including families in the Gulf whose schools don't teach Urdu.",
  'igcse-mathematics-0580': "IGCSE Maths 0580 can be taken at Core (grades C to G) or Extended (A* to E). Either way there are two papers, one without a calculator. Valeem matches your child with a maths teacher for live one-to-one classes, helps you choose the right level, and starts with a free demo.",
- 'igcse-pakistan-studies-0448': "IGCSE Pakistan Studies 0448 covers the history and culture of Pakistan and its land, resources and economy. Many students take it from abroad, at schools that don't teach it. Valeem provides a one-to-one teacher online, starting from the basics of the timeline and the map and building up to full exam answers.",
+ 'igcse-pakistan-studies-0448': "IGCSE Pakistan Studies 0448 has two equal papers of 1 hour 30 minutes, one on history and culture and one on the environment, examined in June only. Many students take it abroad, at schools that don't teach it. Valeem's one-to-one online teachers start from the timeline and the map and build up to full answers.",
  'igcse-islamiyat-0493': "IGCSE Islamiyat 0493 has two papers of 1 hour 30 minutes and 50 marks each, on the Quran, the Prophet's (PBUH) life, Hadith, the Caliphs and the pillars of faith. It is open to private candidates. Valeem teaches it one-to-one online, so a child can take it even when the school doesn't offer it.",
  'igcse-urdu-0539': "IGCSE Urdu as a Second Language 0539 tests everyday Urdu: a two-hour reading and writing paper (67%) and a listening paper (33%), in June only. It suits children raised abroad who speak Urdu better than they read it. Valeem's teachers build reading and spelling first, then the exam tasks, one-to-one online.",
  'a-level-mathematics-9709': "A Level Maths 9709 is four papers: Pure 1, Pure 3, Statistics 1, and either Mechanics or Statistics 2. Students can sit AS first or take everything in one series. Valeem's specialist teachers cover each paper one-to-one online and help choose the right combination for university. Your first class is a free demo.",

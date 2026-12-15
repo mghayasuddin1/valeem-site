@@ -27,6 +27,7 @@ def subj_quotes(code):
 # =====================================================================
 sys.path.insert(0, HERE)
 from subject_detail import DETAIL, ANSWER, UPDATED
+from subject_plan import PLAN, GUIDE_LINKS
 
 
 def exam_section(d, full, code):
@@ -48,6 +49,40 @@ def exam_section(d, full, code):
 '''
 
 
+def plan_section(p_, full):
+    """How lessons run in this subject: an intro and four steps written for the subject."""
+    lis = ''.join(f'<li><b>{t_}</b>{d_}</li>' for t_, d_ in p_['steps'])
+    return f'''
+<section id="classes">
+  <div class="wrap">
+    <div class="head"><p class="kicker">How we teach it</p><h2>{p_['h2']}</h2><p class="lede">{p_['intro']}</p></div>
+    <ol class="steps-plain">{lis}</ol>
+  </div>
+</section>
+'''
+
+
+def how_section(name):
+    """One short block in place of the long teacher, fee and quality sections, which live on /online-tuition/."""
+    return f'''
+<section id="how" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">How Valeem works</p><h2>Free Demo, Vetted Teacher, Monthly Plan.</h2>
+    <p class="lede">Every teacher passes four checks, and you meet them monthly. <a href="{B}/online-tuition/">See teachers, fees and refunds</a>.</p></div>
+    <div class="cta-row"><a class="btn btn-primary" href="#demo" data-cta="how">Book a Free Demo</a></div>
+  </div>
+</section>
+'''
+
+
+_SUBJ = {x[0]: f'{x[1]} {x[2]} <small>{x[3]}</small>' for x in SUBJECTS}
+
+
+def related_links(slug):
+    return ''.join(f'<li><a href="{B}/online-tuition/{x}/">{_SUBJ[x]}</a></li>' for x in PLAN[slug]['related']) \
+        + ''.join(f'<li><a href="{B}{GUIDE_LINKS[g][1]}">{GUIDE_LINKS[g][0]}</a></li>' for g in PLAN[slug]['guides'])
+
+
 def extra_section(x):
     """Optional subject-only section: (kicker, h2, intro, [(title, text), ...])."""
     k_, h_, i_, cards_ = x
@@ -66,14 +101,9 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     full = f'{lvl} {name}'
     url = f'{B}/online-tuition/{slug}/'
     lvl_full = {'O Level': 'Cambridge O Level', 'IGCSE': 'Cambridge IGCSE', 'A Level': 'Cambridge International A Level' if code == '9866' else 'Cambridge International AS & A Level'}[lvl]
-    q = [("", [
-        (f"Do you offer one-to-one {full} tuition online?", f"Yes. Valeem teaches {lvl_full} {name} ({code}) live and one-to-one online. Your child's teacher has proven expertise in {name}, an A or B grade in the subject or a degree such as a BSc, MSc or PhD, and has passed our interview on subject depth and communication, then our training."),
-        (f"What does {full} {code} tuition cover?", f"The full {name} {code} syllabus: " + ', '.join(t.lower() if i else t for i, t in enumerate(topics[:-1])) + f" and {topics[-1].lower()}, with past-paper practice and exam technique."),
-        (f"Which {full} topics do students find hardest?", f"Most students we teach need extra help with {hard}. The teacher finds your child's gaps in the free demo and builds the plan around them."),
-        ("Do you teach the latest syllabus?", f"Yes. Teachers follow the {name} {code} syllabus for your child's exam year, including any changes Cambridge has announced, and use past papers from recent series."),
-        (f"How much is {full} tuition?", "Tuition is a monthly plan. The fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares the fee after the free demo."),
-        ("Can students in Saudi Arabia and the Gulf join?", "Yes. About 70% of our families live in the Middle East, most of them in Saudi Arabia. Classes are scheduled after school in your time zone."),
-    ] + list(DETAIL.get(slug, {}).get('faq', [])))]
+    q = [("", list(DETAIL.get(slug, {}).get('faq', [])) + list(PLAN[slug]['faq']) + [
+        (f"How much is {full} tuition?", "It is a monthly plan. A counsellor shares the fee after the free demo."),
+    ])]
     fs, ld = faq(q, title=f'{full} {code}: Your Questions Answered.')
     course = {"@context": "https://schema.org", "@type": "Course", "name": f"{full} {name if False else ''}".strip() + f" {code} online tuition".replace(f'{full}  ', f'{full} '),
               "courseCode": code, "description": f"Live one-to-one online tuition for {lvl_full} {name} ({code}) with a vetted teacher. Free demo, monthly plans.",
@@ -85,9 +115,8 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": "Online Tuition", "item": B + "/online-tuition/"},
         {"@type": "ListItem", "position": 3, "name": f"{full} {code}", "item": url}]}
-    cambridge_only = 'extra' in DETAIL.get(slug, {})  # Urdu and Islamiyat pages: no other-board claim
-    boards_txt = '' if cambridge_only else f' Studying {name} with another board? We teach it for these too:'
-    boards_html = '' if cambridge_only else boards_strip(label='Boards')
+    cambridge_only = code in ('2059', '0448', '2058', '0493', '3247', '0539', '9866')  # no other-board claim
+    boards_txt = '' if cambridge_only else f' We also teach {name} for Pearson Edexcel, AQA, OCR and IB.'
     tlis = '\n'.join(f'        <li>{TICK}{t}</li>' for t in topics)
     prog = 'Online Tuition: A Level' if lvl == 'A Level' else 'Online Tuition: IGCSE or O Level'
     main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED}',
@@ -100,45 +129,21 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     <div class="head">
       <p class="kicker">What we cover</p>
       <h2>The Full {name} {code} Syllabus.</h2>
-      <p class="lede">Your child's teacher works through every topic area, in the order that suits their school, and fills gaps along the way.</p>
     </div>
     <ul class="topics">
 {tlis}
     </ul>
-    <p class="note">Topic areas follow the {lvl_full} {name} {code} syllabus. We always teach the version for your child's exam year.{boards_txt}</p>
-    {boards_html}
+    <p class="note">{lvl_full} {code}.{boards_txt}</p>
   </div>
 </section>
 {exam_section(DETAIL[slug], full, code) if slug in DETAIL else ''}{extra_section(DETAIL[slug]['extra']) if 'extra' in DETAIL.get(slug, {}) else ''}
 
-<section id="classes" class="wash">
-  <div class="wrap feat">
-    <figure class="photo"><img src="images/teacher-live.webp" alt="A Valeem teacher during a live online {name} class" width="1000" height="1075" loading="lazy"></figure>
-    <div>
-      <div class="head" style="margin-bottom:24px">
-        <p class="kicker">How the classes work</p>
-        <h2>Built Around Where Your Child Loses Marks.</h2>
-        <p class="lede">Most students we teach in {full} need help with {hard}.</p>
-      </div>
-      <ul class="feature-list">
-        <li><span class="badge"><svg class="icon"><use href="#i-live"/></svg></span><div><h3>Concepts, explained properly</h3><p>Live one-to-one, so your child can ask until it makes sense.</p></div></li>
-        <li><span class="badge"><svg class="icon"><use href="#i-clip"/></svg></span><div><h3>Past papers and mark schemes</h3><p>Questions from recent {code} papers, marked the way examiners mark them.</p></div></li>
-        <li><span class="badge"><svg class="icon"><use href="#i-calendar"/></svg></span><div><h3>A plan to the exam</h3><p>A timetable that covers the syllabus and leaves time for revision.</p></div></li>
-        <li><span class="badge"><svg class="icon"><use href="#i-chart"/></svg></span><div><h3>Progress you can follow</h3><p>Classes and resources on our learning platform, with updates for parents.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-''' + vet_section(title=f'Every {name} Teacher Passes Four Checks.') + fees_section() + quality_section(wash=True) + testimonials(keys=subj_quotes(code)) + form_section([], title=f'Book a Free {full} Demo.', lede=f'Tell us your child\'s level and where they need help in {name}. A counsellor will call you to arrange a free demo with a {name} teacher.', form_title='Register for a free trial lesson', wash=False) + fs + f'''
+{plan_section(PLAN[slug], full)}
+''' + how_section(name) + testimonials(keys=PLAN[slug]['quotes'], lede='From families who learn with Valeem.') + form_section([], title=f'Book a Free {full} Demo.', lede=f'Tell us where your child needs help in {name}. A counsellor will call to arrange the class.', form_title='Register for a free trial lesson', wash=False) + fs + f'''
 <section id="more-subjects" class="wash">
   <div class="wrap">
-    <div class="head">
-      <p class="kicker">Other subjects</p>
-      <h2>Need Help in Another Subject?</h2>
-      <p class="lede">We teach every IGCSE, O Level and A Level subject. <a href="{B}/online-tuition/">See Online Tuition</a>.</p>
-    </div>
-{subj_links(slug)}
+    <div class="head"><p class="kicker">Often taken together</p><h2>Related Subjects and Guides.</h2></div>
+    <ul class="subj">{related_links(slug)}<li><a href="{B}/online-tuition/">All subjects</a></li></ul>
   </div>
 </section>
 '''
@@ -147,7 +152,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
              url, f'{full} {code} Online Tuition | Valeem', f'One-to-one {full} {code} classes with a vetted teacher. Free demo, monthly plans.',
              B + '/online-tuition/images/levels.webp', [course, ld, crumbs])
     wa = f"Hello, I would like a free demo for {full} ({code})."
-    html_ = page(h, f' data-lead="SUBJECT {full} {code}" data-wa-text="{esc(wa)}"', 'tuition', main, folds=('classes', 'teachers', 'fees'))
+    html_ = page(h, f' data-lead="SUBJECT {full} {code}" data-wa-text="{esc(wa)}"', 'tuition', main)
     write(f'{R}/online-tuition/{slug}/index.html', absimg(html_, 'online-tuition'))
 
 # =====================================================================

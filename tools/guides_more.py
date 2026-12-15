@@ -71,47 +71,39 @@ REL = {
 BCPK = 'https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates'
 
 # ---------- 1. British Council exam fees ----------
-BC = dict(reg=BCPK + '/registration', ref=BCPK + '/results/refunds', rem=BCPK + '/results/retakes-remarking',
+BC = dict(reg=BCPK + '/registration', faq='https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/faqs', ref=BCPK + '/results/refunds', rem=BCPK + '/results/retakes-remarking',
           ae='https://www.britishcouncil.ae/en/exam/igcse-school/register/refund-policy',
           bh='https://www.britishcouncil.bh/en/exam/school/register/withdrawals-refunds',
           kw='https://www.britishcouncil.com.kw/en/exam/school/how-register/withdrawal-and-refunds')
-sec = g_sec('cost', 'What you pay for', 'Five Things That Change the Total.', g_steps([
-        ('The subject and level', 'Each subject is charged separately. O Level, IGCSE, AS and A Level entries have their own prices, and so do different exam boards.'),
-        ('The exam board fee and the local fee', "The price covers the exam board's charge and the British Council's own local fee for running the exam. This matters for refunds, because the two parts can be treated differently."),
-        ('When you register', 'The normal stage is the cheapest. A late stage adds a late fee to each entry, and in Pakistan a payment that arrives after the deadline counts as late even if you registered on time.'),
-        ('Changes after the deadline', 'Adding a subject or correcting an entry after registration closes also brings a late fee.'),
-        ('How you pay', 'In Pakistan, banks take advance tax on card payments for international transactions: 1% for tax filers and 3% for non-filers, according to the British Council. It is not returned if you later claim a refund.')]),
-        'No British Council page we checked publishes an open price list for the 2027 exams. The exact amount appears in the registration system once you pick your subjects.') \
-    + g_sec('see', 'Finding the amount', 'How to See Your Exact Fee Before You Commit.', g_steps([
-        ('Open the School Registration System (SRS)', 'British Council Pakistan says exact exam fees are shown inside the SRS. Other offices that use the SRS work in the same way.'),
-        ('Choose the series, board, level and subjects', 'Check each syllabus code. A wrong code is an amendment later, and an amendment can cost a late fee.'),
-        ('Write down the total and the closing date', 'For Cambridge in Pakistan, the normal stage for May/June 2027 closes on Thursday 4 February 2027.'),
-        ('Pay so that it arrives in time', 'Pakistan accepts cards, ATM or IBFT transfer to a virtual account, and bank deposit at listed Standard Chartered branches. Leave a few working days.')])
-        + f'<p class="note">Old price PDFs still turn up in searches, including an undated one for Kuwait and a 2015 one for Qatar. Do not budget from them. Source: <a href="{BC["reg"]}" rel="noopener">British Council Pakistan, registration and fees</a>, checked {GUIDE_DATE}.</p>', wash=True) \
+sec = g_sec('cost', 'What you pay for', 'What the British Council Says About Fees.', g_steps([
+        ('Fees are shown in the registration system', 'British Council Pakistan says you can find the exact exam fees for Pakistan within its School Registration System (SRS).'),
+        ('Late stages cost more', "Payment has to be made by the deadline. A payment made after it is treated as late, with the extra late fee for that stage."),
+        ('Changes after the deadline cost more', 'Amendments made in the SRS after the registration deadline also bring a late fee.'),
+        ('Card payments carry advance tax in Pakistan', 'The British Council says banks deduct advance tax on international card transactions: 1% for filers and 3% for non-filers. It is not refunded if you claim a refund.'),
+        ('How to pay in Pakistan', 'By credit or debit card, by ATM or IBFT transfer into a virtual account, or by bank draft or deposit at a designated Standard Chartered branch.')])
+        + f'<p class="note">Source: <a href="{BC["reg"]}" rel="noopener">British Council Pakistan, registration and fees</a>, and its <a href="{BC["faq"]}" rel="noopener">FAQs</a>, checked {GUIDE_DATE}.</p>',
+        'None of the British Council pages we checked publishes a price list for the 2027 exams, so we do not quote amounts per subject.') \
+    + g_sec('dates', 'When to pay', 'Pakistan Closing Dates for May/June 2027.', g_table(('Board', 'Normal stage closes', 'Late stage closes'), brows)
+        + f'<p class="note">Source: <a href="{BC["reg"]}" rel="noopener">British Council Pakistan</a>, checked {GUIDE_DATE}. Our <a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 timeline</a> has the dates that follow.</p>', wash=True) \
     + g_sec('refunds', 'If plans change', 'Refund Rules Differ by Country.', g_table(('Office', 'Withdraw before the deadline', 'Withdraw after it'), [
-        ('Pakistan', 'A deduction applies. The registration page says PKR 1,500 per subject, while the general refund page mentions 25%. Ask which applies to your entry.', 'Normally none. Serious illness, bereavement and similar cases can be considered, with documents. Late penalty fees are not returned.'),
-        ('UAE', 'Refund less 25%, paid after the exam period ends', 'Normally none. Medical cases are up to the exam board.'),
-        ('Bahrain', '75% back, if you withdraw from everything. There is no refund for dropping only some subjects.', '25% back until the late closing date, then normally none'),
-        ('Kuwait', 'A refund can be considered, processed within 21 days', 'Medical cases only, less KWD 20 per exam board'),
+        ('Pakistan', 'A deduction applies. The registration page says PKR 1,500 per subject. The refund page also mentions 25%. Ask which applies to your entry.', 'Only for serious causes such as illness or bereavement, with a deduction. Late-stage refunds leave out the penalty fee.'),
+        ('UAE', 'Refund less 25%, paid after the exam period ends', 'Not normally. Medical cases are decided by the exam board.'),
+        ('Bahrain', '75% of the total fee. No refund for withdrawing from only some subjects.', '25% of the total fee until the late closing date. Not normally after that.'),
+        ('Kuwait', 'A refund can be considered, and is processed within 21 days', 'Medical grounds only, with exam board approval, less KWD 20 per board'),
         ])
-        + f'<p class="note">Sources, checked {GUIDE_DATE}: British Council refund pages for <a href="{BC["ref"]}" rel="noopener">Pakistan</a>, <a href="{BC["ae"]}" rel="noopener">the UAE</a>, <a href="{BC["bh"]}" rel="noopener">Bahrain</a> and <a href="{BC["kw"]}" rel="noopener">Kuwait</a>. We found no school-exam refund page for Saudi Arabia, so ask the office before you pay. Every withdrawal has to be made in writing.</p>',
-        'Read your own office\'s rule before you pay. Most of the money is at risk once the normal stage closes.') \
-    + g_sec('save', 'Spending less', 'Where Families Lose Money.', g_cards([
-        ('Entering too early in doubt', 'A subject that is not ready in February rarely is in May. Ask a teacher for an honest view before the normal stage closes.'),
-        ('Leaving it to the late stage', 'Late fees are usually charged on each entry, so four late subjects can mean four late fees.'),
-        ('Entering the wrong syllabus', 'O Level and IGCSE versions of a subject have different codes. Match the code to the books your child studied from.'),
-        ('Skipping a fair remark', 'British Council Pakistan says the remark fee is refunded if the overall grade improves. Ask a teacher to look at the marks first.')]), wash=True)
+        + f'<p class="note">Sources, checked {GUIDE_DATE}: British Council refund pages for <a href="{BC["ref"]}" rel="noopener">Pakistan</a>, <a href="{BC["ae"]}" rel="noopener">the UAE</a>, <a href="{BC["bh"]}" rel="noopener">Bahrain</a> and <a href="{BC["kw"]}" rel="noopener">Kuwait</a>. We found no refund page for school exams in Saudi Arabia, so ask that office.</p>',
+        'These are the rules each office publishes. Read your own office\'s page before you pay, because rules can change.')
 g_page('british-council-exam-fees', 'British Council exam fees', 'British Council Exam Fees for <em>O Level, IGCSE and A Level,</em> Explained.',
-    "Private candidates pay the British Council per subject, and the price depends on the board, the level and when you register. The exact 2027 amount is shown in the registration system, not on a public list. Late entries cost more, and most offices keep part of the fee if you withdraw.",
-    [('i-file', 'Per-subject fees'), ('i-calendar', 'Late stages'), ('i-globe', 'Refunds by country')], sec, [
-    ("How much does one O Level subject cost at the British Council in 2027?", "The British Council does not publish an open list of 2027 prices on the pages we checked. The amount for each subject appears in the School Registration System when you choose your entries. Prices change by country, board and series, so check the system and not an old PDF."),
-    ("Why do late entries cost more?", "The normal stage is the standard price. Entries, changes and payments made after it closes carry a late fee, and a second late stage can cost more again. The registration system shows the total before you pay."),
-    ("Can we get the exam fee back if our child is ill?", "Possibly. Offices generally pass medical cases to the exam board, which decides. You need a medical certificate or report and a written request, and a deduction usually applies."),
-    ("Can a fee be moved to the next exam series?", "Do not count on it. The British Council in Bahrain and in Kuwait both say the local fee cannot be transferred to another session. If your child is not ready, it is safer to withdraw before the normal deadline."),
-    ("Is there a fee for a remark?", "Yes, and it depends on the board and the service you choose. British Council Pakistan says it is refunded if the overall grade improves."),
-    ("Does Valeem collect exam fees?", "No. Exam fees go straight to the British Council or your exam centre. Valeem's tuition is separate, on a monthly plan that a counsellor explains after the free demo."),
+    "The British Council does not publish an open price list for 2027 on the pages we checked. In Pakistan, the exact fee for each entry is shown in its School Registration System. Registering or paying late costs more, and refunds after the deadline are rare. This guide sets out what each office says publicly.",
+    [('i-file', 'Official sources only'), ('i-calendar', 'Late stages'), ('i-globe', 'Refunds by country')], sec, [
+    ("How much does one O Level subject cost at the British Council in 2027?", "We found no public 2027 price list. British Council Pakistan says the exact fees are in its School Registration System. Older price PDFs still appear in searches, including a 2015 list for Qatar and an undated one for Kuwait, so don't rely on them."),
+    ("What happens if we register on time but pay late?", "British Council Pakistan treats a payment made after the deadline as late, and the extra late fee applies."),
+    ("Can we get the exam fee back if our child is ill?", "Sometimes. The UAE, Bahrain and Kuwait pages say medical refunds are decided by the exam board. Pakistan lists serious illness among the causes it considers, with documents."),
+    ("Can a fee be moved to the next exam series?", "The British Council in Bahrain and in Kuwait both say the local fee cannot be transferred to another session. For other countries, ask the office."),
+    ("Is the fee for a remark returned if the grade goes up?", "British Council Pakistan says the remark fee is refunded if the overall grade improves."),
+    ("Does Valeem collect exam fees?", "No. Families register and pay the British Council directly. Valeem's tuition is separate, on a monthly plan that a counsellor explains after the free demo."),
     ], 'Exam Fees: Your Questions Answered.', 'British Council exam fees for O Level, IGCSE and A Level explained (2027)',
-    'How British Council exam fees work for O Level, IGCSE and A Level private candidates: what you pay for, where to see 2027 amounts, late fees and refunds.',
+    'What the British Council says publicly about O Level, IGCSE and A Level exam fees: where 2027 amounts are shown, late fees and refunds.',
     'BC FEES GUIDE', ('affan', 'ansari', 'zynah'), 'Be Ready Before You Pay for the Entry.', 'Tell us the subjects and the exam series. A teacher can check how ready your child is in a free demo, before the closing date.',
     [REL[k] for k in ('time', 'pk', 'sa', 'ae', 'g4')], 'A student checking her exam entry details at home')
 
