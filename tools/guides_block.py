@@ -76,7 +76,7 @@ def pc_guide(k):
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": pname, "item": B + ppath},
         {"@type": "ListItem", "position": 3, "name": "Private candidate guide", "item": url}]}
-    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li>'
+    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li><li><a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 exam timeline, month by month</a></li>'
     main = page_hero(f'<a href="{B}{ppath}">{pname}</a> / Private candidate guide', 'Guide · Updated 13 December 2026',
         f"Sitting O Levels, IGCSEs or A Levels as a <em>Private Candidate in {c['The']}.</em>",
         f"How registration works in {c['the']}, the May/June 2027 deadlines, fees, documents and how to prepare in time.",
@@ -168,6 +168,7 @@ GUIDES = [
   (f"{B}/online-tuition-uae/private-candidate-guide/", "Private candidates in the UAE", "Sitting IGCSEs or O Levels privately in Dubai, Abu Dhabi or Sharjah, step by step."),
   (f"{B}/guides/o-level-private-candidate-pakistan/", "Private candidates in Pakistan", "The British Council SRS, the 4 February 2027 deadline, fees and how to prepare."),
   (f"{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/", "Private candidates in Qatar, Kuwait, Bahrain and Oman", "How each British Council office handles private entries, the ID and school letters it asks for, and the June 2027 dates."),
+  (f"{B}/guides/o-level-a-level-exam-timeline-2027/", "June 2027 exam timeline, month by month", "What to do and when, from registration in December to certificates in October."),
   (f"{B}/guides/ibcc-equivalence-o-level-a-level/", "IBCC equivalence for students abroad", "Which O and A Level subjects Pakistani students in the Gulf need, including Urdu, Islamiyat and Pakistan Studies."),
   (PROG_URL, "The Valeem Private Candidate Programme", "One-to-one teachers and a plan to the exam series for students sitting exams privately."),
   (f"{B}/homeschool-pathways/", "Homeschooling towards IGCSE and O Level", "A structured online programme for ages 7 to 14, leading to Cambridge exams."),
@@ -238,7 +239,7 @@ main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / Private Ca
       <li><b>Monthly progress meetings</b>You meet the teacher every month. The counsellor is there for anything in between, including registration dates.</li>
       <li><b>Exam practice</b>Timed past papers, marked the way examiners mark them, in the weeks before the exams.</li>
     </ol>
-    <p class="note">Registering for the exams? Read our guides for <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">the UAE</a>, <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>, and <a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Qatar, Kuwait, Bahrain and Oman</a>.</p>
+    <p class="note">Registering for the exams? Read our guides for <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">the UAE</a>, <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>, and <a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Qatar, Kuwait, Bahrain and Oman</a>. The <a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 timeline</a> shows what to do each month.</p>
   </div>
 </section>
 ''' + vet_section(title='Every Teacher Passes Four Checks.') + fees_section() + testimonials(keys=('fatima', 'aiza', 'zynah')) + form_section([], title='Book a Free Demo.', lede='Tell us the subjects and the exam series. A counsellor will call you to arrange a free demo and a study plan.', form_title='Register for a free trial lesson', wash=True) + fs
@@ -391,7 +392,7 @@ main = page_hero(f'<a href="{B}/guides/">Guides</a> / Qatar, Kuwait, Bahrain and
 <section id="other-guides" class="wash">
   <div class="wrap">
     <div class="head"><p class="kicker">More guides</p><h2>Private Candidate Guides by Country.</h2></div>
-    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/">All guides</a></li></ul>
+    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 exam timeline, month by month</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
   </div>
 </section>
 '''
@@ -399,3 +400,107 @@ h = head('Private Candidates: Qatar, Kuwait, Bahrain, Oman | Valeem', desc, url,
          B + '/online-tuition-uae/images/share.jpg', [article, ld, crumbs])
 write(f'{R}/guides/private-candidates-qatar-kuwait-bahrain-oman/index.html', absimg(page(h, ' data-lead="GULF4 PRIVATE CANDIDATE GUIDE"', 'tuition', main), 'online-tuition-uae'))
 print('built Qatar/Kuwait/Bahrain/Oman guide')
+
+# ---------- Month-by-month timeline, registration to results (June 2027 series) ----------
+# Checked 15 Dec 2026: Cambridge key dates June 2027 (international) and November 2027, Cambridge monthly calendar 2027,
+# British Council Pakistan registration, exam-day, FAQ and results pages.
+# The British Council Pakistan page gives the Pearson Edexcel normal stage as "Monday, 12 March 2027", but 12 March 2027
+# is a Friday, so this page says "March, confirm" for Edexcel. Recheck after the British Council corrects it.
+url = f'{B}/guides/o-level-a-level-exam-timeline-2027/'
+TL = dict(
+    cal='https://www.cambridgeinternational.org/Images/766690-monthly-calendar-2027-international-.pdf',
+    jun='https://www.cambridgeinternational.org/Images/766680-key-dates-for-june-2027-series-international-.pdf',
+    nov='https://www.cambridgeinternational.org/Images/766681-key-dates-for-november-2027-series-international-.pdf',
+    reg='https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates/registration',
+    day='https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates/exam-day')
+q = [("", [
+    ("When do the May/June 2027 O Level and A Level exams start and finish?", f"Cambridge's timetabled exams run from 26 April to {CAM['exams_end']}. Your child's own dates depend on the subjects, the papers and the timetable for your country, so use the timetable your exam centre gives you."),
+    ("What is the last date to register for O Levels in Pakistan for June 2027?", "For Cambridge exams, the British Council in Pakistan closes its normal stage on Thursday 4 February 2027 and late stage 1 on Wednesday 17 March 2027. The payment has to arrive by the deadline too. A payment made after it counts as late."),
+    ("When will we get the Statement of Entry?", "The British Council in Pakistan issues the Statement of Entry and venue letter two to three weeks before the series starts, so expect them in the first half of April 2027. Check the name, date of birth, subjects and paper numbers the day they arrive."),
+    ("When are the O Level and A Level results in 2027?", f"AS and A Level results come out on {CAM['res_as']}. IGCSE and O Level results come out on {CAM['res_ol']}."),
+    ("Can we ask for a paper to be checked again?", "Yes, through the centre that entered your child. Cambridge's deadline for enquiries about June 2027 results is 20 September 2027. Your centre needs the request before that, so ask for its own closing date in results week."),
+    ("If a result is disappointing, can my child retake in October/November 2027?", f"Yes, if the subject is offered in that series. Cambridge's entry deadline for students retaking a syllabus they sat in June 2027 is 21 September 2027, about five weeks after O Level results. Private candidates register earlier than that. For a subject your child is sitting for the first time, normal entries close on 16 August 2027, the day before O Level results, and late entries cost more."),
+    ("Is it too late to start preparing in January?", "It depends on the subject and how much of the syllabus is already covered. Ask a teacher to check your child against the syllabus before you pay for the entry. With a large gap, the October/November series or fewer subjects in June can be the better plan."),
+])]
+fs, ld = faq(q, title='The June 2027 Series: Your Questions Answered.')
+desc = "A month-by-month timeline for the Cambridge June 2027 O Level, IGCSE and A Level series: registration, entries, exams, results, remarks, retakes and certificates."
+article = {"@context": "https://schema.org", "@type": "Article", "headline": "June 2027 O Level, IGCSE and A Level timeline: registration to results, month by month",
+           "description": desc, "url": url, "author": ORG, "publisher": ORG, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en"}
+crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": B + "/guides/"},
+    {"@type": "ListItem", "position": 3, "name": "June 2027 exam timeline", "item": url}]}
+mrows = [
+    ('December 2026', 'Private registration is already open in Pakistan on the British Council system.', 'Settle the subjects and syllabus codes. Check that the ID is valid: a CNIC or B-Form in Pakistan, a passport or residence ID elsewhere.'),
+    ('January 2027', 'Other British Council offices publish their own closing dates.', 'Register early. If your child needs extra time or other exam support, tell the centre now, with the medical or school evidence.'),
+    ('February 2027', "4 February: normal stage closes in Pakistan (Cambridge). 21 February: Cambridge's final entries and access arrangements deadline for centres.", 'Pay before the closing date, not on it. Finish the last new topics and start timed papers.'),
+    ('March 2027', '17 March: late stage 1 closes in Pakistan (Cambridge). Some speaking and practical tests begin.', 'Sit one full mock per subject. Ask the centre about any practical or speaking test dates.'),
+    ('April 2027', '17 April: Cambridge stops taking late entries from centres. 26 April: exams begin.', 'Get the Statement of Entry and check every line. Print the timetable and mark any two papers on the same day.'),
+    ('May 2027', 'Main run of written papers.', 'Keep revision to the next paper. Bring the original ID and a printed Statement of Entry each time.'),
+    ('June 2027', f"{CAM['exams_end'].replace(' 2027', '')}: last timetabled exam.", 'If illness affected a paper, tell the centre at once. It has only seven days after the last exam in that syllabus to apply for special consideration.'),
+    ('July 2027', f"{CAM['res_as'].replace(' 2027', '')}: AS and A Level results.", 'Have the online results login ready before the day.'),
+    ('August 2027', f"16 August: Cambridge's normal entries close for new subjects in the November series. {CAM['res_ol'].replace(' 2027', '')}: IGCSE and O Level results.", 'Compare the result with what the next school or university needs. Decide on remarks and retakes in the first week.'),
+    ('September 2027', '20 September: last day for enquiries about results. 21 September: last day for November retake entries. Both are for centres.', 'Send requests to your centre well before these dates.'),
+    ('October 2027', 'Late October: Cambridge sends out certificates.', 'Ask your centre how certificates are delivered, and keep them safe for IBCC or university applications.'),
+]
+mtr = ''.join(f'<tr><td><b>{a}</b></td><td data-label="What happens">{b_}</td><td data-label="What to do">{c_}</td></tr>' for a, b_, c_ in mrows)
+mtable = f'<div class="dates-wrap"><table class="dates stack"><thead><tr><th>Month</th><th>What happens</th><th>What your family does</th></tr></thead><tbody>{mtr}</tbody></table></div>'
+brows = [('Cambridge', 'Thursday 4 February 2027', 'Wednesday 17 March 2027'),
+         ('OxfordAQA', 'Monday 22 February 2027', 'Wednesday 14 April 2027'),
+         ('Pearson Edexcel', 'March 2027 (confirm the day with the British Council)', 'Tuesday 13 April 2027')]
+btr = ''.join(f'<tr><td><b>{a}</b></td><td data-label="Normal stage closes">{b_}</td><td data-label="Late stage closes">{c_}</td></tr>' for a, b_, c_ in brows)
+btable = f'<div class="dates-wrap"><table class="dates stack"><thead><tr><th>Board</th><th>Normal stage closes</th><th>Late stage closes</th></tr></thead><tbody>{btr}</tbody></table></div>'
+main = page_hero(f'<a href="{B}/guides/">Guides</a> / June 2027 timeline', 'Guide · Updated 15 December 2026',
+    'O Level, IGCSE and A Level <em>June 2027 Timeline,</em> Month by Month.',
+    'Register by early February 2027, sit the exams between 26 April and 11 June, and collect results on 28 July (AS and A Level) or 17 August (IGCSE and O Level). Remark and November retake requests close around 20 September. Here is what happens each month for Cambridge students, and what to do about it.',
+    '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
+    [('i-calendar', 'December to October'), ('i-file', 'Official dates'), ('i-clip', 'What to do each month')], 'a-level.webp', 'A student planning her revision at home') + f'''
+<section id="timeline">
+  <div class="wrap">
+    <div class="head"><p class="kicker">The whole series</p><h2>From Registration to Certificates.</h2>
+    <p class="lede">School students are entered by their school, so ask the exams officer for the internal cut-off, which comes before Cambridge's. Private candidates register themselves.</p></div>
+    {mtable}
+    <p class="note">Sources, checked 15 December 2026: Cambridge key dates for the <a href="{TL['jun']}" rel="noopener">June 2027</a> and <a href="{TL['nov']}" rel="noopener">November 2027</a> series, its <a href="{TL['cal']}" rel="noopener">2027 monthly calendar</a>, and British Council Pakistan pages on <a href="{TL['reg']}" rel="noopener">registration</a> and <a href="{TL['day']}" rel="noopener">exam day</a>. Cambridge's dates are for exam centres, and your centre will need things from you sooner.</p>
+  </div>
+</section>
+
+<section id="boards" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Private candidates in Pakistan</p><h2>Closing Dates Differ by Exam Board.</h2>
+    <p class="lede">A student mixing boards, such as Cambridge Urdu with Edexcel Maths, has more than one deadline to meet. These are the British Council Pakistan dates for May/June 2027.</p></div>
+    {btable}
+    <p class="note">Living in the Gulf? Each office sets its own dates. See the guides for <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">the UAE</a> and <a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Qatar, Kuwait, Bahrain and Oman</a>.</p>
+  </div>
+</section>
+
+<section id="pinch">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Plan around these</p><h2>Three Tight Spots in the Calendar.</h2></div>
+    <ol class="steps-plain">
+      <li><b>Entries close before mock results settle</b>The normal stage in Pakistan ends in early February, when many students are still finishing the syllabus. Get an honest view of each subject in January, so you enter only what your child can be ready for.</li>
+      <li><b>Normal entries for new November subjects close a day before O Level results</b>First-time November entries are on time until 16 August, and O Level results arrive on 17 August. After that they count as late until Cambridge stops taking them on 21 September. If your child might add a new subject in November, decide before results day.</li>
+      <li><b>Retakes have about five weeks</b>The later 21 September deadline is only for a syllabus your child sat in June. Remark requests close a day earlier, so you may have to choose a retake before a remark comes back.</li>
+    </ol>
+    <div class="cta-row"><a class="btn btn-ghost" href="{PROG_URL}">About the Private Candidate Programme</a></div>
+  </div>
+</section>
+
+<section id="subjects" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">By subject</p><h2>Plan Each Subject's Papers.</h2>
+    <p class="lede">See what each syllabus covers and where students need the most help.</p></div>
+{subj_links()}
+  </div>
+</section>
+
+''' + testimonials(keys=('ansari', 'nabiha', 'dua')) + form_section([], title='Start With a Free Demo.', lede='Tell us the subjects and the exam series. A counsellor will call you to arrange a free demo and a plan that fits the months you have left.', form_title='Register for a free trial lesson', wash=False) + fs + f'''
+<section id="other-guides" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">More guides</p><h2>Read Next.</h2></div>
+    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence for students abroad</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
+  </div>
+</section>
+'''
+h = head('June 2027 Exam Timeline | Valeem', desc, url, 'June 2027 Exam Timeline | Valeem', desc,
+         B + '/online-tuition-saudi-arabia/images/share.jpg', [article, ld, crumbs])
+write(f'{R}/guides/o-level-a-level-exam-timeline-2027/index.html', absimg(page(h, ' data-lead="JUNE 2027 TIMELINE GUIDE"', 'tuition', main), 'online-tuition-saudi-arabia'))
+print('built June 2027 timeline guide')
