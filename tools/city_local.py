@@ -12,6 +12,7 @@ testimonials, so the pages are not near-copies of each other. Facts kept general
 
 LOCAL = {
  'riyadh': dict(
+    answer="Yes, your child can get a one-to-one O Level, IGCSE or A Level tutor in Riyadh without leaving home. Valeem's vetted teachers teach live online in Saudi time, after school or at the weekend, matched to your child's board and syllabus code. Book a free demo first, then choose a monthly plan.",
     h2='Tuition for Riyadh Families, Planned Around Your Week.',
     intro="Riyadh is home to a large Pakistani community, and its children sit in very different classrooms: Cambridge sections of community schools, British and American international schools, and schools that follow Pakistan's federal board. A tutor who only knows one of these is not enough. We match the teacher to your child's board, syllabus code and school calendar, and book classes around Riyadh's traffic-heavy evenings.",
     cases=[('Moving from Matric to O Level', "Students switching from an FBISE school to an O Level or IGCSE section often have gaps in English-medium science and in exam technique. We close those first, subject by subject."),
@@ -22,6 +23,7 @@ LOCAL = {
          ('Do you teach students at British or American schools in Riyadh?', "Yes. We teach IGCSE and A Level for Cambridge and Pearson Edexcel, and support Grades 5 to 8 in English, Maths and Science whatever the school's curriculum.", None)],
     quotes=('qudoos', 'mahrukh', 'zynah')),
  'jeddah': dict(
+    answer='Valeem gives students in Jeddah a one-to-one online teacher for IGCSE, O Level, AS and A2, with classes booked in Saudi time. Teachers are vetted on subject expertise and matched to the exact syllabus. It starts with a free demo class, followed by a monthly plan and a monthly meeting with parents.',
     h2='Tuition for Jeddah Families, From IGCSE to A2.',
     intro="Jeddah's Pakistani and South Asian families have a long Cambridge tradition, and many students take IGCSE or O Level in Grade 10 and then AS and A2 Level over two years. The pressure points are predictable: the jump from IGCSE to AS, the AS exams themselves, and choosing A Level subjects that keep university options open in Saudi Arabia, Pakistan and abroad. We plan for each of them.",
     cases=[('The jump to AS Level', "AS Maths, Physics and Chemistry move much faster than IGCSE. We start with the topics that trip students up in the first term, before mock exams."),
@@ -32,6 +34,7 @@ LOCAL = {
          ('What time are classes for students in Jeddah?', "Usually between 4 pm and 10 pm Saudi time on school days, with weekend slots on Friday and Saturday. The time is agreed with you before the first class.", None)],
     quotes=('jeddah', 'aiza', 'nabiha')),
  'dammam-khobar': dict(
+    answer='Students in Dammam, Al Khobar and Dhahran can study O Level, IGCSE and A Level subjects one-to-one online with Valeem, in Saudi time. A vetted teacher is matched to the board and syllabus, so distance from a tuition centre stops mattering. The first class is a free demo, and plans run monthly.',
     h2='Tuition Across the Eastern Province.',
     intro="Families in Dammam, Al Khobar, Dhahran and nearby towns are spread out, and good subject teachers for O Level and A Level can be hard to find locally, especially for private candidates. Online classes remove the distance: your child learns at home with a vetted teacher, whichever part of the Eastern Province you live in.",
     cases=[('A Level private candidates', "Students who study outside school and register with the British Council in Al Khobar. We give each subject its own teacher and a plan to the exam series."),
@@ -42,6 +45,7 @@ LOCAL = {
          ('My child studies at home. Can you prepare them for A Levels?', "Yes. Our Private Candidate Programme gives each subject a vetted teacher and works back from the exam series, with past papers in the final weeks.", ('Private Candidate Programme', '/private-candidate-programme/'))],
     quotes=('fatima', 'huzaifa', 'affan')),
  'dubai': dict(
+    answer="Valeem offers one-to-one online tuition for IGCSE, O Level and A Level students in Dubai, for Cambridge and Pearson Edexcel. Classes are live, after school in UAE time, with a vetted teacher who knows your child's syllabus. Try a free demo class, then continue on a monthly plan if the teacher is right.",
     h2='Tuition for Dubai Families, Whatever the School.',
     intro="Dubai's schools are regulated by the KHDA and follow many curricula: British, American, IB, Indian and Pakistani. Students on the British track take IGCSE and A Level, mostly with Cambridge or Pearson Edexcel. We match a teacher to the exact board and syllabus your child sits, and book classes after school in UAE time.",
     cases=[('IGCSE alongside a busy school week', "One-to-one support in the two or three subjects that need it most, without a drive to a tuition centre."),
@@ -52,6 +56,7 @@ LOCAL = {
          ('What time are classes for students in Dubai?', "Usually between 3 pm and 9 pm UAE time on weekdays, or at the weekend. The time is agreed with you before the first class.", None)],
     quotes=('naufal', 'akifa', 'dua')),
  'abu-dhabi': dict(
+    answer='In Abu Dhabi and Al Ain, Valeem teaches IGCSE, O Level and A Level subjects live online, one student to one teacher. Your child keeps the same vetted teacher each week, at a time that fits UAE school hours. Families start with a free demo class and then move to a monthly plan.',
     h2='Tuition for Abu Dhabi and Al Ain Families.',
     intro="Schools in Abu Dhabi and Al Ain are regulated by ADEK, and many British-curriculum schools prepare students for IGCSE and A Level. Families often look for support in the sciences and Maths at A Level, and in the subjects their school doesn't teach. Classes run online in UAE time, so distance across the emirate doesn't matter.",
     cases=[('A Level sciences', "Physics, Chemistry and Biology for students aiming at medicine or engineering, in the UAE, Pakistan or abroad."),
@@ -62,6 +67,7 @@ LOCAL = {
          ('What time are classes for students in Abu Dhabi?', "Usually between 3 pm and 9 pm UAE time on weekdays, or at the weekend. The time is agreed with you before the first class.", None)],
     quotes=('minahil', 'shireen', 'taha')),
  'sharjah': dict(
+    answer='Families in Sharjah and Ajman can book one-to-one online tuition with Valeem for IGCSE, O Level and A Level, with no evening drive to Dubai. Classes are live, in UAE time, with a vetted teacher matched to the syllabus. A free demo comes first, so your child meets the teacher before you commit.',
     h2='Tuition for Sharjah and Ajman Families.',
     intro="Sharjah's private schools are overseen by SPEA, and Sharjah and Ajman are home to many Pakistani families whose children take IGCSE, O Level or Pakistan's federal board exams. Evening traffic towards Dubai makes after-school tuition centres hard to reach, which is exactly where online one-to-one classes help.",
     cases=[('No evening drive', "Classes at home after school in UAE time, so there is no commute to a tuition centre in Sharjah or Dubai."),

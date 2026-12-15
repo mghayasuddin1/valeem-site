@@ -19,6 +19,7 @@ B = 'https://www.valeem.com'
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from city_local import LOCAL
+UPDATED = '15 December 2026'
 _src = open(os.path.join(HERE, 'build_site.py'), encoding='utf-8').read()
 _lib = {'__file__': os.path.join(HERE, 'build_site.py')}
 exec(_src[:_src.index('# =====================================================================\n# HOMEPAGE')], _lib)
@@ -173,9 +174,9 @@ def build(base, c, k):
     s = s.replace(f'<body data-lead="{k["lead"]}"', f'<body data-lead="{c["lead"]}"')
     sub(re.escape(f'<p class="crumbs"><a href="/">Home</a> / {k["crumb"]}</p>'),
         f'<p class="crumbs"><a href="/">Home</a> / <a href="{F}">{html.escape(k["crumb"])}</a> / {n}</p>')
-    sub(re.escape(f'<p class="kicker">Live Online Tuition · {k["kicker"]}</p>'), f'<p class="kicker">Live Online Tuition · {n}</p>')
+    sub(re.escape(f'<p class="kicker">Live Online Tuition · {k["kicker"]}</p>'), f'<p class="kicker">{n} · Updated {UPDATED}</p>')
     sub(r'<h1>.*?</h1>', f'<h1>IGCSE, O Level and A Level Tuition in {n}, <em>live and one-to-one.</em></h1>', re.S)
-    s, cnt = re.subn(r'(<section class="page-hero">.*?<p class="lede">).*?(</p>)', lambda m: m.group(1) + html.escape(t['lede']) + m.group(2), s, count=1, flags=re.S)
+    s, cnt = re.subn(r'(<section class="page-hero">.*?<p class="lede">).*?(</p>)', lambda m: m.group(1) + html.escape(LOCAL[c['slug']]['answer']) + m.group(2), s, count=1, flags=re.S)
     assert cnt == 1
     i = s.index('<section id="levels"')
     s = s[:i] + local_section(c) + city_section(c, k) + s[i:]

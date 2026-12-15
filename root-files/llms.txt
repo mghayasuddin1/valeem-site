@@ -77,6 +77,10 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 - All guides: https://www.valeem.com/guides/
 - Private candidates in Qatar, Kuwait, Bahrain and Oman (British Council rules on age, ID and school letters; June 2027 dates): https://www.valeem.com/guides/private-candidates-qatar-kuwait-bahrain-oman/
 - June 2027 exam timeline, month by month (registration, exams 26 April to 11 June, results 28 July and 17 August, remarks, retakes): https://www.valeem.com/guides/o-level-a-level-exam-timeline-2027/
+- British Council exam fees explained (what you pay for, where 2027 amounts are shown, refund rules by country): https://www.valeem.com/guides/british-council-exam-fees/
+- Alternative to Practical, O Level Physics, Chemistry and Biology Paper 4: https://www.valeem.com/guides/alternative-to-practical-o-level-science/
+- A Levels without attending a school (private candidates): https://www.valeem.com/guides/a-levels-without-school/
+- Moving back to Pakistan from the Gulf (school, board and IBCC options by grade): https://www.valeem.com/guides/moving-back-to-pakistan-from-the-gulf/
 - IBCC equivalence for Pakistani students abroad (when Urdu, Islamiyat and Pakistan Studies are needed): https://www.valeem.com/guides/ibcc-equivalence-o-level-a-level/
 - Private candidates in Saudi Arabia: https://www.valeem.com/online-tuition-saudi-arabia/private-candidate-guide/
 - Private candidates in the UAE: https://www.valeem.com/online-tuition-uae/private-candidate-guide/
@@ -96,6 +100,9 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 - O Level Urdu First Language (3247): https://www.valeem.com/online-tuition/o-level-urdu-3247/
 - IGCSE Mathematics (0580): https://www.valeem.com/online-tuition/igcse-mathematics-0580/
 - IGCSE Pakistan Studies (0448): https://www.valeem.com/online-tuition/igcse-pakistan-studies-0448/
+- IGCSE Islamiyat (0493): https://www.valeem.com/online-tuition/igcse-islamiyat-0493/
+- IGCSE Urdu as a Second Language (0539): https://www.valeem.com/online-tuition/igcse-urdu-0539/
+- A Level Urdu Language & Literature (9866, replaces 9686 from June 2027, centres in Pakistan only): https://www.valeem.com/online-tuition/a-level-urdu-9866/
 - A Level Mathematics (9709): https://www.valeem.com/online-tuition/a-level-mathematics-9709/
 - A Level Physics (9702): https://www.valeem.com/online-tuition/a-level-physics-9702/
 - A Level Chemistry (9701): https://www.valeem.com/online-tuition/a-level-chemistry-9701/

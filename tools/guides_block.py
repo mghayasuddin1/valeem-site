@@ -76,7 +76,7 @@ def pc_guide(k):
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": pname, "item": B + ppath},
         {"@type": "ListItem", "position": 3, "name": "Private candidate guide", "item": url}]}
-    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li><li><a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 exam timeline, month by month</a></li>'
+    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li><li><a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 exam timeline, month by month</a></li><li><a href="{B}/guides/british-council-exam-fees/">British Council exam fees explained</a></li><li><a href="{B}/guides/a-levels-without-school/">A Levels without a school</a></li><li><a href="{B}/guides/moving-back-to-pakistan-from-the-gulf/">Moving back to Pakistan from the Gulf</a></li>'
     main = page_hero(f'<a href="{B}{ppath}">{pname}</a> / Private candidate guide', 'Guide · Updated 13 December 2026',
         f"Sitting O Levels, IGCSEs or A Levels as a <em>Private Candidate in {c['The']}.</em>",
         f"How registration works in {c['the']}, the May/June 2027 deadlines, fees, documents and how to prepare in time.",
@@ -169,6 +169,10 @@ GUIDES = [
   (f"{B}/guides/o-level-private-candidate-pakistan/", "Private candidates in Pakistan", "The British Council SRS, the 4 February 2027 deadline, fees and how to prepare."),
   (f"{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/", "Private candidates in Qatar, Kuwait, Bahrain and Oman", "How each British Council office handles private entries, the ID and school letters it asks for, and the June 2027 dates."),
   (f"{B}/guides/o-level-a-level-exam-timeline-2027/", "June 2027 exam timeline, month by month", "What to do and when, from registration in December to certificates in October."),
+  (f"{B}/guides/british-council-exam-fees/", "British Council exam fees explained", "What makes up the cost, where to see the exact amount, late fees and refund rules by country."),
+  (f"{B}/guides/a-levels-without-school/", "Can you do A Levels without a school?", "How private entry works, which subjects suit it and where lab exams get in the way."),
+  (f"{B}/guides/alternative-to-practical-o-level-science/", "Alternative to Practical: O Level sciences", "What Paper 4 asks for in Physics, Chemistry and Biology, and how to prepare without a lab."),
+  (f"{B}/guides/moving-back-to-pakistan-from-the-gulf/", "Moving back to Pakistan from the Gulf", "School, board and exam options by grade, and what to sort out before you leave."),
   (f"{B}/guides/ibcc-equivalence-o-level-a-level/", "IBCC equivalence for students abroad", "Which O and A Level subjects Pakistani students in the Gulf need, including Urdu, Islamiyat and Pakistan Studies."),
   (PROG_URL, "The Valeem Private Candidate Programme", "One-to-one teachers and a plan to the exam series for students sitting exams privately."),
   (f"{B}/homeschool-pathways/", "Homeschooling towards IGCSE and O Level", "A structured online programme for ages 7 to 14, leading to Cambridge exams."),
@@ -239,7 +243,7 @@ main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / Private Ca
       <li><b>Monthly progress meetings</b>You meet the teacher every month. The counsellor is there for anything in between, including registration dates.</li>
       <li><b>Exam practice</b>Timed past papers, marked the way examiners mark them, in the weeks before the exams.</li>
     </ol>
-    <p class="note">Registering for the exams? Read our guides for <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">the UAE</a>, <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>, and <a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Qatar, Kuwait, Bahrain and Oman</a>. The <a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 timeline</a> shows what to do each month.</p>
+    <p class="note">Registering for the exams? Read our guides for <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">the UAE</a>, <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>, and <a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Qatar, Kuwait, Bahrain and Oman</a>. The <a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 timeline</a> shows what to do each month, and our guide to <a href="{B}/guides/a-levels-without-school/">A Levels without a school</a> covers the route after O Level.</p>
   </div>
 </section>
 ''' + vet_section(title='Every Teacher Passes Four Checks.') + fees_section() + testimonials(keys=('fatima', 'aiza', 'zynah')) + form_section([], title='Book a Free Demo.', lede='Tell us the subjects and the exam series. A counsellor will call you to arrange a free demo and a study plan.', form_title='Register for a free trial lesson', wash=True) + fs
@@ -294,7 +298,7 @@ main = page_hero(f'<a href="{B}/guides/">Guides</a> / IBCC equivalence', 'Guide 
       <li><b>Which university route?</b>Medicine needs Physics, Chemistry and Biology; engineering needs Physics, Chemistry and Mathematics. Choose the O Level sciences to match.</li>
       <li><b>Does the school offer the subjects?</b>Many Gulf schools don't teach Urdu, Islamiyat or Pakistan Studies. Students can study them online and sit them as private candidates.</li>
     </ol>
-    <div class="cta-row"><a class="btn btn-ghost" href="{B}/online-tuition/o-level-islamiyat-2058/">O Level Islamiyat</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-urdu-3247/">O Level Urdu</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-pakistan-studies-2059/">O Level Pakistan Studies</a></div>
+    <div class="cta-row"><a class="btn btn-ghost" href="{B}/online-tuition/o-level-islamiyat-2058/">O Level Islamiyat</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-urdu-3247/">O Level Urdu</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-pakistan-studies-2059/">O Level Pakistan Studies</a> <a class="btn btn-ghost" href="{B}/guides/moving-back-to-pakistan-from-the-gulf/">Moving Back to Pakistan</a></div>
   </div>
 </section>
 ''' + testimonials(keys=('affan', 'nabiha', 'fatima')) + form_section([], title='Plan the Right Subjects With Us.', lede='Tell us your child\'s grade and plans. A counsellor will call you to arrange a free demo and a subject plan.', form_title='Register for a free trial lesson', wash=False) + fs
@@ -504,3 +508,5 @@ h = head('June 2027 Exam Timeline | Valeem', desc, url, 'June 2027 Exam Timeline
          B + '/online-tuition-saudi-arabia/images/share.jpg', [article, ld, crumbs])
 write(f'{R}/guides/o-level-a-level-exam-timeline-2027/index.html', absimg(page(h, ' data-lead="JUNE 2027 TIMELINE GUIDE"', 'tuition', main), 'online-tuition-saudi-arabia'))
 print('built June 2027 timeline guide')
+
+exec(open(os.path.join(HERE, 'guides_more.py')).read())

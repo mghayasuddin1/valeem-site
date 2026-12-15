@@ -26,7 +26,7 @@ def subj_quotes(code):
     return tuple(first + rest)[:3]
 # =====================================================================
 sys.path.insert(0, HERE)
-from subject_detail import DETAIL
+from subject_detail import DETAIL, ANSWER, UPDATED
 
 
 def exam_section(d, full, code):
@@ -48,10 +48,24 @@ def exam_section(d, full, code):
 '''
 
 
+def extra_section(x):
+    """Optional subject-only section: (kicker, h2, intro, [(title, text), ...])."""
+    k_, h_, i_, cards_ = x
+    cards = ''.join(f'<div class="guide-card"><h3>{t_}</h3><p>{d_}</p></div>' for t_, d_ in cards_)
+    return f'''
+<section id="about-subject">
+  <div class="wrap">
+    <div class="head"><p class="kicker">{k_}</p><h2>{h_}</h2><p class="lede">{i_}</p></div>
+    <div class="guide-cards">{cards}</div>
+  </div>
+</section>
+'''
+
+
 for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     full = f'{lvl} {name}'
     url = f'{B}/online-tuition/{slug}/'
-    lvl_full = {'O Level': 'Cambridge O Level', 'IGCSE': 'Cambridge IGCSE', 'A Level': 'Cambridge International AS & A Level'}[lvl]
+    lvl_full = {'O Level': 'Cambridge O Level', 'IGCSE': 'Cambridge IGCSE', 'A Level': 'Cambridge International A Level' if code == '9866' else 'Cambridge International AS & A Level'}[lvl]
     q = [("", [
         (f"Do you offer one-to-one {full} tuition online?", f"Yes. Valeem teaches {lvl_full} {name} ({code}) live and one-to-one online. Your child's teacher has proven expertise in {name}, an A or B grade in the subject or a degree such as a BSc, MSc or PhD, and has passed our interview on subject depth and communication, then our training."),
         (f"What does {full} {code} tuition cover?", f"The full {name} {code} syllabus: " + ', '.join(t.lower() if i else t for i, t in enumerate(topics[:-1])) + f" and {topics[-1].lower()}, with past-paper practice and exam technique."),
@@ -71,12 +85,15 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": "Online Tuition", "item": B + "/online-tuition/"},
         {"@type": "ListItem", "position": 3, "name": f"{full} {code}", "item": url}]}
+    cambridge_only = 'extra' in DETAIL.get(slug, {})  # Urdu and Islamiyat pages: no other-board claim
+    boards_txt = '' if cambridge_only else f' Studying {name} with another board? We teach it for these too:'
+    boards_html = '' if cambridge_only else boards_strip(label='Boards')
     tlis = '\n'.join(f'        <li>{TICK}{t}</li>' for t in topics)
     prog = 'Online Tuition: A Level' if lvl == 'A Level' else 'Online Tuition: IGCSE or O Level'
-    main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Online Tuition · {lvl} · Syllabus {code}',
+    main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED}',
         f'{full} {code} Tuition, <em>Live and One-to-One.</em>',
-        f'{focus} A vetted {name} teacher, classes at your time, and a free demo before you decide.',
-        f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a Free {name} Demo</a>' + WA_BTN,
+        ANSWER[slug],
+        f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a Free {name.split(' as a ')[0].split(' Language &')[0]} Demo</a>' + WA_BTN,
         GULF_PILLS, 'levels.webp', f'A student smiling at his laptop during a live {name} lesson') + f'''
 <section id="syllabus">
   <div class="wrap">
@@ -88,11 +105,11 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     <ul class="topics">
 {tlis}
     </ul>
-    <p class="note">Topic areas follow the {lvl_full} {name} {code} syllabus. We always teach the version for your child's exam year. Studying {name} with another board? We teach it for these too:</p>
-    {boards_strip(label='Boards')}
+    <p class="note">Topic areas follow the {lvl_full} {name} {code} syllabus. We always teach the version for your child's exam year.{boards_txt}</p>
+    {boards_html}
   </div>
 </section>
-{exam_section(DETAIL[slug], full, code) if slug in DETAIL else ''}
+{exam_section(DETAIL[slug], full, code) if slug in DETAIL else ''}{extra_section(DETAIL[slug]['extra']) if 'extra' in DETAIL.get(slug, {}) else ''}
 
 <section id="classes" class="wash">
   <div class="wrap feat">
