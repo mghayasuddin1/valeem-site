@@ -76,7 +76,7 @@ def pc_guide(k):
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": pname, "item": B + ppath},
         {"@type": "ListItem", "position": 3, "name": "Private candidate guide", "item": url}]}
-    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k)
+    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li>'
     main = page_hero(f'<a href="{B}{ppath}">{pname}</a> / Private candidate guide', 'Guide · Updated 13 December 2026',
         f"Sitting O Levels, IGCSEs or A Levels as a <em>Private Candidate in {c['The']}.</em>",
         f"How registration works in {c['the']}, the May/June 2027 deadlines, fees, documents and how to prepare in time.",
@@ -167,6 +167,7 @@ GUIDES = [
   (f"{B}/online-tuition-saudi-arabia/private-candidate-guide/", "Private candidates in Saudi Arabia", "Registering with the British Council in the Kingdom: June 2027 dates, fees and documents."),
   (f"{B}/online-tuition-uae/private-candidate-guide/", "Private candidates in the UAE", "Sitting IGCSEs or O Levels privately in Dubai, Abu Dhabi or Sharjah, step by step."),
   (f"{B}/guides/o-level-private-candidate-pakistan/", "Private candidates in Pakistan", "The British Council SRS, the 4 February 2027 deadline, fees and how to prepare."),
+  (f"{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/", "Private candidates in Qatar, Kuwait, Bahrain and Oman", "How each British Council office handles private entries, the ID and school letters it asks for, and the June 2027 dates."),
   (f"{B}/guides/ibcc-equivalence-o-level-a-level/", "IBCC equivalence for students abroad", "Which O and A Level subjects Pakistani students in the Gulf need, including Urdu, Islamiyat and Pakistan Studies."),
   (PROG_URL, "The Valeem Private Candidate Programme", "One-to-one teachers and a plan to the exam series for students sitting exams privately."),
   (f"{B}/homeschool-pathways/", "Homeschooling towards IGCSE and O Level", "A structured online programme for ages 7 to 14, leading to Cambridge exams."),
@@ -185,7 +186,7 @@ coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Va
 crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": url}]}
 main = page_hero('Guides', 'Guides for parents and students', 'Clear Answers on <em>Exams, Registration and Study.</em>',
-    'Practical guides for families sitting O Level, IGCSE and A Level exams, at school or as private candidates, in Saudi Arabia, the UAE and Pakistan.',
+    'Practical guides for families sitting O Level, IGCSE and A Level exams, at school or as private candidates, in Saudi Arabia, the UAE, Pakistan and the rest of the Gulf.',
     '<a class="btn btn-primary" href="#demo" data-cta="hero">Book a Free Demo</a>' + WA_BTN,
     [('i-file', 'Private candidates'), ('i-calendar', 'Key dates'), ('i-globe', 'Gulf and Pakistan')], 'a-level.webp', 'A student revising at home') + f'''
 <section id="all-guides">
@@ -237,7 +238,7 @@ main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / Private Ca
       <li><b>Monthly progress meetings</b>You meet the teacher every month. The counsellor is there for anything in between, including registration dates.</li>
       <li><b>Exam practice</b>Timed past papers, marked the way examiners mark them, in the weeks before the exams.</li>
     </ol>
-    <p class="note">Registering for the exams? Read our guides for <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">the UAE</a> and <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>.</p>
+    <p class="note">Registering for the exams? Read our guides for <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">the UAE</a>, <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>, and <a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Qatar, Kuwait, Bahrain and Oman</a>.</p>
   </div>
 </section>
 ''' + vet_section(title='Every Teacher Passes Four Checks.') + fees_section() + testimonials(keys=('fatima', 'aiza', 'zynah')) + form_section([], title='Book a Free Demo.', lede='Tell us the subjects and the exam series. A counsellor will call you to arrange a free demo and a study plan.', form_title='Register for a free trial lesson', wash=True) + fs
@@ -299,3 +300,102 @@ main = page_hero(f'<a href="{B}/guides/">Guides</a> / IBCC equivalence', 'Guide 
 h = head('IBCC Equivalence | Valeem', 'IBCC', url, 'IBCC Equivalence | Valeem', 'IBCC', B + '/online-tuition-saudi-arabia/images/share.jpg', [article, ld, crumbs])
 write(f'{R}/guides/ibcc-equivalence-o-level-a-level/index.html', absimg(page(h, ' data-lead="IBCC GUIDE"', 'tuition', main), 'online-tuition-saudi-arabia'))
 print('built IBCC guide')
+
+# ---------- Private candidates in Qatar, Kuwait, Bahrain and Oman (one guide) ----------
+# Checked 14 Dec 2026 against the British Council private candidate pages for Qatar, Kuwait, Bahrain and Oman,
+# the British Council international schools registration page (generic June windows) and Cambridge key dates (CAM_SRC).
+# No office had published May/June 2027 closing dates on 14 Dec 2026, so the page says "confirm" instead of giving dates.
+url = f'{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/'
+G4 = dict(
+    qa='https://www.britishcouncil.qa/en/exam/igcse-school/register/private-candidates',
+    kw='https://www.britishcouncil.com.kw/en/exam/school/how-register/private-candidates',
+    bh='https://www.britishcouncil.bh/en/exam/school/register/private-candidates',
+    om='https://www.britishcouncil.om/en/exam/school-exams/register/private-candidates',
+    gen='https://internationalschools.britishcouncil.org/students/private-candidates/registration')
+q = [("", [
+    ("Can my child sit IGCSE or O Level exams as a private candidate in Qatar, Kuwait, Bahrain or Oman?", "Yes. The British Council office in each country enters private candidates for Cambridge exams, and for Pearson Edexcel too. Qatar, Kuwait and Oman also list OxfordAQA. The rules on age, ID and school letters differ from country to country, so read your own office's page before you register."),
+    ("Is there an age rule for private candidates in Qatar?", "Yes. The British Council in Qatar says private candidates for school exams must be 18 or over. A younger student needs approval, or a No Objection Letter, from the Ministry of Education and Higher Education first, and the office does not process a minor's entry without it."),
+    ("What does the British Council in Kuwait ask for?", "A private candidate must be at least 16 at the time of the exam. Along with a Civil ID or passport, you submit three passport photos and either a school leaving certificate or a No Objection Letter from the school, signed and stamped by the principal. The British Council notes that equivalence from Kuwait's Ministry of Private Education needs 11 years of schooling."),
+    ("How do I register in Bahrain?", "Cambridge entries are made online on the British Council School Registration System. Pearson Edexcel entries use a printed form. You then take the form, two recent passport photos and a copy of your passport or CPR card to the British Council office and pay there. Your entry is only processed once you have paid."),
+    ("How do I register in Oman?", "Start your entry on the British Council School Registration System, then contact the British Council call centre or customer service in Muscat to register and pay. A parent or guardian creates the account for a candidate under 18 and gives consent. Bring your original ID and Statement of Entry to every exam."),
+    ("When do entries close for the May/June 2027 exams?", f"Each office sets its own closing date, a few weeks before Cambridge's final entries deadline of {CAM['final']}. On 14 December 2026 none of the four offices had published its May/June 2027 dates. Expect normal entries to close in February 2027, with late entries after that for an extra fee, and confirm with your office."),
+    ("When are the June 2027 results?", f"Cambridge releases IGCSE and O Level results on {CAM['res_ol']}, and AS and A Level results on {CAM['res_as']}."),
+    ("Does Valeem register students for exams?", "No. Families register directly with the British Council. Valeem prepares the student: a one-to-one teacher for each subject, with classes booked in your local time and a plan that works back from the exam series."),
+])]
+fs, ld = faq(q, title='Private Candidates in Qatar, Kuwait, Bahrain and Oman: Your Questions Answered.')
+desc = "How private candidate entries for IGCSE, O Level and A Level work at the British Council in Qatar, Kuwait, Bahrain and Oman: age rules, ID, school letters and June 2027 dates."
+article = {"@context": "https://schema.org", "@type": "Article", "headline": "Private candidates in Qatar, Kuwait, Bahrain and Oman: IGCSE, O Level and A Level (2027)",
+           "description": desc, "url": url, "author": ORG, "publisher": ORG, "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en"}
+crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": B + "/guides/"},
+    {"@type": "ListItem", "position": 3, "name": "Private candidates in Qatar, Kuwait, Bahrain and Oman", "item": url}]}
+cmp_rows = [
+    ('Qatar', 'Cambridge, Pearson Edexcel, OxfordAQA', 'Online on the SRS, then pay in person at Customer Services, Al Sadd', 'Valid Qatar ID; signed declaration form', '18 and over, or Ministry approval / No Objection Letter for younger students'),
+    ('Kuwait', 'Cambridge, Pearson Edexcel, OxfordAQA', 'Online on the SRS (British Council Kuwait City); pay online, or by cash or KNET at the office within one working day', 'Civil ID or passport; three photos; school leaving certificate or No Objection Letter', 'At least 16 on exam day; a parent registers under-18s'),
+    ('Bahrain', 'Cambridge, Pearson Edexcel', 'Cambridge online on the SRS; Edexcel on a printed form; pay at the office', 'Passport or CPR card copy; two recent photos', 'Ask the office'),
+    ('Oman', 'Cambridge, Pearson Edexcel, OxfordAQA', 'Start on the SRS, then register and pay with the Muscat call centre or customer service', 'Valid ID, used again on exam day', 'A parent creates the account and consents for under-18s'),
+]
+cmp_tr = ''.join(f'<tr><td><b>{a}</b></td><td data-label="Boards">{b_}</td><td data-label="How you register">{c_}</td><td data-label="ID and papers">{d_}</td><td data-label="Age">{e_}</td></tr>' for a, b_, c_, d_, e_ in cmp_rows)
+cmp_table = f'<div class="dates-wrap"><table class="dates stack"><thead><tr><th>Country</th><th>Boards</th><th>How you register</th><th>ID and papers</th><th>Age</th></tr></thead><tbody>{cmp_tr}</tbody></table></div>'
+win_rows = [('Registration opens', 'Around late November to January'),
+            ('Normal entries close', f"February 2027, set by each office before Cambridge's {CAM['final']} deadline (not yet published on 14 December 2026)"),
+            ('Late entries', 'After the normal date, for an extra fee, until the office closes late entries'),
+            ('Exams', 'Late April to ' + CAM['exams_end']),
+            ('IGCSE and O Level results', CAM['res_ol']),
+            ('AS and A Level results', CAM['res_as'])]
+main = page_hero(f'<a href="{B}/guides/">Guides</a> / Qatar, Kuwait, Bahrain and Oman', 'Guide · Updated 14 December 2026',
+    'Private Candidates in <em>Qatar, Kuwait, Bahrain and Oman.</em>',
+    'Yes, your child can sit IGCSE, O Level or A Level exams privately in all four countries, through the British Council. The steps differ: Qatar sets an 18+ rule unless the Ministry approves, Kuwait asks for a school letter, Bahrain takes papers at its office and Oman registers by phone. Entries for June 2027 close around February.',
+    '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
+    [('i-globe', 'Four countries'), ('i-file', 'ID and school letters'), ('i-calendar', 'June 2027 dates')], 'a-level.webp', 'A student revising for her exams at home') + f'''
+<section id="compare">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Country by country</p><h2>How Each British Council Office Handles Private Entries.</h2>
+    <p class="lede">Every office uses the British Council School Registration System (SRS) for Cambridge entries, but what happens next, and who is allowed to enter, is set locally.</p></div>
+    {cmp_table}
+    <p class="note">Sources, checked 14 December 2026: British Council <a href="{G4['qa']}" rel="noopener">Qatar</a>, <a href="{G4['kw']}" rel="noopener">Kuwait</a>, <a href="{G4['bh']}" rel="noopener">Bahrain</a> and <a href="{G4['om']}" rel="noopener">Oman</a> private candidate pages. Rules can change, so read your office's page before you register.</p>
+  </div>
+</section>
+
+<section id="dates" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Key dates</p><h2>The June 2027 Series in the Gulf.</h2>
+    <p class="lede">None of the four offices had published May/June 2027 closing dates on 14 December 2026. Plan on registering in January and early February, and check your office's dates page every week from January.</p></div>
+    {dates_table(win_rows)}
+    <p class="note">Sources: <a href="{CAM_SRC}" rel="noopener">Cambridge key dates for the June 2027 series</a> and the <a href="{G4['gen']}" rel="noopener">British Council private candidate registration page</a>. Fees are charged per subject in local currency, late entries cost more, and each office has its own withdrawal and refund rules.</p>
+  </div>
+</section>
+
+<section id="watch">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Before you register</p><h2>Four Things Families Get Caught On.</h2></div>
+    <ol class="steps-plain">
+      <li><b>The Qatar age rule</b>A Grade 9 or 10 student in Doha can't simply enter online. Ask for the Ministry of Education and Higher Education approval or No Objection Letter early, because the British Council won't process a minor's entry without it.</li>
+      <li><b>The Kuwait school letter</b>A student still enrolled at a Kuwait school needs a No Objection Letter on the school's letterhead, signed and stamped by the principal, or a school leaving certificate. Ask the school weeks before the deadline.</li>
+      <li><b>Paying on time</b>No office processes an entry until it is paid. In Kuwait, offline payment is due within one working day; in Qatar and Bahrain you pay in person at the office.</li>
+      <li><b>Boards and subjects</b>Not every board or subject is offered in every country: Bahrain's page lists Cambridge and Pearson Edexcel only. Check that your subject, for example O Level Urdu 3247 or Islamiyat 2058, is on your office's list before you plan the year.</li>
+    </ol>
+    <div class="cta-row"><a class="btn btn-ghost" href="{PROG_URL}">About the Private Candidate Programme</a></div>
+  </div>
+</section>
+
+<section id="subjects" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Popular subjects</p><h2>What Pakistani Families in the Gulf Study Privately.</h2>
+    <p class="lede">Many Gulf schools don't teach Urdu, Islamiyat or Pakistan Studies, which IBCC can require for a later move to Pakistan. Students study them online and sit them privately. Our <a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC guide</a> explains when they are needed.</p></div>
+{subj_links()}
+  </div>
+</section>
+
+''' + testimonials(keys=('fatima', 'mahrukh', 'aiza')) + form_section([], title="Plan Your Child's Exams With Us.", lede='Tell us the country, subjects and exam series. A counsellor will call you to arrange a free demo and a study plan.', form_title='Register for a free trial lesson', wash=False) + fs + f'''
+<section id="other-guides" class="wash">
+  <div class="wrap">
+    <div class="head"><p class="kicker">More guides</p><h2>Private Candidate Guides by Country.</h2></div>
+    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/">All guides</a></li></ul>
+  </div>
+</section>
+'''
+h = head('Private Candidates: Qatar, Kuwait, Bahrain, Oman | Valeem', desc, url, 'Private Candidates: Qatar, Kuwait, Bahrain, Oman | Valeem', desc,
+         B + '/online-tuition-uae/images/share.jpg', [article, ld, crumbs])
+write(f'{R}/guides/private-candidates-qatar-kuwait-bahrain-oman/index.html', absimg(page(h, ' data-lead="GULF4 PRIVATE CANDIDATE GUIDE"', 'tuition', main), 'online-tuition-uae'))
+print('built Qatar/Kuwait/Bahrain/Oman guide')
