@@ -51,6 +51,8 @@ META = {
        'Sit IGCSE, O Level or A Level privately in Qatar, Kuwait, Bahrain or Oman: British Council rules on age, ID, school letters and June 2027 dates.'),
   'guides/o-level-a-level-exam-timeline-2027/': ('O Level & A Level June 2027 Dates, Month by Month',
        'June 2027 O Level, IGCSE and A Level timeline: registration deadlines, exam dates, results days, remarks, November retakes and certificates.'),
+  'guides/o-level-igcse-results-2027/': ('O Level & IGCSE Results 2027: Dates and How to Check',
+       'O Level and IGCSE results dates for January and August 2027, how to check online, what the marks mean, plus remark and retake deadlines.'),
   'guides/british-council-exam-fees/': ('British Council O Level & A Level Exam Fees (2027)',
        'What the British Council publishes on O Level, IGCSE and A Level exam fees: where 2027 amounts are shown, late fees and refund rules by country.'),
   'guides/alternative-to-practical-o-level-science/': ('Alternative to Practical: O Level Science Paper 4 Guide',

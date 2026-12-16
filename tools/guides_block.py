@@ -76,7 +76,7 @@ def pc_guide(k):
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": pname, "item": B + ppath},
         {"@type": "ListItem", "position": 3, "name": "Private candidate guide", "item": url}]}
-    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li><li><a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 exam timeline, month by month</a></li><li><a href="{B}/guides/british-council-exam-fees/">British Council exam fees explained</a></li><li><a href="{B}/guides/a-levels-without-school/">A Levels without a school</a></li><li><a href="{B}/guides/moving-back-to-pakistan-from-the-gulf/">Moving back to Pakistan from the Gulf</a></li>'
+    others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li><li><a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 exam timeline, month by month</a></li><li><a href="{B}/guides/british-council-exam-fees/">British Council exam fees explained</a></li><li><a href="{B}/guides/a-levels-without-school/">A Levels without a school</a></li><li><a href="{B}/guides/moving-back-to-pakistan-from-the-gulf/">Moving back to Pakistan from the Gulf</a></li><li><a href="{B}/guides/o-level-igcse-results-2027/">O Level and IGCSE results 2027</a></li>'
     main = page_hero(f'<a href="{B}{ppath}">{pname}</a> / Private candidate guide', 'Guide · Updated 13 December 2026',
         f"Sitting O Levels, IGCSEs or A Levels as a <em>Private Candidate in {c['The']}.</em>",
         f"How registration works in {c['the']}, the May/June 2027 deadlines, fees, documents and how to prepare in time.",
@@ -169,6 +169,7 @@ GUIDES = [
   (f"{B}/guides/o-level-private-candidate-pakistan/", "Private candidates in Pakistan", "The British Council SRS, the 4 February 2027 deadline, fees and how to prepare."),
   (f"{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/", "Private candidates in Qatar, Kuwait, Bahrain and Oman", "How each British Council office handles private entries, the ID and school letters it asks for, and the June 2027 dates."),
   (f"{B}/guides/o-level-a-level-exam-timeline-2027/", "June 2027 exam timeline, month by month", "What to do and when, from registration in December to certificates in October."),
+  (f"{B}/guides/o-level-igcse-results-2027/", "O Level and IGCSE results 2027", "Release dates in January and August, how to check, what the marks mean, remarks and retakes."),
   (f"{B}/guides/british-council-exam-fees/", "British Council exam fees explained", "Where the exact 2027 amount is shown, what late entry means and each office's refund rules."),
   (f"{B}/guides/a-levels-without-school/", "Can you do A Levels without a school?", "How private entry works, which subjects suit it and where lab exams get in the way."),
   (f"{B}/guides/alternative-to-practical-o-level-science/", "Alternative to Practical: O Level sciences", "What Paper 4 asks for in Physics, Chemistry and Biology, and how to prepare without a lab."),
@@ -500,7 +501,7 @@ main = page_hero(f'<a href="{B}/guides/">Guides</a> / June 2027 timeline', 'Guid
 <section id="other-guides" class="wash">
   <div class="wrap">
     <div class="head"><p class="kicker">More guides</p><h2>Read Next.</h2></div>
-    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence for students abroad</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
+    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/o-level-igcse-results-2027/">O Level and IGCSE results 2027</a></li><li><a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence for students abroad</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
   </div>
 </section>
 '''
