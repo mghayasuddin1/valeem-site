@@ -19,6 +19,8 @@ META = {
        'Live online classes in coding (Scratch, Python, SQL, Power BI), IELTS, English and Quran for children and adults. Start with a free demo class.'),
   'teach-at-valeem/': ('Online Teaching Jobs: O Level & A Level | Valeem',
        'Teach O Level, IGCSE and A Level students online from home. Flexible hours, students in Saudi Arabia, the UAE and Pakistan. Apply to teach with Valeem.'),
+  'online-tuition-saudi-arabia/free-demo/': ('Free O Level & A Level Demo Class, Saudi Arabia | Valeem',
+       'Book a free one-to-one online demo class for IGCSE, O Level or A Level in Saudi time. Vetted teachers, classes after school and at weekends.'),
   'online-tuition-saudi-arabia/': ('O Level & IGCSE Tutors in Saudi Arabia | Valeem',
        'Online O Level, IGCSE and A Level tutors for families in Riyadh, Jeddah, Dammam and across Saudi Arabia. One-to-one, in Saudi time. Book a free demo.'),
   'online-tuition-saudi-arabia/riyadh/': ('O Level & IGCSE Tutors in Riyadh | Online | Valeem',

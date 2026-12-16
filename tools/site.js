@@ -16,6 +16,8 @@
       if(typeof window.fbq === 'function'){
         if(name === 'demo_form_submit_success') window.fbq('track','Lead', data);
         else if(name === 'whatsapp_click') window.fbq('track','Contact', data);
+        else if(name === 'infinity_form_start' || name === 'demo_form_start') window.fbq('track','Contact', {content_name:'form_start'});
+        else if(name === 'engaged_visit') window.fbq('trackCustom','EngagedVisit', data);
         else window.fbq('trackCustom', name, data);
       }
     }catch(e){}

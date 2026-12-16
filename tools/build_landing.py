@@ -275,6 +275,77 @@ for cc, c in COUNTRIES.items():
     html_ = page(h, f' data-lead="{c["lead"]}" data-country="{cc}"', 'tuition', main, folds=('teachers', 'fees', 'process'))
     write(f"{R}/{c['folder']}/index.html", html_)
 
+# =====================================================================
+# AD LANDING PAGE  /online-tuition-saudi-arabia/free-demo/  (Meta ads; short, form on the first screen)
+# =====================================================================
+url = f'{B}/online-tuition-saudi-arabia/free-demo/'
+LP_WA = 'https://wa.me/923322636574?text=' + 'Hello%2C%20I%27m%20in%20Saudi%20Arabia%20and%20would%20like%20to%20book%20a%20free%20demo%20class%20with%20Valeem.'
+lp_q = [("", [
+    ("What does the free demo include?", "A live one-to-one class with a teacher for your child's subject and level, at a time that suits you in Saudi time. There is no charge and no obligation to continue."),
+    ("When are classes for families in Saudi Arabia?", "Every class is booked in Saudi time (AST, UTC+3), after school or at weekends. The Saudi school week runs Sunday to Thursday, with Friday and Saturday as the weekend."),
+    ("Which levels and subjects do you teach?", "Grade 5 to A Level, including IGCSE and O Level, for Cambridge and Edexcel. Every subject, including Mathematics, Physics, Chemistry, Biology, Economics, English, Urdu and Islamiyat."),
+    ("How much does tuition cost?", "Tuition is a monthly plan. The fee depends on the grade, the number of classes a week and class length. A counsellor shares the fee after the free demo, once we know what your child needs."),
+    ("What happens after I fill in the form?", "A Valeem counsellor messages you on WhatsApp, usually within the next working hour, to understand what your child needs and fix a time for the demo."),
+])]
+lp_fs, lp_ld = faq(lp_q, title='Before You Book: Common Questions.', wash=False)
+main = f"""<section class="page-hero lp-hero">
+  <div class="wrap start-grid">
+    <div class="lp-copy">
+      <p class="crumbs"><a href="{B}/">Home</a> / <a href="{B}/online-tuition-saudi-arabia/">Tuition in Saudi Arabia</a> / Free demo</p>
+      <p class="kicker">For families in Saudi Arabia</p>
+      <h1>Book a Free One-to-One Demo Class, <em>in Saudi Time.</em></h1>
+      <p class="lede">IGCSE, O Level and A Level, Grade 5 upwards. Tell us your child's grade and subject, and a counsellor will arrange a live demo with a suitable teacher.</p>
+      <ul class="ticks lp-ticks">
+        <li>{TICK}650+ teachers, each passing four checks before they teach</li>
+        <li>{TICK}Classes after school and at weekends, in Saudi time</li>
+        <li>{TICK}Teaching online since 2019; most of our families are in the Gulf</li>
+      </ul>
+      <p class="lp-or">Prefer to chat? <a class="btn btn-ghost" data-wa="lp-hero" href="{LP_WA}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Ask on WhatsApp</a></p>
+    </div>
+    <div class="form-card embed" id="demo">
+      <iframe data-infinity="short" src="https://app.startinfinity.com/form/{INF_STUDENT}" title="Book a free demo class" class="inf inf-short"></iframe>
+      <p class="form-alt">Form not loading? <a href="https://app.startinfinity.com/form/{INF_STUDENT}" target="_blank" rel="noopener" data-cta="infinity-open">Open it in a new tab</a> or <a data-wa="lp-form" href="{LP_WA}" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="wash">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">How it works</p>
+      <h2>From Free Demo to Regular Classes.</h2>
+    </div>
+    {timeline()}
+  </div>
+</section>
+""" + testimonials(keys=T_KSA, title='What Families in Saudi Arabia Say.', lede='From families and students in Riyadh, Jeddah, Dammam and across the Kingdom.') + vet_section(title='Every Teacher Passes Four Checks.', foot=False) + lp_fs + f"""
+<section class="wash">
+  <div class="wrap" style="text-align:center">
+    <div class="head" style="margin:0 auto">
+      <h2>Ready for Your Free Demo?</h2>
+      <p class="lede">It takes about a minute. Or message a counsellor on WhatsApp.</p>
+    </div>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="#demo" data-cta="lp-bottom">Book a Free Demo</a> <a class="btn btn-ghost" data-wa="lp-bottom" href="{LP_WA}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
+    <p style="margin-top:18px"><a href="{B}/online-tuition-saudi-arabia/">More about tuition for families in Saudi Arabia</a></p>
+  </div>
+</section>
+"""
+svc = {"@context": "https://schema.org", "@type": "Service", "name": "Free online demo class for families in Saudi Arabia", "serviceType": "Online tutoring",
+       "description": "A free live one-to-one demo class for IGCSE, O Level and A Level students in Saudi Arabia, in Saudi time.",
+       "url": url, "provider": ORG, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}}
+h = head('Free O Level, IGCSE & A Level Demo Class in Saudi Arabia | Valeem',
+         'Book a free one-to-one online demo class for IGCSE, O Level or A Level in Saudi time. Vetted teachers, classes after school and at weekends.',
+         url, 'Free Demo Class for Families in Saudi Arabia | Valeem', 'A free live one-to-one class in Saudi time, with a vetted teacher.',
+         B + '/online-tuition-saudi-arabia/images/share.jpg', [svc, lp_ld, crumbs_ld('Free demo class', url)])
+LP_CSS = ('<style>.lp-hero{padding-top:28px}.lp-hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);margin:6px 0 10px}'
+          '.lp-ticks{grid-template-columns:1fr;margin:14px 0 0}.lp-or{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted)}'
+          '.lp-hero .crumbs{margin-bottom:10px}'
+          '@media (max-width:900px){.lp-hero{padding-top:16px}.lp-hero .start-grid{gap:18px}.lp-hero .lede{font-size:.98rem;margin-bottom:0}.lp-ticks{margin-top:10px}.lp-ticks li{font-size:.93rem}.lp-ticks li:nth-child(3),.lp-or,.lp-hero .crumbs{display:none}}</style>')
+html_ = page(h, ' data-lead="SAUDI AD PAGE" data-country="SA" data-wa-text="Hello, I\'m in Saudi Arabia and would like to book a free demo class with Valeem."', 'tuition', main)
+html_ = html_.replace('</head>', LP_CSS + '\n</head>', 1)
+write(f'{R}/online-tuition-saudi-arabia/free-demo/index.html', absimg(html_, 'online-tuition-saudi-arabia'))
+print('built Saudi free-demo landing page')
+
 exec(open(os.path.join(HERE, 'guides_block.py')).read())
 
 

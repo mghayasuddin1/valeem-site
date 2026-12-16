@@ -36,8 +36,20 @@ js = js[:a] + gal.rstrip() + "\n  }\n\n  if($('#leadForm')){\n" + js[f:b] + '\n 
   $all('iframe[data-infinity]').forEach(function(fr){
     var kind = fr.getAttribute('data-infinity'), seen = false, started = false;
     if('IntersectionObserver' in window){ new IntersectionObserver(function(en, ob){ if(en[0].isIntersecting && !seen){ seen = true; track('infinity_form_view', {form:kind}); ob.disconnect(); } }, {threshold:.3}).observe(fr); }
-    window.addEventListener('blur', function(){ setTimeout(function(){ if(document.activeElement === fr && !started){ started = true; track('infinity_form_start', {form:kind}); } }, 0); });
-  });''' + js[b:]
+    function hit(){ if(document.activeElement === fr && !started){ started = true; track('infinity_form_start', {form:kind}); } }
+    window.addEventListener('blur', function(){ setTimeout(hit, 0); });
+    /* phones don't always fire blur when a field inside the frame is tapped: check focus every second as well */
+    var polls = 0, pt = setInterval(function(){ hit(); if(started || ++polls > 900) clearInterval(pt); }, 1000);
+  });
+
+  /* Engaged visit: 45 seconds with the page in view, and either half the page scrolled or a tap on a button or link */
+  (function(){
+    var secs = 0, deep = false, done = false;
+    function check(){ if(!done && secs >= 45 && deep){ done = true; track('engaged_visit', {page:location.pathname}); } }
+    window.addEventListener('scroll', function(){ var h = document.documentElement; if((h.scrollTop + innerHeight) / h.scrollHeight > 0.5){ deep = true; check(); } }, {passive:true});
+    document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('a,button,summary')){ deep = true; check(); } });
+    var et = setInterval(function(){ if(!document.hidden){ secs++; check(); } if(done || secs > 600) clearInterval(et); }, 1000);
+  })();''' + js[b:]
 # 'still' is defined inside the carousel closure; define it globally for the gallery
 js = js.replace("  /* Programme preselect", "  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n  /* Programme preselect")
 js = js.replace("  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n  hero.style", "  hero.style")
