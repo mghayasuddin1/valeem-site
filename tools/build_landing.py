@@ -340,9 +340,11 @@ h = head('Free O Level, IGCSE & A Level Demo Class in Saudi Arabia | Valeem',
 LP_CSS = ('<style>.lp-hero{padding-top:28px}.lp-hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);margin:6px 0 10px}'
           '.lp-ticks{grid-template-columns:1fr;margin:14px 0 0}.lp-or{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted)}'
           '.lp-hero .crumbs{margin-bottom:10px}'
-          '@media (max-width:900px){.lp-hero{padding-top:16px}.lp-hero .start-grid{gap:18px}.lp-hero .lede{font-size:.98rem;margin-bottom:0}.lp-ticks{margin-top:10px}.lp-ticks li{font-size:.93rem}.lp-ticks li:nth-child(3),.lp-or,.lp-hero .crumbs{display:none}}</style>')
+          '@media (max-width:900px){.lp-chat .lp-or{display:flex!important;margin-top:12px}.lp-hero{padding-top:16px}.lp-hero .start-grid{gap:18px}.lp-hero .lede{font-size:.98rem;margin-bottom:0}.lp-ticks{margin-top:10px}.lp-ticks li{font-size:.93rem}.lp-ticks li:nth-child(3),.lp-or,.lp-hero .crumbs{display:none}}</style>')
 html_ = page(h, ' data-lead="SAUDI AD PAGE" data-country="SA" data-wa-text="Hello, I\'m in Saudi Arabia and would like to book a free demo class with Valeem."', 'tuition', main)
 html_ = html_.replace('</head>', LP_CSS + '\n</head>', 1)
+# ?via=chat (the WhatsApp-route ad): show the WhatsApp button above the form on phones too
+html_ = html_.replace('</head>', '<script>if(/[?&]via=chat/.test(location.search))document.documentElement.classList.add("lp-chat")</script>\n</head>', 1)
 write(f'{R}/online-tuition-saudi-arabia/free-demo/index.html', absimg(html_, 'online-tuition-saudi-arabia'))
 print('built Saudi free-demo landing page')
 
