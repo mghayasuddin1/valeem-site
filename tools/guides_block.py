@@ -174,6 +174,7 @@ GUIDES = [
   (f"{B}/guides/a-levels-without-school/", "Can you do A Levels without a school?", "How private entry works, which subjects suit it and where lab exams get in the way."),
   (f"{B}/guides/alternative-to-practical-o-level-science/", "Alternative to Practical: O Level sciences", "What Paper 4 asks for in Physics, Chemistry and Biology, and how to prepare without a lab."),
   (f"{B}/guides/moving-back-to-pakistan-from-the-gulf/", "Moving back to Pakistan from the Gulf", "School, board and exam options by grade, and what to sort out before you leave."),
+  (f"{B}/guides/o-level-vs-igcse/", "O Level or IGCSE for Pakistani families", "How the two compare on grades, tiers and subjects, what IBCC accepts, and which O Levels Cambridge is moving to IGCSE."),
   (f"{B}/guides/ibcc-equivalence-o-level-a-level/", "IBCC equivalence for students abroad", "Which O and A Level subjects Pakistani students in the Gulf need, including Urdu, Islamiyat and Pakistan Studies."),
   (PROG_URL, "The Valeem Private Candidate Programme", "One-to-one teachers and a plan to the exam series for students sitting exams privately."),
   (f"{B}/homeschool-pathways/", "Homeschooling towards IGCSE and O Level", "A structured online programme for ages 7 to 14, leading to Cambridge exams."),
@@ -297,7 +298,7 @@ main = page_hero(f'<a href="{B}/guides/">Guides</a> / IBCC equivalence', 'Guide 
     <ol class="steps-plain">
       <li><b>Where will your child sit A Levels?</b>If there is any chance it will be in Pakistan, plan Urdu, Islamiyat and Pakistan Studies at O Level now.</li>
       <li><b>Which university route?</b>Medicine needs Physics, Chemistry and Biology; engineering needs Physics, Chemistry and Mathematics. Choose the O Level sciences to match.</li>
-      <li><b>Does the school offer the subjects?</b>Many Gulf schools don't teach Urdu, Islamiyat or Pakistan Studies. Students can study them online and sit them as private candidates.</li>
+      <li><b>Does the school offer the subjects?</b>Many Gulf schools don't teach Urdu, Islamiyat or Pakistan Studies. Students can study them online and sit them as private candidates. O Level or IGCSE versions both count: see <a href="{B}/guides/o-level-vs-igcse/">O Level or IGCSE</a>.</li>
     </ol>
     <div class="cta-row"><a class="btn btn-ghost" href="{B}/online-tuition/o-level-islamiyat-2058/">O Level Islamiyat</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-urdu-3247/">O Level Urdu</a> <a class="btn btn-ghost" href="{B}/online-tuition/o-level-pakistan-studies-2059/">O Level Pakistan Studies</a> <a class="btn btn-ghost" href="{B}/guides/moving-back-to-pakistan-from-the-gulf/">Moving Back to Pakistan</a></div>
   </div>
@@ -501,7 +502,7 @@ main = page_hero(f'<a href="{B}/guides/">Guides</a> / June 2027 timeline', 'Guid
 <section id="other-guides" class="wash">
   <div class="wrap">
     <div class="head"><p class="kicker">More guides</p><h2>Read Next.</h2></div>
-    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/o-level-igcse-results-2027/">O Level and IGCSE results 2027</a></li><li><a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence for students abroad</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
+    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/o-level-igcse-results-2027/">O Level and IGCSE results 2027</a></li><li><a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence for students abroad</a></li><li><a href="{B}/guides/o-level-vs-igcse/">O Level or IGCSE for Pakistani families</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
   </div>
 </section>
 '''

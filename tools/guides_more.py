@@ -68,6 +68,7 @@ REL = {
     'sa': ('Private candidates in Saudi Arabia', '/online-tuition-saudi-arabia/private-candidate-guide/'),
     'ae': ('Private candidates in the UAE', '/online-tuition-uae/private-candidate-guide/'),
     'g4': ('Private candidates in Qatar, Kuwait, Bahrain and Oman', '/guides/private-candidates-qatar-kuwait-bahrain-oman/'),
+    'oi': ('O Level or IGCSE for Pakistani families', '/guides/o-level-vs-igcse/'),
 }
 BCPK = 'https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates'
 
@@ -233,7 +234,7 @@ g_page('moving-back-to-pakistan-from-the-gulf', 'Moving back to Pakistan', 'Movi
     ], 'Moving Back: Your Questions Answered.', 'Moving back to Pakistan from the Gulf: school, board and exam options',
     'Moving back to Pakistan from Saudi Arabia, the UAE or the Gulf: best grade to move, O Level or Matric, IBCC subject rules and documents to collect first.',
     'MOVING BACK GUIDE', ('nabiha', 'affan', 'taha'), 'Plan the Move With a Counsellor.', "Tell us your child's grade, board and when you expect to move. A counsellor will call you to arrange a free demo and a subject plan.",
-    [REL[k] for k in ('ibcc', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
+    [REL[k] for k in ('ibcc', 'oi', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
 
 
 # ---------- 5. O Level and IGCSE results 2027 ----------
@@ -301,4 +302,71 @@ g_page('o-level-igcse-results-2027', 'O Level and IGCSE results 2027', 'O Level 
     ], 'Results 2027: Your Questions Answered.', 'O Level and IGCSE results 2027: release dates, how to check, remarks and retakes',
     'Cambridge O Level and IGCSE results dates for January and August 2027, how to check them, what the marks mean, and the remark and retake deadlines.',
     'RESULTS 2027 GUIDE', ('aiza', 'dua', 'nabiha'), 'Planning a Retake or the Next Level?', 'Send us the subject and the grade. A counsellor will arrange a free demo, and the teacher can see which topics need work first.',
-    [REL[k] for k in ('time', 'ibcc', 'alev', 'pk', 'sa', 'ae')], 'A student planning her next exams after results')
+    [REL[k] for k in ('time', 'ibcc', 'oi', 'alev', 'pk', 'sa', 'ae')], 'A student planning her next exams after results')
+
+
+# ---------- 6. O Level or IGCSE for Pakistani families ----------
+# Sources read 18 Dec 2026:
+# - Cambridge help: "What is the difference between Cambridge IGCSE and Cambridge O Levels" (equivalent grade for grade; O Level A*-E,
+#   IGCSE A*-G; IGCSE core/extended in some subjects; fewer coursework and practical options at O Level; local-need O Level syllabuses).
+# - Cambridge IGCSE 9-1 grading factsheet (A*-G is Cambridge's own scale; 9-1 is an option).
+# - Cambridge "Moving to Cambridge IGCSE" transition page for Administrative Zones 3 and 5: subject list (7707->0452, 4037->0606,
+#   7115/7081->0264, 2281->0455, 2010->0475; phase 2: 5014->0680, 6065->0648, 4024->0580); O Level continues in Zone 4; the page gives
+#   both 2028 and June 2029 for the first phase, so the guide gives no exact first date. It names no countries, so the guide does not
+#   say which zone Pakistan or the Gulf is in.
+# - IBCC British system page, equivalence FAQs and conversion page (GCSE/IGCSE/O Level all count for SSC; minimum E, F and G not accepted;
+#   8 subjects for exams in Pakistan, 5 abroad; 9-1 grades: 1 not accepted).
+# - Subject facts (4024, 0580, 3247, 0539, 2058, 0493, 2059, 0448) as in subject_detail.py, checked 15 Dec 2026.
+GUIDE_DATE, GUIDE_ISO = '18 December 2026', '2026-12-18'
+OI = dict(diff='https://help.cambridgeinternational.org/hc/en-gb/articles/115004449425-What-is-the-difference-between-Cambridge-IGCSE-and-Cambridge-O-Levels',
+          g91='https://www.cambridgeinternational.org/Images/412121-igcse-9-1-grading-factsheet.pdf',
+          tr='https://international.cambridge.org/cambridge-igcse-transition',
+          ib='https://ibcc.edu.pk/equivalence-intro/british-system/', conv='https://ibcc.edu.pk/conversion-for-equivalence/',
+          ibfaq='https://ibcc.edu.pk/faqs/equivalence-faqs/')
+sec = g_sec('compare', 'Side by side', 'O Level and IGCSE at a Glance.', g_table(('', 'Cambridge O Level', 'Cambridge IGCSE'), [
+        ('Level', 'Equivalent to IGCSE, grade for grade', 'Equivalent to O Level, grade for grade'),
+        ('Grades', 'A* to E. Below E is Ungraded.', 'A* to G. Some schools use 9 to 1 instead.'),
+        ('Tiers', 'One paper set for everyone', 'Core and Extended in some subjects, such as Maths 0580'),
+        ('Coursework and practicals', 'Fewer coursework options and more restricted practical options in the sciences', 'Coursework options in many syllabuses'),
+        ('Local subjects', 'Some syllabuses were written for local needs, such as Urdu 3247 and Islamiyat 2058', 'Has its own versions, such as Urdu 0539, Islamiyat 0493 and Pakistan Studies 0448'),
+        ('IBCC in Pakistan', 'Counts towards SSC equivalence', 'Counts the same way, with the same rules')])
+        + f'<p class="note">Sources: <a href="{OI["diff"]}" rel="noopener">Cambridge, the difference between IGCSE and O Level</a>, <a href="{OI["g91"]}" rel="noopener">Cambridge IGCSE grading factsheet</a> and <a href="{OI["ib"]}" rel="noopener">IBCC, British system</a>, checked {GUIDE_DATE}.</p>',
+        'Cambridge says the two are equivalent qualifications. Universities and IBCC do not rank one above the other. The real differences are in grades, tiers and the subjects on offer.') \
+    + g_sec('pairs', 'Same subject, two codes', 'The Subjects Pakistani Families Ask About.', g_table(('Subject', 'O Level', 'IGCSE', 'What differs'), [
+        ('Mathematics', '4024: two papers, one without a calculator', '0580: Core (grades C to G) or Extended (A* to E)', 'IGCSE makes you choose a tier. A Core entry cannot reach A or B.'),
+        ('Urdu', '3247 First Language, June only', '0539 Second Language, June only', '3247 includes set poetry and prose. 0539 tests everyday reading, writing and listening.'),
+        ('Islamiyat', '2058: two papers, answers in English', '0493: two papers, open to private candidates', 'Similar topics. Check which one your centre offers.'),
+        ('Pakistan Studies', '2059: history and environment, two papers', '0448: the same two areas, June only', 'Both cover history and geography of Pakistan.')])
+        + f'<p class="note">From the Cambridge syllabuses behind our subject pages, checked 15 December 2026. Exam detail: <a href="{B}/online-tuition/o-level-mathematics-4024/">O Level Maths</a>, <a href="{B}/online-tuition/igcse-mathematics-0580/">IGCSE Maths</a>, <a href="{B}/online-tuition/o-level-urdu-3247/">O Level Urdu</a>, <a href="{B}/online-tuition/igcse-urdu-0539/">IGCSE Urdu</a>.</p>', wash=True) \
+    + g_sec('ibcc', 'Coming back to Pakistan', 'What IBCC Counts, and What It Doesn\'t.', g_table(('Rule', 'What IBCC says'), [
+        ('Which qualifications', 'GCSE, IGCSE and O Level are all treated as equivalent to SSC, if the subject rules are met'),
+        ('Lowest grade', 'E. Grades F and G are not accepted. On the 9 to 1 scale, grade 1 is not accepted.'),
+        ('Exams taken abroad', 'Five subjects, including English and Mathematics'),
+        ('Exams taken in Pakistan', 'Eight subjects, including English, Mathematics, Urdu, Islamiyat and Pakistan Studies'),
+        ('Urdu', 'Both First Language and Second Language Urdu are accepted')])
+        + '<p style="margin:18px 0">The F and G rule matters for IGCSE. A student in a Core tier who finishes with an F has a pass on the Cambridge certificate that IBCC will not count. If your child might need an equivalence later, aim for grades that IBCC accepts and choose Extended where your child can manage it.</p>'
+        + f'<p class="note">Sources: <a href="{OI["ib"]}" rel="noopener">IBCC, British system</a>, <a href="{OI["conv"]}" rel="noopener">IBCC conversion for equivalence</a> and <a href="{OI["ibfaq"]}" rel="noopener">IBCC FAQs</a>, checked {GUIDE_DATE}. IBCC\'s rules can change, so confirm before you choose subjects.</p>') \
+    + g_sec('change', 'Coming change', 'Cambridge Is Moving Some O Levels to IGCSE.', g_table(('O Level now', 'Becomes IGCSE'), [
+        ('Accounting 7707', '0452'), ('Additional Mathematics 4037', '0606'), ('Business 7115 / 7081', '0264'), ('Economics 2281', '0455'), ('Literature in English 2010', '0475'),
+        ('Later phase: Mathematics 4024', '0580'), ('Later phase: Environmental Management 5014', '0680'), ('Later phase: Food and Nutrition 6065', '0648')])
+        + '<p style="margin:18px 0">This applies to schools in Cambridge Administrative Zones 3 and 5. Cambridge says it will keep running O Levels in Zone 4. Its page names zones, not countries, and gives both 2028 and June 2029 for the first phase, so ask your school or British Council office which zone you are in and when your subjects change. Cambridge says the only change is the qualification name and syllabus code, and that the standard stays the same.</p>'
+        + f'<p class="note">Source: <a href="{OI["tr"]}" rel="noopener">Cambridge, Moving to Cambridge IGCSE</a>, checked {GUIDE_DATE}. Cambridge says a student cannot enter the O Level and IGCSE versions of the same subject in one series.</p>', wash=True) \
+    + g_sec('choose', 'Making the choice', 'Which One Fits Your Family.', g_cards([
+        ('Your Gulf school offers IGCSE', 'Stay with it. Changing board only to get O Level brings no advantage. Add Urdu, Islamiyat or Pakistan Studies as separate subjects if your child may study in Pakistan later.'),
+        ('You expect to move back to Pakistan', 'Either works. What matters is passing Urdu, Islamiyat and Pakistan Studies if exams will be sat in Pakistan, and finishing at E or above in every subject.'),
+        ('A private candidate', 'Ask your British Council office which syllabus codes it takes for private candidates before you buy books. Pick the codes first, then plan the teaching.'),
+        ('A child who finds Maths hard', 'IGCSE Core is a realistic route to a pass in Maths 0580, but the top grade is C. For A Level Maths later, aim for Extended.')])
+        + f'<div class="cta-row"><a class="btn btn-ghost" href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC Equivalence Guide</a> <a class="btn btn-ghost" href="{B}/online-tuition/">All Subjects</a></div>')
+g_page('o-level-vs-igcse', 'O Level or IGCSE', 'O Level or IGCSE: <em>Which Is Right</em> for Pakistani Families?',
+    "Cambridge treats O Level and IGCSE as equivalent, grade for grade, and IBCC counts both for SSC equivalence in Pakistan. The differences are practical: IGCSE grades run to G and some subjects have Core and Extended tiers, while O Level stops at E. For most families, the right choice is the one their school or centre offers.",
+    [('i-file', 'Equivalent qualifications'), ('i-globe', 'Pakistan and the Gulf'), ('i-cap', 'IBCC rules')], sec, [
+    ("Is O Level harder than IGCSE?", "Cambridge says they are equivalent, grade for grade. An A in O Level Maths and an A in IGCSE Extended Maths are the same standard. IGCSE looks easier only because Core tiers and grades F and G exist for students working at a lower level."),
+    ("Do universities in Pakistan accept IGCSE?", "IBCC treats IGCSE, GCSE and O Level as equivalent to SSC when the subject rules are met, and universities and boards use the IBCC certificate. Grades F and G are not accepted."),
+    ("Can my child mix O Level and IGCSE subjects?", "Yes, many students do, for example IGCSE sciences with O Level Urdu and Islamiyat. The one limit Cambridge sets is that a student cannot enter the O Level and IGCSE versions of the same subject in the same series."),
+    ("Is IGCSE 9 to 1 the same as A* to G?", "Same qualification, different scale. Cambridge's own scale is A* to G, and some schools use 9 to 1. IBCC converts both. On the 9 to 1 scale, grade 1 does not count for equivalence."),
+    ("Is Cambridge stopping O Levels?", "Not everywhere. Cambridge is moving some O Level subjects to IGCSE in Administrative Zones 3 and 5 and says O Levels will continue in Zone 4. Ask your school or the British Council which zone applies to you."),
+    ("Does Valeem teach both?", "Yes. Our teachers teach O Level and IGCSE one-to-one online, matched to the exact syllabus code your child is sitting. A counsellor helps you check the codes in the free demo.", ("O Level and IGCSE", B + "/online-tuition/")),
+    ], 'O Level or IGCSE: Your Questions Answered.', 'O Level or IGCSE: which is right for Pakistani families in Pakistan and the Gulf',
+    'O Level vs IGCSE for Pakistani families: grades, Core and Extended tiers, IBCC equivalence rules, and the Cambridge move from O Level to IGCSE.',
+    'O LEVEL VS IGCSE GUIDE', ('aiza', 'taha', 'nabiha'), 'Not Sure Which Codes to Take?', "Tell us your child's grade, school and country. A counsellor will arrange a free demo and help you check the syllabus codes before you register.",
+    [REL[k] for k in ('ibcc', 'move', 'time', 'res', 'pk', 'sa', 'ae')], 'A parent and student comparing exam options')
