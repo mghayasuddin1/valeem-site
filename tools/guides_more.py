@@ -59,6 +59,7 @@ def g_page(slug, crumb, h1, answer, pills, sections, qs, faq_title, headline, de
 REL = {
     'fees': ('British Council exam fees explained', '/guides/british-council-exam-fees/'),
     'time': ('June 2027 exam timeline, month by month', '/guides/o-level-a-level-exam-timeline-2027/'),
+    'res': ('O Level and IGCSE results 2027', '/guides/o-level-igcse-results-2027/'),
     'atp': ('Alternative to Practical for O Level sciences', '/guides/alternative-to-practical-o-level-science/'),
     'alev': ('A Levels without a school', '/guides/a-levels-without-school/'),
     'move': ('Moving back to Pakistan from the Gulf', '/guides/moving-back-to-pakistan-from-the-gulf/'),
@@ -187,7 +188,7 @@ g_page('a-levels-without-school', 'A Levels without a school', 'Can You Do A Lev
     ], 'Private A Levels: Your Questions Answered.', 'Can you do A Levels without going to school? How private A Level entry works',
     'How to take Cambridge A Levels without attending a school: private entry, subjects that work from home, lab exams, AS and A2 timing, and university plans.',
     'A LEVELS WITHOUT SCHOOL GUIDE', ('fatima', 'dua', 'zynah'), 'Plan Your A Levels With Us.', 'Tell us your subjects and when you want to finish. A counsellor will call you to arrange a free demo and talk through a realistic plan.',
-    [REL[k] for k in ('time', 'fees', 'ibcc', 'pk', 'sa')] + [('A Level Maths 9709', '/online-tuition/a-level-mathematics-9709/'), ('A Level Economics 9708', '/online-tuition/a-level-economics-9708/')], 'An A Level student studying at home')
+    [REL[k] for k in ('time', 'res', 'fees', 'ibcc', 'pk', 'sa')] + [('A Level Maths 9709', '/online-tuition/a-level-mathematics-9709/'), ('A Level Economics 9708', '/online-tuition/a-level-economics-9708/')], 'An A Level student studying at home')
 
 # ---------- 4. Moving back to Pakistan ----------
 IB = dict(e2='https://ibcc.edu.pk/wp-content/uploads/2024/08/E2-British.pdf', brit='https://ibcc.edu.pk/equivalence-intro/british-system/', faq='https://ibcc.edu.pk/faqs/equivalence-faqs/', us='https://ibcc.edu.pk/equivalence-intro/us-high-school-diploma/')
@@ -232,4 +233,72 @@ g_page('moving-back-to-pakistan-from-the-gulf', 'Moving back to Pakistan', 'Movi
     ], 'Moving Back: Your Questions Answered.', 'Moving back to Pakistan from the Gulf: school, board and exam options',
     'Moving back to Pakistan from Saudi Arabia, the UAE or the Gulf: best grade to move, O Level or Matric, IBCC subject rules and documents to collect first.',
     'MOVING BACK GUIDE', ('nabiha', 'affan', 'taha'), 'Plan the Move With a Counsellor.', "Tell us your child's grade, board and when you expect to move. A counsellor will call you to arrange a free demo and a subject plan.",
-    [REL[k] for k in ('ibcc', 'pk', 'alev', 'time', 'sa', 'ae')], 'A student preparing for a new school')
+    [REL[k] for k in ('ibcc', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
+
+
+# ---------- 5. O Level and IGCSE results 2027 ----------
+# Sources read 16 Dec 2026:
+# - Cambridge help article "When will November 2026 results be released" (7 and 14 Jan 2027, 06:00 GMT); June 2027 dates as in CAM.
+# - Cambridge monthly calendar 2027 (enquiry deadlines 26 Feb and 20 Sep; November entries 16 Aug and 21 Sep). Its July and August
+#   pages print "28 June" and "17 June" for the results days: typos, the key dates PDF has 28 July and 17 August.
+# - Cambridge enquiries about results guide (services 1, 1S, 2, 2S; outcome normally within 30 days), PUM guide, O Level grading article.
+# - British Council Pakistan results, retakes-remarking and FAQ pages. Its pages disagree on certificates (sent by courier vs collected)
+#   and on timing (2-3 weeks vs about 4), so the guide says ask. Its remark deadline for the November 2026 series was not published.
+# No amounts for remarks on purpose (fees rule).
+GUIDE_DATE, GUIDE_ISO = '16 December 2026', '2026-12-16'
+RS = dict(nov='https://help.cambridgeinternational.org/hc/en-gb/articles/29567611785234-When-will-November-2026-results-be-released',
+          get='https://www.britishcouncil.pk/exam/school/results/getting', rem=BCPK + '/results/retakes-remarking',
+          login='https://myresults.cie.org.uk/cie-candidate-results/login',
+          ear='https://www.cambridgeinternational.org/Images/174737-enquiries-about-results-guide-international-a-guide-for-exams-officers.pdf',
+          pum='https://www.cambridgeinternational.org/Images/209304-a-guide-to-percentage-uniform-marks.pdf',
+          grade='https://help.cambridgeinternational.org/hc/en-gb/articles/20755654658962-How-is-this-syllabus-graded')
+sec = g_sec('dates', 'Release dates', 'When Cambridge Results Come Out in 2027.', g_table(('Exams sat in', 'AS and A Level results', 'O Level and IGCSE results'), [
+        ('October/November 2026', 'Thursday 7 January 2027', 'Thursday 14 January 2027'),
+        ('May/June 2027', 'Wednesday 28 July 2027', 'Tuesday 17 August 2027')])
+        + f'<p style="margin:18px 0">The January results are released at 06:00 GMT. That is 9 am in Saudi Arabia, Qatar, Kuwait and Bahrain, 10 am in the UAE and Oman, and 11 am in Pakistan. We found no release time for the June 2027 series yet.</p>'
+        + f'<p class="note">Sources, checked {GUIDE_DATE}: Cambridge on <a href="{RS["nov"]}" rel="noopener">November 2026 results</a> and its <a href="{TL["jun"]}" rel="noopener">June 2027 key dates</a>. Other boards differ: <a href="{RS["get"]}" rel="noopener">British Council Pakistan</a> lists 7 January for OxfordAQA GCSE and 21 January for Pearson Edexcel International GCSE.</p>') \
+    + g_sec('check', 'On the day', 'How to See the Result.', g_steps([
+        ('School students: ask the school', 'The school issues the login for the Cambridge results website. Ask the exams officer for it before the term break, not on the morning itself.'),
+        ('Private candidates: use the login from the British Council', f'British Council Pakistan says its office gives you the login for the <a href="{RS["login"]}" rel="noopener">Cambridge candidate results site</a>. Cambridge does not send results to private candidates directly.'),
+        ('Save the statement of results', 'This is the provisional record, and you need a copy for a remark or a retake. The British Council keeps a printed copy for collection. Bring valid ID. A parent collecting it also needs an authorisation letter and the Statement of Entry.'),
+        ('If it says Pending or No Result', 'Pending means the result will follow. No Result means Cambridge could not issue one, for example because a paper was missed. Contact your centre the same day.')])
+        + f'<p class="note">Source: <a href="{RS["get"]}" rel="noopener">British Council Pakistan, getting your results</a>, checked {GUIDE_DATE}. Other offices may work differently, so check with yours.</p>', wash=True) \
+    + g_sec('read', 'Grades and marks', 'What the Numbers on the Statement Mean.', g_table(('Grade', 'Percentage uniform mark', 'O Level', 'IGCSE'), [
+        ('A*', '90 to 100', 'Yes', 'Yes'), ('A', '80 to 89', 'Yes', 'Yes'), ('B', '70 to 79', 'Yes', 'Yes'), ('C', '60 to 69', 'Yes', 'Yes'),
+        ('D', '50 to 59', 'Yes', 'Yes'), ('E', '40 to 49', 'Yes, the lowest grade', 'Yes'), ('F', '30 to 39', 'Not used', 'Yes'), ('G', '20 to 29', 'Not used', 'Yes')])
+        + '<p style="margin:18px 0">The percentage uniform mark shows where your child sits inside the grade. It is not the percentage of marks scored in the papers. A uniform mark of 78 is a B close to an A, whatever the raw total was. It is printed on the statement of results and not on the certificate.</p>'
+        + '<p style="margin:18px 0">O Level stops at E. Work below that is reported as Ungraded on the statement and left off the certificate.</p>'
+        + f'<p class="note">Sources: Cambridge guides to <a href="{RS["pum"]}" rel="noopener">percentage uniform marks</a> and <a href="{RS["grade"]}" rel="noopener">O Level grades</a>, checked {GUIDE_DATE}. Some statements leave the uniform mark out.</p>') \
+    + g_sec('remark', 'If a grade looks wrong', 'Asking for a Remark.', g_table(('Cambridge service', 'What it does', 'When it helps'), [
+        ('Service 1: clerical re-check', 'Checks the marks and the totals again', 'You suspect an adding-up or recording mistake'),
+        ('Service 2: review of marking', 'Looks at the marking again against the mark scheme, and includes the Service 1 checks', 'The grade is far from the mocks, or very close to the next boundary'),
+        ('Service 1S or 2S', 'The same service plus a copy of the marked script', 'You want to see where marks went before a retake')])
+        + '<p style="margin:18px 0">The request goes through the school or the British Council, never from the family to Cambridge. The grade can go up, go down or stay the same, so ask the subject teacher first. Multiple-choice papers cannot have a review of marking. Cambridge normally sends the outcome within 30 days of receiving the request.</p>'
+        + g_table(('Results from', 'Cambridge stops taking requests', 'Your own deadline'), [
+        ('January 2027', '26 February 2027', 'Earlier. Ask your centre in results week.'),
+        ('July and August 2027', '20 September 2027', 'Earlier. For June 2026 results, British Council Pakistan stopped on 10 September.')])
+        + f'<p class="note">Sources, checked {GUIDE_DATE}: <a href="{RS["ear"]}" rel="noopener">Cambridge enquiries about results guide</a>, <a href="{TL["cal"]}" rel="noopener">Cambridge 2027 calendar</a> and <a href="{RS["rem"]}" rel="noopener">British Council Pakistan, retakes and remarking</a>.</p>', wash=True) \
+    + g_sec('next', 'What next', 'Retake Dates Come Quickly After Results.', g_steps([
+        ('January results, June retake', "O Level results arrive on 14 January, and British Council Pakistan's normal Cambridge registration closes on 4 February. That leaves exactly three weeks to decide, gather the documents and pay. The late stage runs to 17 March."),
+        ('August results, November retake', "Cambridge takes retake entries from centres until 21 September 2027, for a syllabus your child sat in June. A subject new to your child has an earlier normal deadline, 16 August, which is the day before O Level results."),
+        ('What a retake needs', 'British Council Pakistan asks for the previous centre and candidate numbers and a copy of the latest statement of results. It counts an entry as a retake when the same syllabus was sat within the past year, and says the highest grade counts.'),
+        ('Remark and retake together', 'A remark result may come back after the retake deadline. If the grade matters for a school place, register for the retake while you wait, and ask your centre first what happens to the entry if the grade changes.'),
+        ('Going on to A Level', 'Choose A Level subjects from the final grades, and look hardest at the subjects the next course builds on. A thin B in Maths needs summer work before A Level Maths starts.')])
+        + f'<p class="note">Full list of dates: <a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 timeline, month by month</a>. Registering in the Gulf? Each British Council office sets its own closing date.</p>') \
+    + g_sec('cert', 'The paper copy', 'Certificates, and What IBCC Accepts.',
+        '<p style="margin:18px 0">The statement of results is provisional, and the certificate confirms it. Cambridge sends certificates to centres around late March for the November series, and in late October for June. British Council Pakistan keeps uncollected certificates for one year. Its pages mention both courier delivery and collection, so confirm your address and the method when results come out.</p>'
+        + f'<p style="margin:18px 0">For equivalence in Pakistan, IBCC asks for original certificates. It does not accept downloaded results, or statements older than six months. Our <a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC guide</a> lists the documents and the subjects students abroad need.</p>', wash=True)
+g_page('o-level-igcse-results-2027', 'O Level and IGCSE results 2027', 'O Level and IGCSE Results 2027: <em>Dates, Remarks and Next Steps.</em>',
+    "Cambridge releases O Level and IGCSE results for the October/November 2026 exams on 14 January 2027, and for May/June 2027 on 17 August 2027. AS and A Level results come earlier, on 7 January and 28 July. Students see them online with a login from their school or the British Council.",
+    [('i-calendar', 'January and August 2027'), ('i-clip', 'Remarks'), ('i-loop', 'Retakes')], sec, [
+    ("When is the O Level result for October/November 2026?", "Thursday 14 January 2027 at 06:00 GMT, which is 11 am in Pakistan, 9 am in Saudi Arabia and 10 am in the UAE. IGCSE results come out at the same time."),
+    ("When will the May/June 2027 O Level results be announced?", "Tuesday 17 August 2027 for Cambridge O Level and IGCSE. AS and A Level results come out on Wednesday 28 July 2027."),
+    ("How can a private candidate check the result online?", "Use the Cambridge candidate results website with the login your British Council office gives you. If it hasn't reached you a week before results day, contact that office."),
+    ("Can a grade go down after a remark?", "Yes. British Council Pakistan says a grade may increase, decrease or stay the same. Ask the subject teacher to look at the uniform mark before you apply."),
+    ("Is 78 on the statement the same as 78% in the exam?", "No. It is a uniform mark, which places the student within a grade. B runs from 70 to 79, so 78 is a high B. The raw marks needed for each grade change from one series to the next."),
+    ("Can my child retake O Levels in June 2027 after January results?", "Yes, if the subject is offered in June. In Pakistan the normal stage for Cambridge closes on 4 February 2027, three weeks after O Level results, and the late stage on 17 March."),
+    ("Which grade counts if a subject is taken twice?", "British Council Pakistan says the highest grade counts. Universities and schools can have their own rules on retakes, so check with the one your child is applying to."),
+    ], 'Results 2027: Your Questions Answered.', 'O Level and IGCSE results 2027: release dates, how to check, remarks and retakes',
+    'Cambridge O Level and IGCSE results dates for January and August 2027, how to check them, what the marks mean, and the remark and retake deadlines.',
+    'RESULTS 2027 GUIDE', ('aiza', 'dua', 'nabiha'), 'Planning a Retake or the Next Level?', 'Send us the subject and the grade. A counsellor will arrange a free demo, and the teacher can see which topics need work first.',
+    [REL[k] for k in ('time', 'ibcc', 'alev', 'pk', 'sa', 'ae')], 'A student planning her next exams after results')
