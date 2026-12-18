@@ -98,11 +98,15 @@ SUBJ = {
   'a-level-biology-9700': ('A Level Biology 9700', 'A Level Biology 9700'),
   'a-level-economics-9708': ('A Level Economics 9708', 'A Level Economics 9708'),
 }
+# 18 Dec 2026 (Work queue #20): titles lead with the plain words people search
+# ("O Level Maths", "A Level Physics"); the syllabus code comes second, in brackets.
 for slug, (short, full) in SUBJ.items():
-    t = f'{short} Online Tutor | Valeem'
-    if len(t) > 60: t = f'{short} Tutor | Valeem'
-    META[f'online-tuition/{slug}/'] = (t,
-        f'One-to-one online {full} tuition with a vetted teacher. Past papers, topic plans and classes in your time zone. Free demo.')
+    name, code = short.rsplit(' ', 1)
+    t = f'{name} Tutor Online ({code}) | Valeem'
+    if len(t) > 60: t = f'{name} Tutor ({code}) | Valeem'
+    d = f'{name} ({code}) online tuition, one to one with a vetted teacher. Syllabus topics, past papers and classes in your time zone. Free demo.'
+    if len(d) > 155: d = f'{name} ({code}) one-to-one online tuition with a vetted teacher. Past papers and classes in your time zone. Free demo.'
+    META[f'online-tuition/{slug}/'] = (t, d)
 
 EXTRA = {}  # pages added by other builders register here via tools/seo_meta_extra.py if present
 try:
