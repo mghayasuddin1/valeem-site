@@ -316,13 +316,17 @@ g_page('o-level-igcse-results-2027', 'O Level and IGCSE results 2027', 'O Level 
 #   say which zone Pakistan or the Gulf is in.
 # - IBCC British system page, equivalence FAQs and conversion page (GCSE/IGCSE/O Level all count for SSC; minimum E, F and G not accepted;
 #   8 subjects for exams in Pakistan, 5 abroad; 9-1 grades: 1 not accepted).
+# - 19 Dec 2026: British Council Pakistan guide to making entries (MJ25) cover: 'Pakistan (administrative zone 4)'; British Council UAE
+#   Oct/Nov 2026 candidate flyer lists 'Timetable (Zone 4)'. Cambridge's zone lookup was unavailable; no official zone found for Saudi Arabia.
 # - Subject facts (4024, 0580, 3247, 0539, 2058, 0493, 2059, 0448) as in subject_detail.py, checked 15 Dec 2026.
 GUIDE_DATE, GUIDE_ISO = '18 December 2026', '2026-12-18'
 OI = dict(diff='https://help.cambridgeinternational.org/hc/en-gb/articles/115004449425-What-is-the-difference-between-Cambridge-IGCSE-and-Cambridge-O-Levels',
           g91='https://www.cambridgeinternational.org/Images/412121-igcse-9-1-grading-factsheet.pdf',
           tr='https://international.cambridge.org/cambridge-igcse-transition',
           ib='https://ibcc.edu.pk/equivalence-intro/british-system/', conv='https://ibcc.edu.pk/conversion-for-equivalence/',
-          ibfaq='https://ibcc.edu.pk/faqs/equivalence-faqs/')
+          ibfaq='https://ibcc.edu.pk/faqs/equivalence-faqs/',
+          pkz='https://britishcouncil.pk/sites/default/files/guide_to_making_entries_-mj25.pdf',
+          aez='https://www.britishcouncil.ae/sites/default/files/candidate_information_flyer_-_oct_nov_2026.pdf')
 sec = g_sec('compare', 'Side by side', 'O Level and IGCSE at a Glance.', g_table(('', 'Cambridge O Level', 'Cambridge IGCSE'), [
         ('Level', 'Equivalent to IGCSE, grade for grade', 'Equivalent to O Level, grade for grade'),
         ('Grades', 'A* to E. Below E is Ungraded.', 'A* to G. Some schools use 9 to 1 instead.'),
@@ -349,8 +353,8 @@ sec = g_sec('compare', 'Side by side', 'O Level and IGCSE at a Glance.', g_table
     + g_sec('change', 'Coming change', 'Cambridge Is Moving Some O Levels to IGCSE.', g_table(('O Level now', 'Becomes IGCSE'), [
         ('Accounting 7707', '0452'), ('Additional Mathematics 4037', '0606'), ('Business 7115 / 7081', '0264'), ('Economics 2281', '0455'), ('Literature in English 2010', '0475'),
         ('Later phase: Mathematics 4024', '0580'), ('Later phase: Environmental Management 5014', '0680'), ('Later phase: Food and Nutrition 6065', '0648')])
-        + '<p style="margin:18px 0">This applies to schools in Cambridge Administrative Zones 3 and 5. Cambridge says it will keep running O Levels in Zone 4. Its page names zones, not countries, and gives both 2028 and June 2029 for the first phase, so ask your school or British Council office which zone you are in and when your subjects change. Cambridge says the only change is the qualification name and syllabus code, and that the standard stays the same.</p>'
-        + f'<p class="note">Source: <a href="{OI["tr"]}" rel="noopener">Cambridge, Moving to Cambridge IGCSE</a>, checked {GUIDE_DATE}. Cambridge says a student cannot enter the O Level and IGCSE versions of the same subject in one series.</p>', wash=True) \
+        + '<p style="margin:18px 0">This applies to schools in Cambridge Administrative Zones 3 and 5. Cambridge says it will keep running O Levels in Zone 4, and Pakistan is in Zone 4: British Council Pakistan\'s entry guide is headed "Pakistan (administrative zone 4)". British Council UAE also sends its candidates the Zone 4 timetable. So, as things stand, O Level continues in Pakistan and through the British Council in the UAE. We found no official page giving the zone for Saudi Arabia or the other Gulf countries, so ask your school or British Council office there. Cambridge says the only change is the qualification name and syllabus code, and that the standard stays the same.</p>'
+        + f'<p class="note">Sources: <a href="{OI["tr"]}" rel="noopener">Cambridge, Moving to Cambridge IGCSE</a>, <a href="{OI["pkz"]}" rel="noopener">British Council Pakistan guide to making entries</a> and <a href="{OI["aez"]}" rel="noopener">British Council UAE candidate information, Oct/Nov 2026</a>, checked 19 December 2026. Cambridge says a student cannot enter the O Level and IGCSE versions of the same subject in one series.</p>', wash=True) \
     + g_sec('choose', 'Making the choice', 'Which One Fits Your Family.', g_cards([
         ('Your Gulf school offers IGCSE', 'Stay with it. Changing board only to get O Level brings no advantage. Add Urdu, Islamiyat or Pakistan Studies as separate subjects if your child may study in Pakistan later.'),
         ('You expect to move back to Pakistan', 'Either works. What matters is passing Urdu, Islamiyat and Pakistan Studies if exams will be sat in Pakistan, and finishing at E or above in every subject.'),
@@ -364,7 +368,7 @@ g_page('o-level-vs-igcse', 'O Level or IGCSE', 'O Level or IGCSE: <em>Which Is R
     ("Do universities in Pakistan accept IGCSE?", "IBCC treats IGCSE, GCSE and O Level as equivalent to SSC when the subject rules are met, and universities and boards use the IBCC certificate. Grades F and G are not accepted."),
     ("Can my child mix O Level and IGCSE subjects?", "Yes, many students do, for example IGCSE sciences with O Level Urdu and Islamiyat. The one limit Cambridge sets is that a student cannot enter the O Level and IGCSE versions of the same subject in the same series."),
     ("Is IGCSE 9 to 1 the same as A* to G?", "Same qualification, different scale. Cambridge's own scale is A* to G, and some schools use 9 to 1. IBCC converts both. On the 9 to 1 scale, grade 1 does not count for equivalence."),
-    ("Is Cambridge stopping O Levels?", "Not everywhere. Cambridge is moving some O Level subjects to IGCSE in Administrative Zones 3 and 5 and says O Levels will continue in Zone 4. Ask your school or the British Council which zone applies to you."),
+    ("Is Cambridge stopping O Levels in Pakistan?", "No. Cambridge is moving some O Level subjects to IGCSE in Administrative Zones 3 and 5, and says O Levels will continue in Zone 4. Pakistan is in Zone 4, and British Council UAE uses the Zone 4 timetable too. For Saudi Arabia and the rest of the Gulf, ask your school or British Council office which zone applies."),
     ("Does Valeem teach both?", "Yes. Our teachers teach O Level and IGCSE one-to-one online, matched to the exact syllabus code your child is sitting. A counsellor helps you check the codes in the free demo.", ("O Level and IGCSE", B + "/online-tuition/")),
     ], 'O Level or IGCSE: Your Questions Answered.', 'O Level or IGCSE: which is right for Pakistani families in Pakistan and the Gulf',
     'O Level vs IGCSE for Pakistani families: grades, Core and Extended tiers, IBCC equivalence rules, and the Cambridge move from O Level to IGCSE.',
