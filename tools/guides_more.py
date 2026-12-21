@@ -69,6 +69,7 @@ REL = {
     'ae': ('Private candidates in the UAE', '/online-tuition-uae/private-candidate-guide/'),
     'g4': ('Private candidates in Qatar, Kuwait, Bahrain and Oman', '/guides/private-candidates-qatar-kuwait-bahrain-oman/'),
     'oi': ('O Level or IGCSE for Pakistani families', '/guides/o-level-vs-igcse/'),
+    'ig': ('IGCSE or GCSE: the difference for families abroad', '/guides/igcse-vs-gcse/'),
 }
 BCPK = 'https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates'
 
@@ -234,7 +235,7 @@ g_page('moving-back-to-pakistan-from-the-gulf', 'Moving back to Pakistan', 'Movi
     ], 'Moving Back: Your Questions Answered.', 'Moving back to Pakistan from the Gulf: school, board and exam options',
     'Moving back to Pakistan from Saudi Arabia, the UAE or the Gulf: best grade to move, O Level or Matric, IBCC subject rules and documents to collect first.',
     'MOVING BACK GUIDE', ('nabiha', 'affan', 'taha'), 'Plan the Move With a Counsellor.', "Tell us your child's grade, board and when you expect to move. A counsellor will call you to arrange a free demo and a subject plan.",
-    [REL[k] for k in ('ibcc', 'oi', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
+    [REL[k] for k in ('ibcc', 'oi', 'ig', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
 
 
 # ---------- 5. O Level and IGCSE results 2027 ----------
@@ -302,7 +303,7 @@ g_page('o-level-igcse-results-2027', 'O Level and IGCSE results 2027', 'O Level 
     ], 'Results 2027: Your Questions Answered.', 'O Level and IGCSE results 2027: release dates, how to check, remarks and retakes',
     'Cambridge O Level and IGCSE results dates for January and August 2027, how to check them, what the marks mean, and the remark and retake deadlines.',
     'RESULTS 2027 GUIDE', ('aiza', 'dua', 'nabiha'), 'Planning a Retake or the Next Level?', 'Send us the subject and the grade. A counsellor will arrange a free demo, and the teacher can see which topics need work first.',
-    [REL[k] for k in ('time', 'ibcc', 'oi', 'alev', 'pk', 'sa', 'ae')], 'A student planning her next exams after results')
+    [REL[k] for k in ('time', 'ibcc', 'oi', 'ig', 'alev', 'pk', 'sa', 'ae')], 'A student planning her next exams after results')
 
 
 # ---------- 6. O Level or IGCSE for Pakistani families ----------
@@ -373,4 +374,66 @@ g_page('o-level-vs-igcse', 'O Level or IGCSE', 'O Level or IGCSE: <em>Which Is R
     ], 'O Level or IGCSE: Your Questions Answered.', 'O Level or IGCSE: which is right for Pakistani families in Pakistan and the Gulf',
     'O Level vs IGCSE for Pakistani families: grades, Core and Extended tiers, IBCC equivalence rules, and the Cambridge move from O Level to IGCSE.',
     'O LEVEL VS IGCSE GUIDE', ('aiza', 'taha', 'nabiha'), 'Not Sure Which Codes to Take?', "Tell us your child's grade, school and country. A counsellor will arrange a free demo and help you check the syllabus codes before you register.",
-    [REL[k] for k in ('ibcc', 'move', 'time', 'res', 'pk', 'sa', 'ae')], 'A parent and student comparing exam options')
+    [REL[k] for k in ('ig', 'ibcc', 'move', 'time', 'res', 'pk', 'sa', 'ae')], 'A parent and student comparing exam options')
+
+
+# ---------- 7. IGCSE or GCSE ----------
+# Sources read 21 Dec 2026:
+# - Cambridge help: "Is Cambridge IGCSE equivalent to the UK GCSE?" (developed as a GCSE for international use; equivalent subject for
+#   subject, grade for grade; UK NARIC found it comparable; UK NARIC became UK ENIC on 1 March 2021).
+# - Cambridge "Cambridge IGCSE standards and GCSE" (Nov 2019): standard aligned with equivalent qualifications in England; Ofqual has
+#   regulated many Cambridge IGCSEs as Level 1/Level 2; IGCSE stays distinct from GCSE.
+# - Ofqual, GOV.UK "GCSE 9 to 1 grade scale explained" (applies to England; 9 to 1 since 2017) and Ofqual GCSE factsheet for parents
+#   (bottom of 7 = bottom of A, bottom of 4 = bottom of C, bottom of 1 = bottom of G; 9 highest; 4 = DfE 'standard pass'; not directly equivalent).
+# - Pearson "About International GCSEs" (designed for international students; 9-1; over 80 countries; modular route only outside the UK;
+#   Pakistan Studies and Islamic Studies) and Pearson "International GCSE and GCSE: guidance for universities" (GCSE regulated by Ofqual,
+#   International GCSE regulated by Pearson; both two-year, mainly exam based; accepted grade for grade by UK universities incl. Oxford and Cambridge).
+# - IBCC rules as in the O Level or IGCSE guide (checked 18 Dec 2026). Tier grade ranges for UK GCSE were not on any page read: not stated.
+GUIDE_DATE, GUIDE_ISO = '21 December 2026', '2026-12-21'
+IG = dict(eq='https://help.cambridgeinternational.org/hc/en-gb/articles/115004310889-Is-Cambridge-IGCSE-equivalent-to-the-UK-GCSE',
+          std='https://www.cambridgeinternational.org/Images/476025-cambridge-igcse-standards-and-gcse.pdf',
+          ofq='https://www.gov.uk/government/publications/gcse-9-to-1-grade-scale-explained',
+          fact='https://assets.publishing.service.gov.uk/media/5cd2ea00e5274a3fd33baa6f/GCSE_factsheet_for_parents__final_.pdf',
+          pe='https://qualifications.pearson.com/en/qualifications/edexcel-international-gcses/about-international-gcses.html',
+          peu='https://qualifications.pearson.com/content/dam/pdf/Support/services/progress-to-university/international-gcse-and-gcse-guidance-for-universities.pdf')
+sec = g_sec('compare', 'Three names, one level', 'GCSE, Cambridge IGCSE and Pearson International GCSE.', g_table(('', 'GCSE (England)', 'Cambridge IGCSE', 'Pearson Edexcel International GCSE'), [
+        ('Written for', 'Schools in England', 'Students outside the UK. Cambridge says it was developed as a GCSE for international use.', 'International students, with international topics and local contexts'),
+        ('Who sets the rules', 'Ofqual, the qualifications regulator in England', 'Cambridge. Ofqual has regulated many Cambridge IGCSEs too.', 'Pearson, with its standard benchmarked against GCSE'),
+        ('Grades', '9 to 1 since 2017', 'A* to G. Some schools use 9 to 1 instead.', '9 to 1'),
+        ('How it is assessed', 'Two-year course, mainly exams at the end', 'One set of exams at the end of the course', 'Two-year course, mainly exams. A modular route exists, only for schools outside the UK.'),
+        ('Pakistan-related subjects', 'Check the board\'s current subject list', 'Urdu 0539, Islamiyat 0493, Pakistan Studies 0448', 'Includes Pakistan Studies and Islamic Studies')])
+        + f'<p class="note">Sources: <a href="{IG["eq"]}" rel="noopener">Cambridge, is IGCSE equivalent to GCSE</a>, <a href="{IG["std"]}" rel="noopener">Cambridge, IGCSE standards and GCSE</a>, <a href="{IG["ofq"]}" rel="noopener">Ofqual, GCSE 9 to 1 grade scale</a>, <a href="{IG["pe"]}" rel="noopener">Pearson, about International GCSEs</a> and <a href="{IG["peu"]}" rel="noopener">Pearson guidance for universities</a>, checked {GUIDE_DATE}.</p>',
+        'GCSE is England\'s qualification. IGCSE and International GCSE are the versions exam boards sell to schools abroad. All three sit at the same level; the differences are who writes them and how they are graded.') \
+    + g_sec('grades', 'Reading the grades', 'How 9 to 1 Lines Up With Letter Grades.', g_table(('Number grade', 'Lines up with', 'Why it matters'), [
+        ('9', 'Above the old A*', 'The highest grade. Fewer students get it than got A*.'),
+        ('7', 'The bottom of 7 is the bottom of A', 'A 7 is what most families mean by "an A".'),
+        ('4', 'The bottom of 4 is the bottom of C', 'England calls 4 a "standard pass". Pearson says most universities use 4 where they used to ask for C.'),
+        ('1', 'The bottom of 1 is the bottom of G', 'A pass on the certificate, but IBCC does not count grade 1 for equivalence in Pakistan.')])
+        + '<p style="margin:18px 0">Ofqual says the new scale is not directly equivalent to the old letters: it gives anchor points only for 7, 4 and 1. A school report that says "a 5 is a B" is a rough guide, not a rule.</p>'
+        + f'<p class="note">Source: <a href="{IG["fact"]}" rel="noopener">Ofqual, GCSE factsheet for parents</a>, checked {GUIDE_DATE}. IBCC rule: <a href="{OI["ib"]}" rel="noopener">IBCC, British system</a>, checked 18 December 2026.</p>', wash=True) \
+    + g_sec('accepted', 'Will it count?', 'Universities, IBCC and Schools.', g_table(('Who', 'What they say'), [
+        ('UK universities', 'Cambridge and Pearson both say their IGCSEs are accepted as GCSE equivalents, grade for grade. Pearson names all UK universities, including Oxford and Cambridge.'),
+        ('UK ENIC', 'Benchmarked Cambridge IGCSE (as UK NARIC) and found it comparable to the GCSE standard'),
+        ('IBCC in Pakistan', 'GCSE, IGCSE and O Level all count towards SSC equivalence, with the same subject rules. Grades F, G and 1 are not accepted.'),
+        ('Schools and A Level entry', 'Each school sets its own entry grades. Ask for them in the board and scale your child will sit.')])
+        + '<p style="margin:18px 0">The university statements come from the exam boards themselves. They are a fair guide, but if your child is aiming for a particular course, read that university\'s own entry page.</p>'
+        + f'<p class="note">Sources: <a href="{IG["eq"]}" rel="noopener">Cambridge</a>, <a href="{IG["peu"]}" rel="noopener">Pearson guidance for universities</a>, checked {GUIDE_DATE}; <a href="{OI["ib"]}" rel="noopener">IBCC</a>, checked 18 December 2026. More on Pakistan: <a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence guide</a>.</p>') \
+    + g_sec('choose', 'Your situation', 'What This Means for Your Child.', g_cards([
+        ('At a British school in the Gulf', 'Follow the school\'s board. Whether it says GCSE or International GCSE, ask which awarding body and which grade scale, so tutors teach the right papers.'),
+        ('Aiming for a UK university', 'Either route is fine. Check each course\'s own entry grades, and aim higher in the subjects that course builds on.'),
+        ('Moving back to Pakistan', 'Any of the three counts for IBCC. If exams will be sat in Pakistan, plan for Urdu, Islamiyat and Pakistan Studies as well.'),
+        ('Studying privately', 'Ask your British Council office which boards it takes private entries for before you choose. Pick the board, then the syllabus codes, then the teacher.')])
+        + f'<div class="cta-row"><a class="btn btn-ghost" href="{B}/guides/o-level-vs-igcse/">O Level or IGCSE</a> <a class="btn btn-ghost" href="{B}/online-tuition/">All Subjects</a></div>', wash=True)
+g_page('igcse-vs-gcse', 'IGCSE or GCSE', 'IGCSE or GCSE: <em>What\'s the Difference</em> for Families Abroad?',
+    "GCSE is the qualification for schools in England, regulated by Ofqual and graded 9 to 1. IGCSE is the international version, from Cambridge or Pearson Edexcel, written for students outside the UK. Both boards say their IGCSEs match GCSE grade for grade, and IBCC counts GCSE and IGCSE the same way in Pakistan.",
+    [('i-file', 'Official sources only'), ('i-globe', 'Gulf and Pakistan'), ('i-cap', '9 to 1 explained')], sec, [
+    ("Is IGCSE the same as GCSE?", "Not the same exam, but the same level. Cambridge says IGCSE is equivalent to GCSE subject for subject and grade for grade, and Pearson says the same of its International GCSE. GCSE is written for schools in England; IGCSE is written for students elsewhere."),
+    ("Is IGCSE harder than GCSE?", "Neither board says so. Cambridge aligns its IGCSE standard with the equivalent qualifications in England, and UK ENIC found it comparable. Difficulty depends more on the subject, the tier and the teaching than on the name."),
+    ("What is a 4, a 7 and a 9 in GCSE?", "A 4 starts where a C used to start and is England's standard pass. A 7 starts where an A used to start. A 9 is the highest grade, above the old A*."),
+    ("Can my child sit a UK GCSE from Saudi Arabia or Pakistan?", "Families abroad usually sit Cambridge IGCSE or Pearson International GCSE. If you specifically need a UK GCSE, ask your British Council office or school which boards and codes it offers."),
+    ("Does IBCC accept GCSE?", "Yes. IBCC treats GCSE, IGCSE and O Level as equivalent to SSC when its subject rules are met. On the 9 to 1 scale, grade 1 is not accepted, and on letter scales F and G are not."),
+    ("Does Valeem teach both?", "Yes. Our teachers teach Cambridge IGCSE, Pearson Edexcel International GCSE and O Level one-to-one online, matched to the exact board and syllabus code. The free demo is a good time to check the codes.", ("IGCSE and O Level subjects", B + "/online-tuition/")),
+    ], 'IGCSE or GCSE: Your Questions Answered.', 'IGCSE or GCSE: the difference for Pakistani families in the Gulf and Pakistan',
+    'IGCSE vs GCSE explained for families abroad: who sets each, 9 to 1 and A* to G grades, what UK universities and IBCC accept, and how to choose.',
+    'IGCSE VS GCSE GUIDE', ('dua', 'taha', 'aiza'), 'Which Board Is Your Child Sitting?', "Tell us the board, the grade and your country. A counsellor will arrange a free demo with a teacher who knows that syllabus.",
+    [REL[k] for k in ('oi', 'ibcc', 'move', 'res', 'time', 'ae', 'sa')], 'A student comparing exam boards at home')

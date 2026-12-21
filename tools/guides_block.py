@@ -175,6 +175,7 @@ GUIDES = [
   (f"{B}/guides/alternative-to-practical-o-level-science/", "Alternative to Practical: O Level sciences", "What Paper 4 asks for in Physics, Chemistry and Biology, and how to prepare without a lab."),
   (f"{B}/guides/moving-back-to-pakistan-from-the-gulf/", "Moving back to Pakistan from the Gulf", "School, board and exam options by grade, and what to sort out before you leave."),
   (f"{B}/guides/o-level-vs-igcse/", "O Level or IGCSE for Pakistani families", "How the two compare on grades, tiers and subjects, what IBCC accepts, and which O Levels Cambridge is moving to IGCSE."),
+  (f"{B}/guides/igcse-vs-gcse/", "IGCSE or GCSE: the difference", "Who sets each, how 9 to 1 lines up with A* to G, and what UK universities and IBCC accept."),
   (f"{B}/guides/ibcc-equivalence-o-level-a-level/", "IBCC equivalence for students abroad", "Which O and A Level subjects Pakistani students in the Gulf need, including Urdu, Islamiyat and Pakistan Studies."),
   (PROG_URL, "The Valeem Private Candidate Programme", "One-to-one teachers and a plan to the exam series for students sitting exams privately."),
   (f"{B}/homeschool-pathways/", "Homeschooling towards IGCSE and O Level", "A structured online programme for ages 7 to 14, leading to Cambridge exams."),
@@ -502,7 +503,7 @@ main = page_hero(f'<a href="{B}/guides/">Guides</a> / June 2027 timeline', 'Guid
 <section id="other-guides" class="wash">
   <div class="wrap">
     <div class="head"><p class="kicker">More guides</p><h2>Read Next.</h2></div>
-    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/o-level-igcse-results-2027/">O Level and IGCSE results 2027</a></li><li><a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence for students abroad</a></li><li><a href="{B}/guides/o-level-vs-igcse/">O Level or IGCSE for Pakistani families</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
+    <ul class="subj">{''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC)}<li><a href="{B}/guides/o-level-igcse-results-2027/">O Level and IGCSE results 2027</a></li><li><a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence for students abroad</a></li><li><a href="{B}/guides/o-level-vs-igcse/">O Level or IGCSE for Pakistani families</a></li><li><a href="{B}/guides/igcse-vs-gcse/">IGCSE or GCSE: the difference</a></li><li><a href="{B}/guides/">All guides</a></li></ul>
   </div>
 </section>
 '''
