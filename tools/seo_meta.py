@@ -13,7 +13,7 @@ META = {
        'Live one-to-one online tuition for O Level, IGCSE and A Level with vetted teachers. Families in Saudi Arabia, the UAE and Pakistan. Book a free demo.'),
   'online-tuition/': ('Online O Level, IGCSE & A Level Tuition | Valeem',
        'One-to-one online tutors for every O Level, IGCSE and A Level subject. Vetted teachers, monthly parent meetings, classes in your time zone. Free demo.'),
-  'homeschool-pathways/': ('Homeschool Pathways: Online Homeschooling | Valeem',
+  'homeschool-pathways/': ('Online Homeschooling: Pakistan, Saudi Arabia, UAE | Valeem',
        'A structured online homeschool programme for ages 7 to 14 with live teachers and a clear route to IGCSE and O Level. For families in Pakistan and the Gulf.'),
   'skills-courses/': ('Online Coding, IELTS, English & Quran Classes | Valeem',
        'Live online classes in coding (Scratch, Python, SQL, Power BI), IELTS, English and Quran for children and adults. Start with a free demo class.'),
