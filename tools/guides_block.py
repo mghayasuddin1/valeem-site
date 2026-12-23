@@ -176,6 +176,7 @@ GUIDES = [
   (f"{B}/guides/moving-back-to-pakistan-from-the-gulf/", "Moving back to Pakistan from the Gulf", "School, board and exam options by grade, and what to sort out before you leave."),
   (f"{B}/guides/o-level-vs-igcse/", "O Level or IGCSE for Pakistani families", "How the two compare on grades, tiers and subjects, what IBCC accepts, and which O Levels Cambridge is moving to IGCSE."),
   (f"{B}/guides/igcse-vs-gcse/", "IGCSE or GCSE: the difference", "Who sets each, how 9 to 1 lines up with A* to G, and what UK universities and IBCC accept."),
+  (f"{B}/guides/distance-education-saudi-arabia/", "Distance education in Saudi Arabia", "International schools, British Council private entry and Federal Board matric, with 2027 dates and official sources."),
   (f"{B}/guides/ibcc-equivalence-o-level-a-level/", "IBCC equivalence for students abroad", "Which O and A Level subjects Pakistani students in the Gulf need, including Urdu, Islamiyat and Pakistan Studies."),
   (PROG_URL, "The Valeem Private Candidate Programme", "One-to-one teachers and a plan to the exam series for students sitting exams privately."),
   (f"{B}/homeschool-pathways/", "Homeschooling towards IGCSE and O Level", "A structured online programme for ages 7 to 14, leading to Cambridge exams."),

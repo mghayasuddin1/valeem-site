@@ -70,6 +70,7 @@ REL = {
     'g4': ('Private candidates in Qatar, Kuwait, Bahrain and Oman', '/guides/private-candidates-qatar-kuwait-bahrain-oman/'),
     'oi': ('O Level or IGCSE for Pakistani families', '/guides/o-level-vs-igcse/'),
     'ig': ('IGCSE or GCSE: the difference for families abroad', '/guides/igcse-vs-gcse/'),
+    'dsa': ('Distance education options in Saudi Arabia', '/guides/distance-education-saudi-arabia/'),
 }
 BCPK = 'https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates'
 
@@ -190,7 +191,7 @@ g_page('a-levels-without-school', 'A Levels without a school', 'Can You Do A Lev
     ], 'Private A Levels: Your Questions Answered.', 'Can you do A Levels without going to school? How private A Level entry works',
     'How to take Cambridge A Levels without attending a school: private entry, subjects that work from home, lab exams, AS and A2 timing, and university plans.',
     'A LEVELS WITHOUT SCHOOL GUIDE', ('fatima', 'dua', 'zynah'), 'Plan Your A Levels With Us.', 'Tell us your subjects and when you want to finish. A counsellor will call you to arrange a free demo and talk through a realistic plan.',
-    [REL[k] for k in ('time', 'res', 'fees', 'ibcc', 'pk', 'sa')] + [('A Level Maths 9709', '/online-tuition/a-level-mathematics-9709/'), ('A Level Economics 9708', '/online-tuition/a-level-economics-9708/')], 'An A Level student studying at home')
+    [REL[k] for k in ('dsa', 'time', 'res', 'fees', 'ibcc', 'pk', 'sa')] + [('A Level Maths 9709', '/online-tuition/a-level-mathematics-9709/'), ('A Level Economics 9708', '/online-tuition/a-level-economics-9708/')], 'An A Level student studying at home')
 
 # ---------- 4. Moving back to Pakistan ----------
 IB = dict(e2='https://ibcc.edu.pk/wp-content/uploads/2024/08/E2-British.pdf', brit='https://ibcc.edu.pk/equivalence-intro/british-system/', faq='https://ibcc.edu.pk/faqs/equivalence-faqs/', us='https://ibcc.edu.pk/equivalence-intro/us-high-school-diploma/')
@@ -235,7 +236,7 @@ g_page('moving-back-to-pakistan-from-the-gulf', 'Moving back to Pakistan', 'Movi
     ], 'Moving Back: Your Questions Answered.', 'Moving back to Pakistan from the Gulf: school, board and exam options',
     'Moving back to Pakistan from Saudi Arabia, the UAE or the Gulf: best grade to move, O Level or Matric, IBCC subject rules and documents to collect first.',
     'MOVING BACK GUIDE', ('nabiha', 'affan', 'taha'), 'Plan the Move With a Counsellor.', "Tell us your child's grade, board and when you expect to move. A counsellor will call you to arrange a free demo and a subject plan.",
-    [REL[k] for k in ('ibcc', 'oi', 'ig', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
+    [REL[k] for k in ('dsa', 'ibcc', 'oi', 'ig', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
 
 
 # ---------- 5. O Level and IGCSE results 2027 ----------
@@ -374,7 +375,7 @@ g_page('o-level-vs-igcse', 'O Level or IGCSE', 'O Level or IGCSE: <em>Which Is R
     ], 'O Level or IGCSE: Your Questions Answered.', 'O Level or IGCSE: which is right for Pakistani families in Pakistan and the Gulf',
     'O Level vs IGCSE for Pakistani families: grades, Core and Extended tiers, IBCC equivalence rules, and the Cambridge move from O Level to IGCSE.',
     'O LEVEL VS IGCSE GUIDE', ('aiza', 'taha', 'nabiha'), 'Not Sure Which Codes to Take?', "Tell us your child's grade, school and country. A counsellor will arrange a free demo and help you check the syllabus codes before you register.",
-    [REL[k] for k in ('ig', 'ibcc', 'move', 'time', 'res', 'pk', 'sa', 'ae')], 'A parent and student comparing exam options')
+    [REL[k] for k in ('dsa', 'ig', 'ibcc', 'move', 'time', 'res', 'pk', 'sa', 'ae')], 'A parent and student comparing exam options')
 
 
 # ---------- 7. IGCSE or GCSE ----------
@@ -437,3 +438,81 @@ g_page('igcse-vs-gcse', 'IGCSE or GCSE', 'IGCSE or GCSE: <em>What\'s the Differe
     'IGCSE vs GCSE explained for families abroad: who sets each, 9 to 1 and A* to G grades, what UK universities and IBCC accept, and how to choose.',
     'IGCSE VS GCSE GUIDE', ('dua', 'taha', 'aiza'), 'Which Board Is Your Child Sitting?', "Tell us the board, the grade and your country. A counsellor will arrange a free demo with a teacher who knows that syllabus.",
     [REL[k] for k in ('oi', 'ibcc', 'move', 'res', 'time', 'ae', 'sa')], 'A student comparing exam boards at home')
+
+
+# ---------- 8. Distance education options in Saudi Arabia ----------
+# Ghayas OK'd 22 Dec 2026: no legality statement, no lawyer's wording; point families to the Saudi Ministry of Education. Anisa reviews.
+# Sources read 23 Dec 2026:
+# - Saudi MoE "Regulations for private and international schools" (page last updated 14 Sep 2026): private and international schools
+#   may use e-learning platforms; Madrasati open to private, international and foreign schools.
+# - Saudi MoE International Schools Regulations (PDF, undated): international schools use curricula other than the Saudi curricula,
+#   serve communities residing in the Kingdom so children can continue on return home; licensed and supervised by the Ministry;
+#   at least one hour a week of basic Arabic and Islamic culture.
+# - Saudi MoE Minimum Standards for Learning Management Systems in private and international schools (2020): virtual classes as an
+#   alternative for students who encounter difficulties; attendance monitored; parents recommended to have accounts.
+# - British Council Saudi Arabia private candidate registration page (Cambridge, Pearson Edexcel, OxfordAQA; SRS, pay, statement of
+#   entry one to two weeks before) and dates page (Cambridge 12 Feb / 9 Apr 2027; Pearson 12 Mar / 13 Apr; OxfordAQA 22 Feb / 14 Apr),
+#   British Council international registration page (passport or national ID; under 18 registered by a parent or guardian).
+# - FBISE SSC regulations s2.4 (private candidates resident abroad; certified by the head of an affiliated institution; affidavit signed
+#   by the Education Counselor of Pakistan for abroad candidates; Nazira Quran; practical certificate) and FBISE fee notification
+#   SSC abroad 2027 (SSC annual exam 2027 tentatively from 18 March 2027). No fee amounts used.
+GUIDE_DATE, GUIDE_ISO = '23 December 2026', '2026-12-23'
+DS = dict(moe='https://moe.gov.sa/en/education/general-education/reg-priv-inte-sch',
+          isr='https://moe.gov.sa/en/aboutus/nationaltransformation/RPRLibrary/International%20Schools%20Regulations.pdf',
+          lms='https://moe.gov.sa/en/education/generaleducation/Documents/TheMinimum-Standards-for-Learning-Management-System-f.pdf',
+          guide='https://moe.gov.sa/en/ministry/help-center/findyourway',
+          bc='https://saudiarabia.britishcouncil.org/en/exam/igcse-school/register/private',
+          bcd='https://saudiarabia.britishcouncil.org/en/exam/igcse-school/register/dates-deadlines',
+          bci='https://internationalschools.britishcouncil.org/students/private-candidates/registration',
+          fbr='https://mail.fbise.edu.pk/regulations_new/2-SECONDARY%20SCHOOL%20CERTIFICATE%20EXAMINATION.pdf',
+          fbn='https://www.fbise.edu.pk/notifications/Fee_Notification_SSC_Abroad_2027.pdf')
+sec = g_sec('routes', 'Your options', 'Four Routes Pakistani Families Use in Saudi Arabia.', g_table(('Route', 'What it is', 'Leads to', 'Who to ask'), [
+        ('International or community school', 'A school licensed by the Ministry of Education that teaches a curriculum other than the Saudi one, for families living in the Kingdom', 'The school\'s own board: Cambridge, Pearson, FBISE or another', 'The school'),
+        ('Private candidate, British Council', 'Your child studies outside a school, then sits the exams at a British Council venue', 'IGCSE, International GCSE, AS and A Level (Cambridge, Pearson Edexcel, OxfordAQA)', 'British Council Saudi Arabia'),
+        ('Private candidate, Federal Board', 'Matric (SSC) for Pakistani students living abroad, entered through a school affiliated with FBISE', 'SSC from the Federal Board, Islamabad', 'An FBISE-affiliated school, and Pakistan\'s Education Counsellor'),
+        ('Online tuition alongside', 'Live teaching in the subjects your child needs, at Saudi-friendly times', 'Nothing by itself: it prepares your child for one of the routes above', 'A tutor or tuition provider')])
+        + f'<p class="note">Sources: <a href="{DS["isr"]}" rel="noopener">Saudi Ministry of Education, International Schools Regulations</a>, <a href="{DS["bc"]}" rel="noopener">British Council Saudi Arabia, private candidates</a> and <a href="{DS["fbr"]}" rel="noopener">FBISE SSC regulations</a>, checked {GUIDE_DATE}.</p>',
+        '"Distance education" means different things to different families. For most, it is one of these four, or a mix of them.') \
+    + g_sec('ministry', 'Official rules', 'What the Saudi Ministry of Education Says.', g_steps([
+        ('International schools serve resident communities', 'The Ministry\'s International Schools Regulations describe these schools as teaching curricula other than the Saudi curricula, so that children can continue their education when they return to their own countries. The Ministry licenses and supervises them.'),
+        ('They may teach online', 'The Ministry\'s regulations page for private and international schools says they are allowed to use e-learning platforms, and that the Madrasati platform is open to private, international and foreign schools.'),
+        ('Online classes have minimum standards', 'The Ministry\'s standards for school learning systems include virtual classes as an alternative for students who face difficulties, attendance checks, and parent accounts.'),
+        ('Arabic and Islamic culture are taught', 'International schools must give at least one hour a week to basic Arabic and Islamic culture.')])
+        + '<p style="margin:18px 0"><b>Studying at home without a school:</b> this guide does not say whether that is allowed for your family. The Ministry of Education sets the rules for residents. Read its guidance for residents, or ask the Ministry or your child\'s school, before you decide.</p>'
+        + f'<p class="note">Sources: <a href="{DS["moe"]}" rel="noopener">Ministry of Education, private and international schools</a> (page updated 14 September 2026), <a href="{DS["isr"]}" rel="noopener">International Schools Regulations</a>, <a href="{DS["lms"]}" rel="noopener">minimum standards for learning management systems</a> and the <a href="{DS["guide"]}" rel="noopener">Ministry\'s beneficiary guide</a>, checked {GUIDE_DATE}.</p>', wash=True) \
+    + g_sec('british-council', 'Sitting Cambridge or Pearson exams privately', 'The British Council Route, Step by Step.', g_steps([
+        ('Choose the board and syllabus codes', 'The British Council in Saudi Arabia takes private entries for Cambridge International, Pearson Edexcel and OxfordAQA. Pick the codes before you plan the teaching.'),
+        ('Register online', 'Use the British Council School Registration System with a valid email. You need a valid passport or national ID, and a parent or guardian registers a child under 18.'),
+        ('Pay', 'Registration is not processed until you pay: online, by bank draft to the British Council, or in cash at its customer services. Fees are shown in the registration system.'),
+        ('Get your statement of entry', 'It arrives with your exam venue one to two weeks before the exams start.')])
+        + g_table(('Board', 'Normal stage closes', 'Late stage 1 closes'), [
+            ('Cambridge International', '12 February 2027', '9 April 2027'),
+            ('Pearson Edexcel', '12 March 2027', '13 April 2027'),
+            ('OxfordAQA', '22 February 2027', '14 April 2027')])
+        + '<p style="margin:18px 0">Registering after the normal stage costs more. The table does not name the exam series, so confirm with the British Council which series each date is for.</p>'
+        + f'<p class="note">Sources: <a href="{DS["bc"]}" rel="noopener">British Council Saudi Arabia, private candidate registration</a>, <a href="{DS["bcd"]}" rel="noopener">dates and deadlines</a> and <a href="{DS["bci"]}" rel="noopener">British Council, private candidate registration</a>, checked {GUIDE_DATE}. Questions: KSAinfo@sa.britishcouncil.org. Our <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi private candidate guide</a> has more on preparing.</p>') \
+    + g_sec('federal-board', 'Pakistani matric from Saudi Arabia', 'The Federal Board (FBISE) Route.', g_steps([
+        ('Who can apply privately', 'FBISE\'s SSC regulations open private entry to candidates living abroad who are certified by the head of an FBISE-affiliated institution and are not entered with any other board.'),
+        ('Documents', 'An affidavit signed by Pakistan\'s Education Counsellor for candidates abroad, a copy of the passport or B-Form, photographs, and completion of Nazira Quran.'),
+        ('Practicals', 'A practical certificate from an affiliated institution, or for candidates abroad an affidavit signed by the Education Counsellor.'),
+        ('When', 'FBISE\'s notice for candidates abroad says the SSC annual exam 2027 will tentatively start on 18 March 2027. Deadlines and fees are in the notice; check them there.')])
+        + f'<p class="note">Sources: <a href="{DS["fbr"]}" rel="noopener">FBISE SSC regulations, section 2.4</a> and <a href="{DS["fbn"]}" rel="noopener">FBISE notification for SSC abroad 2027</a>, checked {GUIDE_DATE}. Moving back later? See <a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence</a>.</p>', wash=True) \
+    + g_sec('choose', 'Your situation', 'Which Route Fits Your Child?', g_cards([
+        ('Your child is at a school in Saudi Arabia', 'Stay on the school\'s route. If the school does not offer a subject your child needs, such as Urdu or Pakistan Studies, ask about a private entry for that one subject.'),
+        ('Your child is not in a school', 'Ask the Ministry of Education what applies to your family first. Then choose the board, and register as a private candidate before the normal stage closes.'),
+        ('You may move back to Pakistan', 'Either board works for IBCC. Plan Urdu, Islamiyat and Pakistan Studies early if exams will later be sat in Pakistan.'),
+        ('Your child is younger than Grade 8', 'There are no board exams yet. Keep a clear record of what was studied each year, so a school can place your child later.')])
+        + f'<div class="cta-row"><a class="btn btn-ghost" href="{B}/homeschool-pathways/">Homeschool Pathways</a> <a class="btn btn-ghost" href="{B}/online-tuition-saudi-arabia/">Tuition in Saudi Arabia</a></div>')
+g_page('distance-education-saudi-arabia', 'Distance education in Saudi Arabia', 'Distance Education in Saudi Arabia: <em>Options for Pakistani Families.</em>',
+    "Pakistani families in Saudi Arabia usually choose one of three routes: a licensed international or community school, which may teach part of its work online; Cambridge, Pearson or OxfordAQA exams as a private candidate through the British Council; or Federal Board matric as a private candidate. For rules on studying at home, ask the Saudi Ministry of Education.",
+    [('i-file', 'Official sources only'), ('i-globe', 'Saudi Arabia'), ('i-cap', 'British Council and FBISE')], sec, [
+    ("Is homeschooling allowed in Saudi Arabia?", "This guide does not answer that question. The Saudi Ministry of Education sets the rules for residents, so ask the Ministry directly, or your child's school, before you decide."),
+    ("Can my child sit IGCSE or A Level in Saudi Arabia without a school?", "The British Council in Saudi Arabia registers private candidates for Cambridge International, Pearson Edexcel and OxfordAQA exams. You register on its School Registration System, pay, and get a statement of entry with the venue one to two weeks before the exams."),
+    ("When do 2027 entries close in Saudi Arabia?", "The British Council Saudi Arabia lists the normal stage closing on 12 February 2027 for Cambridge, 22 February for OxfordAQA and 12 March for Pearson Edexcel. Late stage 1 runs to 9, 14 and 13 April, with extra fees. Confirm the series with the British Council."),
+    ("Can my child sit Federal Board matric from Saudi Arabia?", "FBISE's rules allow private candidates who live abroad, certified by the head of an FBISE-affiliated institution, with an affidavit signed by Pakistan's Education Counsellor. Its notice says the SSC annual exam 2027 for candidates abroad tentatively starts on 18 March 2027."),
+    ("Can international schools in Saudi Arabia teach online?", "The Ministry of Education says private and international schools are allowed to use e-learning platforms, and its standards include virtual classes for students who face difficulties. How much a school teaches online is up to the school, so ask it."),
+    ("How does Valeem help families in Saudi Arabia?", "Our teachers teach one-to-one online at Saudi-friendly times, matched to your child's board and syllabus code, alongside school or private study. For younger children, our Homeschool Pathways programme gives a structured plan towards Cambridge exams.", ("Homeschool Pathways", B + "/homeschool-pathways/")),
+    ], 'Distance Education in Saudi Arabia: Your Questions Answered.', 'Distance education options in Saudi Arabia for Pakistani families',
+    'Distance education options for Pakistani families in Saudi Arabia: international schools, British Council private entry, FBISE matric and 2027 dates.',
+    'SAUDI DISTANCE EDUCATION GUIDE', ('aiza', 'affan', 'nabiha'), 'Planning Your Child\'s Route in Saudi Arabia?', "Tell us your child's grade, board and city. A counsellor will arrange a free demo and help you plan the subjects and exam dates.",
+    [REL[k] for k in ('sa', 'alev', 'ibcc', 'oi', 'move', 'time', 'pk')], 'A parent and child planning study at home in Saudi Arabia')
