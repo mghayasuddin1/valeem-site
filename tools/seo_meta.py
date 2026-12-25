@@ -55,6 +55,8 @@ META = {
        'June 2027 O Level, IGCSE and A Level timeline: registration deadlines, exam dates, results days, remarks, November retakes and certificates.'),
   'guides/distance-education-saudi-arabia/': ('Distance Education in Saudi Arabia: Pakistani Families',
        'Distance education options in Saudi Arabia for Pakistani families: international schools, British Council private entry, FBISE matric, 2027 dates.'),
+  'guides/online-school-vs-homeschool-vs-tuition/': ('Online School vs Homeschool vs Tuition | Valeem',
+       'Online school, homeschool or tuition? How each works, how Cambridge exams are sat, how to check an online school is approved, and which fits.'),
   'guides/igcse-vs-gcse/': ('IGCSE vs GCSE: The Difference for Families Abroad',
        'IGCSE vs GCSE explained: who sets each, 9 to 1 and A* to G grades, what UK universities and IBCC accept, and which suits families in the Gulf.'),
   'guides/o-level-vs-igcse/': ('O Level or IGCSE? A Guide for Pakistani Families',
