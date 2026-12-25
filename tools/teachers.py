@@ -9,7 +9,7 @@
 url = f'{B}/our-teachers/'
 TEACHERS = [
     # slug, display name, subjects, levels and boards, qualification line, experience, teaches from, languages, bio, style line, subject links
-    ('shoaib', 'Shoaib Ahmed Ghani', 'Chemistry', 'O Level, IGCSE, AS and A Level, IB · Cambridge, Pearson Edexcel, AQA, OCR, IB',
+    ('shoaib', 'Sir Shoaib Ahmed Ghani', 'Chemistry', 'O Level, IGCSE, AS and A Level, IB · Cambridge, Pearson Edexcel, AQA, OCR, IB',
      'MSc Applied Chemistry, University of Karachi', 'More than 15 years', 'Karachi, Pakistan', 'English, Urdu',
      'Shoaib has taught Chemistry for 16 years, the last eight of them online. He holds an MSc in Applied Chemistry from the University of Karachi and completed Cambridge training in 2018. He teaches Cambridge O Level, IGCSE and A Level, Pearson Edexcel IGCSE and International A Level, AQA and OCR courses, and IB Chemistry at SL and HL.',
      'A five-step method: clear concepts, structured notes, targeted worksheets, topical past papers for mark-scheme technique, then timed full papers.',
