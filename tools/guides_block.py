@@ -10,24 +10,31 @@ PC = {
  'SA': dict(slug='online-tuition-saudi-arabia/private-candidate-guide', img='online-tuition-saudi-arabia', the='Saudi Arabia', The='Saudi Arabia', adj='Saudi',
      parent=('Tuition in Saudi Arabia', '/online-tuition-saudi-arabia/'), tz='Saudi time (AST, UTC+3)', id_doc='a valid passport or Iqama',
      centre='the British Council in Saudi Arabia', currency='Saudi riyals',
-     deadline="The British Council in Saudi Arabia sets its own closing date for private candidates, a few weeks before Cambridge's final entries deadline of 21 February 2027. Expect normal entries for May/June 2027 to close in early to mid February 2027, and confirm the exact date on the registration system.",
-     rows=[('Registration opens', 'Usually December to January, on the British Council registration system'),
-           ('Normal entries close', 'Early to mid February 2027 (confirm with the British Council)'),
-           ('Late entries', 'After the normal date, with a late fee, while places last')],
-     link=('British Council Saudi Arabia: private candidate registration', 'https://saudiarabia.britishcouncil.org/en/exam/igcse-school/register/private'),
+     # Dates checked 24 Dec 2026 on British Council Saudi Arabia "Registration dates and deadlines" (May/June 2027).
+     deadline="The British Council in Saudi Arabia has published its May/June 2027 dates: for Cambridge exams, normal entries close on Friday 12 February 2027 and late stage 1 closes on Friday 9 April 2027. Registering after the normal date costs more.",
+     rows=[('Registration', 'Open now on the British Council registration system'),
+           ('Cambridge normal entries close', 'Friday 12 February 2027'),
+           ('Cambridge late stage 1 closes', 'Friday 9 April 2027 (late fee applies)'),
+           ('Pearson Edexcel', 'Normal 12 March 2027; late stage 1 13 April 2027'),
+           ('OxfordAQA', 'Normal 22 February 2027; late stage 1 14 April 2027')],
+     link=('British Council Saudi Arabia: registration dates and deadlines', 'https://saudiarabia.britishcouncil.org/en/exam/igcse-school/register/dates-deadlines'),
      contact='Questions about registration go to the British Council in Saudi Arabia (KSAinfo@sa.britishcouncil.org).',
      extra_q=[("Can a student at a school in Saudi Arabia also sit exams as a private candidate?", "Often, yes. Students who take an extra subject, or whose school doesn't offer it, register privately for that exam. Check with the British Council first.")],
+     updated='24 December 2026', updated_iso='2026-12-24',
      lead='SAUDI PRIVATE CANDIDATE GUIDE', cc='SA', quotes=('fatima', 'affan', 'nabiha')),
  'AE': dict(slug='online-tuition-uae/private-candidate-guide', img='online-tuition-uae', the='the UAE', The='the UAE', adj='UAE',
      parent=('Tuition in the UAE', '/online-tuition-uae/'), tz='UAE time (GST, UTC+4)', id_doc='a valid passport or Emirates ID',
      centre='the British Council in the UAE (Dubai and Abu Dhabi), or a school that accepts external candidates', currency='UAE dirhams',
-     deadline="Private candidate deadlines in the UAE are set by the British Council or your exam centre, a few weeks before Cambridge's final entries deadline of 21 February 2027. Expect normal entries for May/June 2027 to close in early to mid February 2027, and confirm the exact date with your centre.",
-     rows=[('Registration opens', 'Usually December to January'),
-           ('Normal entries close', 'Early to mid February 2027 (confirm with your centre)'),
-           ('Late entries', 'After the normal date, with a late fee, while places last')],
-     link=('British Council: private candidate registration', 'https://internationalschools.britishcouncil.org/students/private-candidates/registration'),
+     # Dates checked 24 Dec 2026 on British Council UAE "Registration dates and deadlines" (May/June 2027).
+     deadline="The British Council in the UAE has published its May/June 2027 dates: for Cambridge exams, regular registration runs from 7 December 2026 to Friday 12 February 2027, and low late stage registration from 13 February to Friday 9 April 2027. A school that takes external candidates may set its own dates.",
+     rows=[('Cambridge regular registration', '7 December 2026 to Friday 12 February 2027'),
+           ('Cambridge low late stage', '13 February to Friday 9 April 2027 (late fee applies)'),
+           ('Pearson Edexcel and OxfordAQA IGCSE', 'Regular to 12 March 2027; low late stage to 13 April 2027'),
+           ('Other centres', 'Schools taking external candidates set their own dates')],
+     link=('British Council UAE: registration dates and deadlines', 'https://www.britishcouncil.ae/en/exam/igcse-school/register/registration-dates-deadlines'),
      contact='If your child is enrolled in a school, ask the centre whether it needs a letter from the school.',
      extra_q=[("Can a child at a UAE school sit an extra IGCSE privately?", "Usually, yes. Students often sit an extra subject, such as Urdu or Pakistan Studies, as private candidates when their school doesn't offer it. Ask the centre which documents it needs.")],
+     updated='24 December 2026', updated_iso='2026-12-24',
      lead='UAE PRIVATE CANDIDATE GUIDE', cc='AE', quotes=('mahrukh', 'taha', 'akifa')),
  'PK': dict(slug='guides/o-level-private-candidate-pakistan', img='online-tuition-saudi-arabia', the='Pakistan', The='Pakistan', adj='Pakistan',
      parent=('Guides', '/guides/'), tz='Pakistan time (PKT, UTC+5)', id_doc='a B-Form, CNIC or passport',
@@ -70,14 +77,14 @@ def pc_guide(k):
     fs, ld = faq(q, title=f"Private Candidates in {c['The']}: Your Questions Answered.")
     desc = f"How to register as a private candidate in {c['the']} for Cambridge O Level, IGCSE and A Level exams: May/June 2027 deadlines, fees, documents and how to prepare."
     article = {"@context": "https://schema.org", "@type": "Article", "headline": f"Sitting O Level, IGCSE or A Level exams as a private candidate in {c['the']} (2027)",
-               "description": desc, "url": url, "author": ORG, "publisher": ORG, "datePublished": "2026-11-24", "dateModified": "2026-12-13", "inLanguage": "en"}
+               "description": desc, "url": url, "author": ORG, "publisher": ORG, "datePublished": "2026-11-24", "dateModified": c.get("updated_iso", "2026-12-13"), "inLanguage": "en"}
     pname, ppath = c['parent']
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": pname, "item": B + ppath},
         {"@type": "ListItem", "position": 3, "name": "Private candidate guide", "item": url}]}
     others = ''.join(f'<li><a href="{B}/{PC[o]["slug"]}/">Private candidates in {PC[o]["the"]}</a></li>' for o in PC if o != k) + f'<li><a href="{B}/guides/private-candidates-qatar-kuwait-bahrain-oman/">Private candidates in Qatar, Kuwait, Bahrain and Oman</a></li><li><a href="{B}/guides/o-level-a-level-exam-timeline-2027/">June 2027 exam timeline, month by month</a></li><li><a href="{B}/guides/british-council-exam-fees/">British Council exam fees explained</a></li><li><a href="{B}/guides/a-levels-without-school/">A Levels without a school</a></li><li><a href="{B}/guides/moving-back-to-pakistan-from-the-gulf/">Moving back to Pakistan from the Gulf</a></li><li><a href="{B}/guides/o-level-igcse-results-2027/">O Level and IGCSE results 2027</a></li>'
-    main = page_hero(f'<a href="{B}{ppath}">{pname}</a> / Private candidate guide', 'Guide · Updated 13 December 2026',
+    main = page_hero(f'<a href="{B}{ppath}">{pname}</a> / Private candidate guide', 'Guide · Updated ' + c.get('updated', '13 December 2026'),
         f"Sitting O Levels, IGCSEs or A Levels as a <em>Private Candidate in {c['The']}.</em>",
         f"How registration works in {c['the']}, the May/June 2027 deadlines, fees, documents and how to prepare in time.",
         '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
@@ -433,14 +440,14 @@ q = [("", [
 fs, ld = faq(q, title='The June 2027 Series: Your Questions Answered.')
 desc = "A month-by-month timeline for the Cambridge June 2027 O Level, IGCSE and A Level series: registration, entries, exams, results, remarks, retakes and certificates."
 article = {"@context": "https://schema.org", "@type": "Article", "headline": "June 2027 O Level, IGCSE and A Level timeline: registration to results, month by month",
-           "description": desc, "url": url, "author": ORG, "publisher": ORG, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en"}
+           "description": desc, "url": url, "author": ORG, "publisher": ORG, "datePublished": "2026-12-15", "dateModified": "2026-12-24", "inLanguage": "en"}
 crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": B + "/guides/"},
     {"@type": "ListItem", "position": 3, "name": "June 2027 exam timeline", "item": url}]}
 mrows = [
     ('December 2026', 'Private registration is already open in Pakistan on the British Council system.', 'Settle the subjects and syllabus codes. Check that the ID is valid: a CNIC or B-Form in Pakistan, a passport or residence ID elsewhere.'),
     ('January 2027', 'Other British Council offices publish their own closing dates.', 'Register early. If your child needs extra time or other exam support, tell the centre now, with the medical or school evidence.'),
-    ('February 2027', "4 February: normal stage closes in Pakistan (Cambridge). 21 February: Cambridge's final entries and access arrangements deadline for centres.", 'Pay before the closing date, not on it. Finish the last new topics and start timed papers.'),
+    ('February 2027', "4 February: normal stage closes in Pakistan (Cambridge). 12 February: normal entries close with British Council Saudi Arabia and the UAE (Cambridge). 21 February: Cambridge's final entries and access arrangements deadline for centres.", 'Pay before the closing date, not on it. Finish the last new topics and start timed papers.'),
     ('March 2027', '17 March: late stage 1 closes in Pakistan (Cambridge). Some speaking and practical tests begin.', 'Sit one full mock per subject. Ask the centre about any practical or speaking test dates.'),
     ('April 2027', '17 April: Cambridge stops taking late entries from centres. 26 April: exams begin.', 'Get the Statement of Entry and check every line. Print the timetable and mark any two papers on the same day.'),
     ('May 2027', 'Main run of written papers.', 'Keep revision to the next paper. Bring the original ID and a printed Statement of Entry each time.'),
@@ -457,7 +464,7 @@ brows = [('Cambridge', 'Thursday 4 February 2027', 'Wednesday 17 March 2027'),
          ('Pearson Edexcel', 'March 2027 (confirm the day with the British Council)', 'Tuesday 13 April 2027')]
 btr = ''.join(f'<tr><td><b>{a}</b></td><td data-label="Normal stage closes">{b_}</td><td data-label="Late stage closes">{c_}</td></tr>' for a, b_, c_ in brows)
 btable = f'<div class="dates-wrap"><table class="dates stack"><thead><tr><th>Board</th><th>Normal stage closes</th><th>Late stage closes</th></tr></thead><tbody>{btr}</tbody></table></div>'
-main = page_hero(f'<a href="{B}/guides/">Guides</a> / June 2027 timeline', 'Guide · Updated 15 December 2026',
+main = page_hero(f'<a href="{B}/guides/">Guides</a> / June 2027 timeline', 'Guide · Updated 24 December 2026',
     'O Level, IGCSE and A Level <em>June 2027 Timeline,</em> Month by Month.',
     'Register by early February 2027, sit the exams between 26 April and 11 June, and collect results on 28 July (AS and A Level) or 17 August (IGCSE and O Level). Remark and November retake requests close around 20 September. Here is what happens each month for Cambridge students, and what to do about it.',
     '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
