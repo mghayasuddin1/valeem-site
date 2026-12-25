@@ -4,7 +4,7 @@
 # (display name, photo, subjects, qualifications, bio, intro video may be published; phone and email never).
 # Bios are edited from the teachers' own text into third person. Results the teachers reported (grade counts, pass rates)
 # are NOT shown until Ghayas confirms them (manual s2: no unapproved statistic or result). Phone, email, LinkedIn: not shown.
-# Photos: small crops from the form uploads (preview); replace with full-size crops before going live.
+# Photos: crops from the form uploads. Duaa and Maliha show initials until they send clear headshots (Ghayas, 25 Dec: go live without waiting).
 # =====================================================================
 url = f'{B}/our-teachers/'
 TEACHERS = [
@@ -47,8 +47,10 @@ def _tcard(t):
     meta = [('Teaches', subj), ('Levels and boards', lv), ('Qualification', qual), ('Experience', yrs)] + ([('Teaches from', frm)] if frm else []) + [('Teaches in', lang)]
     dl = ''.join(f'<div><dt>{a}</dt><dd>{b_}</dd></div>' for a, b_ in meta)
     ln = ' · '.join(f'<a href="{B}{u}">{x}</a>' for x, u in links)
+    pic = (f'<img class="face" src="/our-teachers/images/{slug}.webp" alt="{name}, {subj} teacher at Valeem" width="140" height="140" loading="lazy">'
+           if os.path.exists(f'{R}/our-teachers/images/{slug}.webp') else f'<span class="ini t-ini" aria-hidden="true">{_ini(name.replace("Ms ", "").replace("Sir ", "").replace("Miss ", ""))}</span>')
     return f'''      <article class="card person tcard" id="{slug}">
-        <div class="t-top"><img class="face" src="/our-teachers/images/{slug}.webp" alt="{name}, {subj} teacher at Valeem" width="140" height="140" loading="lazy"><div><h3>{name}</h3><p class="role">{subj}</p></div></div>
+        <div class="t-top">{pic}<div><h3>{name}</h3><p class="role">{subj}</p></div></div>
         <p>{bio}</p>
         <p class="t-style">&ldquo;{style}&rdquo;</p>
         <dl class="t-meta">{dl}</dl>
@@ -59,6 +61,7 @@ def _tcard(t):
 T_CSS = ('.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:24px}'
          '.person .face{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--wash);flex:none}'
          '.person .role{color:var(--plum-deep);font-weight:600;font-size:.95rem;margin:2px 0 0}'
+         '.tcard .t-ini{width:96px;height:96px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:700 1.6rem/1 var(--display);flex:none}'
          '.tcard .t-top{display:flex;gap:16px;align-items:center}.tcard h3{margin:0}'
          '.tcard .t-style{font-style:italic;color:var(--plum-deep);border-left:3px solid var(--wash);padding-left:12px;margin:0}'
          '.tcard .t-meta{display:grid;gap:6px;margin:4px 0 0;font-size:.9rem}.tcard .t-meta div{display:grid;grid-template-columns:130px 1fr;gap:10px}'
@@ -74,13 +77,13 @@ checks = ''.join(f'<li><b>{a}</b>{b_}</li>' for a, b_ in [
 qs = [
     ("Can I choose my child's teacher?", "Tell your counsellor which teacher you would like. If they teach your child's board and level and have a free slot at your time, we will arrange the demo with them; otherwise we match the closest fit."),
     ("Are these all of Valeem's teachers?", "No. Valeem works with more than 650 vetted educators. These are some of the teachers who have shared their profiles so far, and we add more as they do."),
-    ("What if the teacher is not the right fit?", "Tell your counsellor. We replace the teacher with another suitable one at no extra charge."),
+    ("What if the teacher is not the right fit?", "Tell your counsellor. We replace the teacher with another suitable one."),
     ("Where do the teachers teach from?", "Most of our teachers are in Pakistan and teach live online to families in Saudi Arabia, the UAE, the wider Gulf, the UK and elsewhere, at times that suit the family."),
 ]
 fs, ld = faq([("", qs)], title='Questions About Our Teachers.')
 people = {"@context": "https://schema.org", "@type": "ItemList", "name": "Valeem teachers", "itemListElement": [
     {"@type": "ListItem", "position": i + 1, "item": {"@type": "Person", "name": t[1], "jobTitle": f"{t[2]} teacher", "worksFor": ORG,
-     "image": f"{B}/our-teachers/images/{t[0]}.webp", "knowsAbout": t[2], "url": f"{url}#{t[0]}"}} for i, t in enumerate(TEACHERS)]}
+     **({"image": f"{B}/our-teachers/images/{t[0]}.webp"} if os.path.exists(f'{R}/our-teachers/images/{t[0]}.webp') else {}), "knowsAbout": t[2], "url": f"{url}#{t[0]}"}} for i, t in enumerate(TEACHERS)]}
 main = page_hero(f'<a href="{B}/about/">About</a> / Our teachers', 'Our teachers',
                  'Meet Some of <em>Our Teachers.</em>',
                  "Valeem's teachers teach Cambridge, Pearson Edexcel and other boards one-to-one, live online. Each one passes four checks before teaching: an application, proof of subject expertise, a one-to-one interview, and onboarding and training. Here are some of them, with their subjects, qualifications and how they teach.",

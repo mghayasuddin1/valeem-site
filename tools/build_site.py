@@ -137,6 +137,7 @@ FOOTER = f'''<footer>
       </ul></div>
       <div><h4>Valeem</h4><ul>
         <li><a href="{B}/about/">About us</a></li>
+        <li><a href="{B}/our-teachers/">Our teachers</a></li>
         <li><a href="{B}/teach-at-valeem/">Teach with Valeem</a></li>
         <li><a href="{B}/in-the-news/">Valeem in the news</a></li>
         <li><a href="{B}/blog/">Blog</a></li>

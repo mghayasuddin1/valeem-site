@@ -30,6 +30,8 @@ deployment:
     - /bin/cp -R privacy/. $DEPLOYPATH/privacy/
     - /bin/mkdir -p $DEPLOYPATH/terms
     - /bin/cp -R terms/. $DEPLOYPATH/terms/
+    - /bin/mkdir -p $DEPLOYPATH/our-teachers
+    - /bin/cp -R our-teachers/. $DEPLOYPATH/our-teachers/
     - /bin/mkdir -p $DEPLOYPATH/guides
     - /bin/cp -R guides/. $DEPLOYPATH/guides/
     - /bin/mkdir -p $DEPLOYPATH/private-candidate-programme

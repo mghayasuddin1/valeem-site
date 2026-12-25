@@ -467,6 +467,7 @@ main = page_hero('About Valeem', 'About us', 'Good Teachers, <em>Reachable From 
     <div class="cards">
 {tcards}
     </div>
+    <div class="cta-row"><a class="btn btn-ghost" href="{B}/our-teachers/">Meet some of our teachers</a></div>
   </div>
 </section>
 
