@@ -29,9 +29,12 @@ Every Valeem teacher passes four checks:
 4. Onboarding and training: managing student and parent expectations, using AI, presentations and live classes.
 
 ## How fees work (Online Tuition)
-Tuition is a monthly plan, invoiced each month. The fee depends on the grade or level, the number of months,
-classes per week, class length and whether the family wants a fixed time slot. A counsellor shares the fee
-after a free demo class. Many families pay from a Saudi or Pakistani bank account.
+Every plan is customised to the student. Valeem charges by the hour of teaching: the monthly plan is worked out from
+the grade or level, classes per week, class length and whether the family wants a fixed time slot, and is invoiced
+each month. Because Valeem operates from Pakistan, its running costs are low, which keeps fees affordable for
+families in Saudi Arabia, the UAE and elsewhere. Valeem does not publish amounts. For a quote, book a free demo at
+https://www.valeem.com/online-tuition/ or message a counsellor on WhatsApp (+92 332 2636574): the counsellor
+shares the fee after the free demo. Many families pay from a Saudi or Pakistani bank account.
 
 ## How it works
 1. A parent or student tells Valeem the level, subject or course, and goals.
