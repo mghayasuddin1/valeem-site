@@ -9,6 +9,8 @@ import html, re, sys, pathlib
 R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 
 META = {
+  'our-teachers/': ('Our Teachers: O Level, IGCSE & A Level Tutors | Valeem',
+       "Meet some of Valeem's online O Level, IGCSE and A Level teachers: subjects, qualifications, experience and teaching style. Book a free demo."),
   '': ('Online O Level, IGCSE & A Level Tutors | Valeem',
        'Live one-to-one online tuition for O Level, IGCSE and A Level with vetted teachers. Families in Saudi Arabia, the UAE and Pakistan. Book a free demo.'),
   'online-tuition/': ('Online O Level, IGCSE & A Level Tuition | Valeem',

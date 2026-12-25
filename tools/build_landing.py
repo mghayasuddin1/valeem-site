@@ -628,3 +628,5 @@ main = f'''<section class="page-hero">
 h = head('Thank You | Valeem', 'Your free demo request has reached Valeem. A counsellor will contact you on WhatsApp.', url, 'Thank You | Valeem', 'Your free demo request has reached Valeem.', B + '/new-home/images/share.jpg', [], noindex=True)
 write(f'{R}/thank-you/index.html', absimg(page(h, ' data-lead="THANK YOU PAGE"', '', main), 'new-home').replace('</body>', TY_JS + '\n</body>', 1))
 print('built thank-you page')
+
+exec(open(os.path.join(HERE, 'teachers.py')).read())
