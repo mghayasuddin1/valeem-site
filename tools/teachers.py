@@ -14,7 +14,7 @@ TEACHERS = [
      'Shoaib has taught Chemistry for 16 years, the last eight of them online. He holds an MSc in Applied Chemistry from the University of Karachi and completed Cambridge training in 2018. He teaches Cambridge O Level, IGCSE and A Level, Pearson Edexcel IGCSE and International A Level, AQA and OCR courses, and IB Chemistry at SL and HL.',
      'A five-step method: clear concepts, structured notes, targeted worksheets, topical past papers for mark-scheme technique, then timed full papers.',
      [('O Level Chemistry 5070', '/online-tuition/o-level-chemistry-5070/'), ('A Level Chemistry 9701', '/online-tuition/a-level-chemistry-9701/')]),
-    ('moosa', 'Mrs Moosa', 'Urdu', 'O Level, IGCSE, AS and A Level · Cambridge, Pearson Edexcel, AQA',
+    ('moosa', 'Prof. Mrs Moosa', 'Urdu', 'O Level, IGCSE, AS and A Level · Cambridge, Pearson Edexcel, AQA',
      "Master's in Urdu, Jinnah University for Women", 'More than 15 years', 'Karachi, Pakistan', 'Urdu',
      'Mrs Moosa teaches Urdu for O Level, IGCSE and A Level. She pairs a love of classical and modern Urdu literature with exam-focused teaching, building strong comprehension, writing and spoken fluency. She has attended Cambridge workshops for O Level, IGCSE and A Level Urdu.',
      'A warm, friendly class where every student feels at home and learns to love and value Urdu.',
