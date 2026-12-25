@@ -630,4 +630,135 @@ h = head('Thank You | Valeem', 'Your free demo request has reached Valeem. A cou
 write(f'{R}/thank-you/index.html', absimg(page(h, ' data-lead="THANK YOU PAGE"', '', main), 'new-home').replace('</body>', TY_JS + '\n</body>', 1))
 print('built thank-you page')
 
+# =====================================================================
+# HOMESCHOOL ORIENTATION  /homeschool-orientation/  (+ /thank-you/)
+# Free parent orientation, Sun 10 Jan 2027, 11:00 am PKT, Karachi + Zoom.
+# Form: Infinity view hRpvKSdhzyc on the Homeschool Pipeline board; it redirects to the thank-you page,
+# which fires the Meta Lead event (content_name homeschool_orientation) and the GA4 event orientation_register.
+# =====================================================================
+INF_ORIENT = 'hRpvKSdhzyc'
+url = f'{B}/homeschool-orientation/'
+OR_WA = 'https://wa.me/923322636574?text=' + 'Hello%2C%20I%27d%20like%20to%20join%20the%20free%20Homeschool%20Pathways%20parent%20orientation%20on%2010%20January.'
+or_q = [("", [
+    ("Is the orientation really free?", "Yes. It is free for parents, with no obligation to enrol. Seats are limited to 50, so please register early."),
+    ("Can I join from Saudi Arabia, the UAE or another country?", "Yes. Choose \"Online (Zoom)\" when you register. The session starts at 11:00 am Pakistan time, which is 9:00 am in Saudi Arabia and 10:00 am in the UAE."),
+    ("Where is the in-person session?", "In Karachi. We send the venue on WhatsApp after you register, together with a reminder the day before."),
+    ("Will my child be able to sit IGCSE and A Level exams?", "Yes. The orientation walks through the stage-by-stage path from age 7 to IGCSE and A Level, and how homeschooled children sit Cambridge exams."),
+    ("Will you talk about fees?", "Fees depend on the stage and the number of children, so a counsellor shares them with each family after the orientation."),
+])]
+or_fs, or_ld = faq(or_q, title='Questions Parents Ask.', wash=False)
+main = f"""<section class="page-hero lp-hero">
+  <div class="wrap start-grid">
+    <div class="lp-copy">
+      <p class="crumbs"><a href="{B}/">Home</a> / <a href="{B}/homeschool-pathways/">Homeschool Pathways</a> / Free orientation</p>
+      <p class="kicker">Free parent orientation</p>
+      <h1>Thinking About Homeschooling? <em>Start Here.</em></h1>
+      <p class="lede">Sunday 10 January 2027, 11:00 am (Pakistan time). Join in person in Karachi or online on Zoom from anywhere.</p>
+      <ul class="ticks lp-ticks">
+        <li>{TICK}Meet our Homeschool Programme Head and ask your questions</li>
+        <li>{TICK}See the step-by-step path from age 7 to IGCSE and A Level</li>
+        <li>{TICK}Free for parents. Only 50 seats</li>
+      </ul>
+      <p class="lp-or">Questions first? <a class="btn btn-ghost" data-wa="or-hero" href="{OR_WA}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Ask on WhatsApp</a></p>
+    </div>
+    <div class="form-card embed" id="demo">
+      <iframe data-infinity="orientation" src="https://app.startinfinity.com/form/{INF_ORIENT}" title="Register for the free parent orientation" class="inf inf-orient"></iframe>
+      <p class="form-alt">Form not loading? <a href="https://app.startinfinity.com/form/{INF_ORIENT}" target="_blank" rel="noopener" data-cta="infinity-open">Open it in a new tab</a> or <a data-wa="or-form" href="{OR_WA}" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">The session</p>
+      <h2>What We Will Cover.</h2>
+    </div>
+    <ol class="or-agenda">
+      <li><b>How homeschooling works</b><span>What a week looks like, and how live online classes fit around family life.</span></li>
+      <li><b>The three stages</b><span>Explorers, Innovators and Scholars, for ages 7 to 14, and what children learn in each.</span></li>
+      <li><b>The route to IGCSE and A Level</b><span>How homeschooled children move on to Cambridge exams, step by step.</span></li>
+      <li><b>Your questions, answered</b><span>Open questions with our Programme Head, in person and on Zoom.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap or-host">
+    <div class="head">
+      <p class="kicker">Who leads the session</p>
+      <h2>Anisa Saba Abbasi, <em>Programme Head.</em></h2>
+      <p class="lede">An IBA graduate, author and certified STREAM educator, and a homeschooling mother herself. She leads Valeem Homeschool Pathways and will take your questions.</p>
+      <p><a href="https://www.instagram.com/reel/DgUlDGtIr-5/" target="_blank" rel="noopener" data-cta="or-reel">Watch her short introduction on Instagram</a></p>
+    </div>
+  </div>
+</section>
+""" + or_fs + f"""
+<section class="wash">
+  <div class="wrap" style="text-align:center">
+    <div class="head" style="margin:0 auto">
+      <h2>Save Your Seat.</h2>
+      <p class="lede">It takes under a minute. We send the venue or Zoom link on WhatsApp.</p>
+    </div>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="#demo" data-cta="or-bottom">Register Free</a> <a class="btn btn-ghost" data-wa="or-bottom" href="{OR_WA}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
+    <p style="margin-top:18px"><a href="{B}/homeschool-pathways/">More about Homeschool Pathways</a></p>
+  </div>
+</section>
+"""
+ev = {"@context": "https://schema.org", "@type": "Event", "name": "Valeem Homeschool Pathways: free parent orientation",
+      "startDate": "2027-01-10T11:00:00+05:00",
+      "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
+      "location": [{"@type": "Place", "name": "Karachi (venue shared after registration)", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}},
+                   {"@type": "VirtualLocation", "url": url}],
+      "description": "A free orientation for parents considering homeschooling: how it works, the three stages for ages 7 to 14, and the route to IGCSE and A Level.",
+      "isAccessibleForFree": True, "organizer": ORG, "url": url,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PKR", "availability": "https://schema.org/InStock", "url": url}}
+h = head('Free Homeschooling Orientation, 10 Jan 2027 | Valeem',
+         'Free parent orientation on Sunday 10 January 2027 at 11:00 am PKT, in Karachi or on Zoom. See the homeschool path from age 7 to IGCSE and A Level.',
+         url, 'Free Homeschooling Orientation for Parents | Valeem', 'Sunday 10 January 2027, 11:00 am PKT, in Karachi or on Zoom. Only 50 seats.',
+         B + '/homeschool-pathways/images/share.jpg', [ev, or_ld, crumbs_ld('Free parent orientation', url)])
+OR_CSS = ('<style>.lp-hero{padding-top:28px}.lp-hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);margin:6px 0 10px}'
+          '.lp-ticks{grid-template-columns:1fr;margin:14px 0 0}.lp-or{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted)}'
+          '.lp-hero .crumbs{margin-bottom:10px}.inf-orient{height:720px}'
+          '.or-agenda{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:a}'
+          '.or-agenda li{background:#fff;border-radius:14px;padding:18px 18px 18px 58px;position:relative;counter-increment:a;display:grid;gap:6px}'
+          '.or-agenda li:before{content:counter(a);position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:700}'
+          '.or-agenda span{color:var(--muted)}.or-host .head{max-width:720px}'
+          '@media (max-width:900px){.lp-hero{padding-top:16px}.lp-hero .start-grid{gap:18px}.lp-hero .lede{font-size:.98rem;margin-bottom:0}.lp-ticks{margin-top:10px}.lp-ticks li{font-size:.93rem}.lp-or,.lp-hero .crumbs{display:none}.inf-orient{height:780px}}</style>')
+html_ = page(h, ' data-lead="HOMESCHOOL ORIENTATION PAGE" data-wa-text="Hello, I\'d like to join the free Homeschool Pathways parent orientation on 10 January."', 'homeschool', main, cta='Register Free', sticky_label='Register Free')
+html_ = html_.replace('</head>', OR_CSS + '\n</head>', 1)
+write(f'{R}/homeschool-orientation/index.html', absimg(html_, 'homeschool-pathways'))
+
+url = f'{B}/homeschool-orientation/thank-you/'
+OR_TY_JS = """<script>
+(function(){
+  if (window.top !== window.self) { try { window.top.location.replace(window.location.href); return; } catch(e){} }
+  var KEY = 'valeem_orientation_lead_sent';
+  try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch(e){}
+  var data = {form: 'homeschool_orientation', lead_source: 'website_form', content_name: 'homeschool_orientation'};
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({event: 'orientation_register', form: data.form});
+  if (typeof window.gtag === 'function') window.gtag('event', 'orientation_register', data);
+  var n = 0, t = setInterval(function(){ n++; if (typeof window.fbq === 'function') { window.fbq('track', 'Lead', data); clearInterval(t); } else if (n > 20) clearInterval(t); }, 300);
+})();
+</script>"""
+GCAL = ('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Valeem%20Homeschool%20Parent%20Orientation'
+        '&dates=20270110T060000Z/20270110T070000Z&details=Free%20parent%20orientation.%20Venue%20or%20Zoom%20link%20sent%20on%20WhatsApp.&location=Karachi%20or%20Zoom')
+main = f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="form-card" style="max-width:640px;margin:0 auto;text-align:center">
+      <span class="tick" style="display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--wash);color:var(--plum)"><svg class="icon" style="width:32px;height:32px"><use href="#i-check"/></svg></span>
+      <h1 style="margin-top:14px">You Are Registered. <em>See You on 10 January.</em></h1>
+      <p class="lede">Sunday 10 January 2027, 11:00 am Pakistan time (9:00 am Saudi, 10:00 am UAE). We will send the Karachi venue or the Zoom link on WhatsApp, with a reminder the day before.</p>
+      <div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn-primary" href="{GCAL}" target="_blank" rel="noopener" data-cta="or-calendar">Add to Google Calendar</a><a class="btn btn-ghost" data-wa="or-ty" href="{OR_WA}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Message Us on WhatsApp</a></div>
+      <p style="margin-top:16px"><a href="{B}/homeschool-pathways/">Read about Homeschool Pathways before the session</a></p>
+    </div>
+  </div>
+</section>
+'''
+h = head('You Are Registered | Valeem Homeschool Orientation', 'Your seat at the free Valeem homeschool parent orientation on 10 January 2027 is booked.', url,
+         'You Are Registered | Valeem', 'Your seat at the free parent orientation is booked.', B + '/homeschool-pathways/images/share.jpg', [], noindex=True)
+write(f'{R}/homeschool-orientation/thank-you/index.html', absimg(page(h, ' data-lead="ORIENTATION THANK YOU"', 'homeschool', main, cta='Register Free', sticky_label='Register Free'), 'homeschool-pathways').replace('</body>', OR_TY_JS + '\n</body>', 1))
+print('built homeschool orientation + thank-you')
+
 exec(open(os.path.join(HERE, 'teachers.py')).read())

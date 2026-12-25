@@ -21,6 +21,8 @@ META = {
        'Live online classes in coding (Scratch, Python, SQL, Power BI), IELTS, English and Quran for children and adults. Start with a free demo class.'),
   'teach-at-valeem/': ('Online Teaching Jobs: O Level & A Level | Valeem',
        'Teach O Level, IGCSE and A Level students online from home. Flexible hours, students in Saudi Arabia, the UAE and Pakistan. Apply to teach with Valeem.'),
+  'homeschool-orientation/': ('Free Homeschooling Orientation, 10 Jan 2027 | Valeem',
+      'Free parent orientation on Sunday 10 January 2027 at 11:00 am PKT, in Karachi or on Zoom. See the homeschool path from age 7 to IGCSE and A Level.'),
   'online-tuition-saudi-arabia/free-demo/': ('Free O Level & A Level Demo Class, Saudi Arabia | Valeem',
        'Book a free one-to-one online demo class for IGCSE, O Level or A Level in Saudi time. Vetted teachers, classes after school and at weekends.'),
   'online-tuition-saudi-arabia/': ('O Level & IGCSE Tutors in Saudi Arabia | Valeem',
