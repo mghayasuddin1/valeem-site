@@ -53,6 +53,8 @@ META = {
        'Sit IGCSE, O Level or A Level privately in Qatar, Kuwait, Bahrain or Oman: British Council rules on age, ID, school letters and June 2027 dates.'),
   'guides/o-level-a-level-exam-timeline-2027/': ('O Level & A Level June 2027 Dates, Month by Month',
        'June 2027 O Level, IGCSE and A Level timeline: registration deadlines, exam dates, results days, remarks, November retakes and certificates.'),
+  'guides/online-school-vs-homeschool-vs-tuition/': ('Online School vs Homeschool vs Tuition | Valeem',
+       'Online school, homeschool or tuition? How each works, how Cambridge exams are sat, how to check an online school is approved, and which fits.'),
   'guides/igcse-vs-gcse/': ('IGCSE vs GCSE: The Difference for Families Abroad',
        'IGCSE vs GCSE explained: who sets each, 9 to 1 and A* to G grades, what UK universities and IBCC accept, and which suits families in the Gulf.'),
   'guides/o-level-vs-igcse/': ('O Level or IGCSE? A Guide for Pakistani Families',

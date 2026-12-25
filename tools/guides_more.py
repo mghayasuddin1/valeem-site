@@ -70,6 +70,7 @@ REL = {
     'g4': ('Private candidates in Qatar, Kuwait, Bahrain and Oman', '/guides/private-candidates-qatar-kuwait-bahrain-oman/'),
     'oi': ('O Level or IGCSE for Pakistani families', '/guides/o-level-vs-igcse/'),
     'ig': ('IGCSE or GCSE: the difference for families abroad', '/guides/igcse-vs-gcse/'),
+    'os': ('Online school, homeschool or tuition?', '/guides/online-school-vs-homeschool-vs-tuition/'),
 }
 BCPK = 'https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates'
 
@@ -149,7 +150,7 @@ g_page('alternative-to-practical-o-level-science', 'Alternative to Practical', '
     ], 'Alternative to Practical: Your Questions Answered.', 'Alternative to Practical for O Level Physics, Chemistry and Biology: what it is and how to prepare',
     'What the Alternative to Practical (Paper 4) asks for in O Level Physics 5054, Chemistry 5070 and Biology 5090, and how to prepare for it without a lab.',
     'ATP GUIDE', ('aiza', 'mahrukh', 'nabiha'), 'Practise Paper 4 With a Science Teacher.', "Tell us which science your child is taking. A counsellor will arrange a free demo, and the teacher can work through a Paper 4 question with your child.",
-    [REL[k] for k in ('time', 'alev', 'pk', 'sa', 'fees')], 'A student working through a science paper at home')
+    [REL[k] for k in ('time', 'alev', 'os', 'pk', 'sa', 'fees')], 'A student working through a science paper at home')
 
 # ---------- 3. A Levels without a school ----------
 CH = dict(hand='https://www.cambridgeinternational.org/Images/766724-cambridge-handbook-2027.pdf', help='https://help.cambridgeinternational.org/hc/en-gb/articles/203475992-How-do-I-register-for-Cambridge-exams-as-a-private-candidate',
@@ -190,7 +191,7 @@ g_page('a-levels-without-school', 'A Levels without a school', 'Can You Do A Lev
     ], 'Private A Levels: Your Questions Answered.', 'Can you do A Levels without going to school? How private A Level entry works',
     'How to take Cambridge A Levels without attending a school: private entry, subjects that work from home, lab exams, AS and A2 timing, and university plans.',
     'A LEVELS WITHOUT SCHOOL GUIDE', ('fatima', 'dua', 'zynah'), 'Plan Your A Levels With Us.', 'Tell us your subjects and when you want to finish. A counsellor will call you to arrange a free demo and talk through a realistic plan.',
-    [REL[k] for k in ('time', 'res', 'fees', 'ibcc', 'pk', 'sa')] + [('A Level Maths 9709', '/online-tuition/a-level-mathematics-9709/'), ('A Level Economics 9708', '/online-tuition/a-level-economics-9708/')], 'An A Level student studying at home')
+    [REL[k] for k in ('time', 'os', 'res', 'fees', 'ibcc', 'pk', 'sa')] + [('A Level Maths 9709', '/online-tuition/a-level-mathematics-9709/'), ('A Level Economics 9708', '/online-tuition/a-level-economics-9708/')], 'An A Level student studying at home')
 
 # ---------- 4. Moving back to Pakistan ----------
 IB = dict(e2='https://ibcc.edu.pk/wp-content/uploads/2024/08/E2-British.pdf', brit='https://ibcc.edu.pk/equivalence-intro/british-system/', faq='https://ibcc.edu.pk/faqs/equivalence-faqs/', us='https://ibcc.edu.pk/equivalence-intro/us-high-school-diploma/')
@@ -235,7 +236,7 @@ g_page('moving-back-to-pakistan-from-the-gulf', 'Moving back to Pakistan', 'Movi
     ], 'Moving Back: Your Questions Answered.', 'Moving back to Pakistan from the Gulf: school, board and exam options',
     'Moving back to Pakistan from Saudi Arabia, the UAE or the Gulf: best grade to move, O Level or Matric, IBCC subject rules and documents to collect first.',
     'MOVING BACK GUIDE', ('nabiha', 'affan', 'taha'), 'Plan the Move With a Counsellor.', "Tell us your child's grade, board and when you expect to move. A counsellor will call you to arrange a free demo and a subject plan.",
-    [REL[k] for k in ('ibcc', 'oi', 'ig', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
+    [REL[k] for k in ('ibcc', 'oi', 'ig', 'os', 'pk', 'alev', 'time', 'res', 'sa', 'ae')], 'A student preparing for a new school')
 
 
 # ---------- 5. O Level and IGCSE results 2027 ----------
@@ -437,3 +438,62 @@ g_page('igcse-vs-gcse', 'IGCSE or GCSE', 'IGCSE or GCSE: <em>What\'s the Differe
     'IGCSE vs GCSE explained for families abroad: who sets each, 9 to 1 and A* to G grades, what UK universities and IBCC accept, and how to choose.',
     'IGCSE VS GCSE GUIDE', ('dua', 'taha', 'aiza'), 'Which Board Is Your Child Sitting?', "Tell us the board, the grade and your country. A counsellor will arrange a free demo with a teacher who knows that syllabus.",
     [REL[k] for k in ('oi', 'ibcc', 'move', 'res', 'time', 'ae', 'sa')], 'A student comparing exam boards at home')
+
+
+# ---------- Online school, homeschool or tuition (Work queue #23, built 25 Dec 2026) ----------
+# Sources read 25 Dec 2026:
+# - Cambridge "Cambridge online schools: a guide for parents" (PDF 659071): two kinds of online school (registered online school:
+#   students sit exams as private candidates at an approved venue near them; school with premises approved to teach online:
+#   exams at the school's premises, learners must live close enough); check the approved list at cambridgeinternational.org/online-schools,
+#   a school not on it is not approved; all students sit exams in person; each venue chooses whether to accept private candidates;
+#   coursework subjects (e.g. Global Perspectives, art and design, drama) may not be open to private candidates; Alternative to
+#   Practical exists at IGCSE but not AS & A Level; things to weigh: live vs self-paced teaching, progress updates, time zones, social contact.
+# - Cambridge Help Centre "Do we offer home schooling or distance learning courses?": Cambridge offers no home-schooling courses;
+#   learners outside Cambridge schools enter as private candidates through a school that accepts them; some syllabuses are closed to them.
+# - Cambridge "Recognise a Cambridge school": ask for the Cambridge centre number; a logo alone proves nothing.
+# No statement on whether homeschooling or online schooling is allowed in any country (manual s2, s11). No fees. Anisa reviews.
+GUIDE_DATE, GUIDE_ISO = '25 December 2026', '2026-12-25'
+OS = dict(pdf='https://www.cambridgeinternational.org/Images/659071-online-schools-guide-for-parents.pdf',
+          hs='https://help.cambridgeinternational.org/hc/en-gb/articles/115004342889-Do-we-offer-home-schooling-or-distance-learning-courses',
+          rec='https://www.cambridgeinternational.org/why-choose-us/find-a-cambridge-school/recognise-a-cambridge-school/',
+          pc='https://www.cambridgeinternational.org/exam-administration/private-candidates/')
+sec = g_sec('compare', 'Three routes', 'Online School, Homeschool and Tuition Side by Side.', g_table(('', 'Online school', 'Homeschool', 'Tuition alongside school'), [
+        ('Who is in charge', 'The online school sets the timetable, the teachers and the reports', 'You, the parent. You choose the curriculum, the pace and who teaches what.', 'Your child\'s school. Tuition fills gaps the school leaves.'),
+        ('How exams are sat', 'In person. At a registered online school, as a private candidate at an approved venue; at a school with premises, at the school', 'As a private candidate at a centre that accepts private candidates', 'Through the school, as a school candidate'),
+        ('Subject choice', 'What the online school offers. Some coursework subjects may not be open to private candidates.', 'Wide, but some syllabuses and coursework options are closed to private candidates', 'What the school offers, plus subjects studied with a tutor and sat privately'),
+        ('Friends and routine', 'A class and a timetable online. Ask how students meet.', 'Built by the family: clubs, sport, co-ops', 'A normal school day'),
+        ('Best when', 'There is no suitable school nearby, or the family moves often', 'The family wants full control of pace and values, and a parent can plan and supervise', 'The school is fine but one or two subjects need help')])
+        + f'<p class="note">Sources: <a href="{OS["pdf"]}" rel="noopener">Cambridge, online schools: a guide for parents</a> and <a href="{OS["hs"]}" rel="noopener">Cambridge Help Centre</a>, checked {GUIDE_DATE}.</p>',
+        'The three are not rivals: many families mix them. The real differences are who runs the learning, and how your child will sit the exams.') \
+    + g_sec('check-school', 'Before you enrol', 'How to Check an Online School Is Really Cambridge.', g_steps([
+        ('Look for it on Cambridge\'s approved list', 'Cambridge keeps a list of approved online schools. It says a school not on that list is not approved to offer its programmes and qualifications.'),
+        ('Ask for the centre number', 'A registered Cambridge school can give you its Cambridge centre number and certificate. A logo on a website is not proof.'),
+        ('Ask where your child will sit the exams', 'Every student sits Cambridge exams in person at a physical venue. Ask which venue, and whether there is a back-up, because a venue can stop taking private candidates at short notice.'),
+        ('Ask how teaching works', 'Live lessons at set times, or self-paced work you check? Cambridge suggests asking, and checking time zones if the school is far away.'),
+        ('Ask about practicals and coursework', 'Some coursework subjects may not be available to private candidates. In the sciences, Alternative to Practical exists at IGCSE but not at AS and A Level.')])
+        + f'<p class="note">Sources: <a href="{OS["pdf"]}" rel="noopener">Cambridge, online schools: a guide for parents</a> and <a href="{OS["rec"]}" rel="noopener">Cambridge, recognise a Cambridge school</a>, checked {GUIDE_DATE}. More on lab papers: <a href="{B}/guides/alternative-to-practical-o-level-science/">Alternative to Practical</a>.</p>', wash=True) \
+    + g_sec('homeschool', 'If you homeschool', 'What Homeschooling Families Should Know About Exams.', g_cards([
+        ('Cambridge does not run homeschool courses', 'Cambridge says it offers no home-schooling or distance-learning courses. It writes the syllabuses and exams; the teaching comes from you or the people you choose.'),
+        ('Your child enters as a private candidate', 'Learners who are not at a Cambridge school sit exams as private candidates, through a school or centre in their country that accepts them.'),
+        ('Check the syllabus first', 'Some syllabuses and options are not open to private candidates. Each syllabus says so in its "Before you start" section.'),
+        ('Check local rules yourself', 'Rules on home education differ by country. Ask your country\'s education ministry before you leave or skip school.')])
+        + f'<p class="note">Source: <a href="{OS["hs"]}" rel="noopener">Cambridge Help Centre, home schooling and distance learning</a>, checked {GUIDE_DATE}. Country steps: <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>, <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">UAE</a>.</p>') \
+    + g_sec('where-valeem', 'Where we fit', 'How Valeem Works With Each Route.', g_cards([
+        ('With a school', 'One-to-one live classes for the subjects that need help, matched to your child\'s board and syllabus code, at a time that suits your family.'),
+        ('With homeschooling', 'Homeschool Pathways gives children aged about 7 to 14 live small-group classes and a plan towards IGCSE and O Level, with a parent counsellor.'),
+        ('As a private candidate', 'The Private Candidate Programme pairs your child with subject teachers and a plan to the exam series.'),
+        ('Not sure yet', 'Book a free demo. A counsellor will talk through your child\'s grade, board and country, and which route fits.')])
+        + f'<div class="cta-row"><a class="btn btn-ghost" href="{B}/homeschool-pathways/">Homeschool Pathways</a> <a class="btn btn-ghost" href="{B}/private-candidate-programme/">Private Candidate Programme</a> <a class="btn btn-ghost" href="{B}/online-tuition/">Online Tuition</a></div>', wash=True)
+g_page('online-school-vs-homeschool-vs-tuition', 'Online school, homeschool or tuition', 'Online School, Homeschool or Tuition: <em>Which Fits Your Child?</em>',
+    "An online school takes over your child's whole education and enters them for exams. Homeschooling puts you in charge, with your child sitting Cambridge exams as a private candidate. Tuition keeps your child in school and adds help in the subjects that need it. Whichever you choose, Cambridge exams are sat in person.",
+    [('i-file', 'Cambridge sources'), ('i-globe', 'Gulf and Pakistan'), ('i-cap', 'IGCSE and O Level')], sec, [
+    ("Is an online school the same as homeschooling?", "No. An online school runs the teaching, timetable and reports, and handles exam entry. In homeschooling the parent is in charge and chooses the teaching, and the child usually enters exams as a private candidate."),
+    ("Can my child sit IGCSE or O Level exams online?", "No. Cambridge says all students sit their exams in person at a physical exam venue, even students of online schools."),
+    ("How do I know an online school is approved by Cambridge?", "Check Cambridge's list of approved online schools and ask the school for its Cambridge centre number. Cambridge says a school not on the list is not approved to offer its qualifications."),
+    ("Is homeschooling allowed in Saudi Arabia, the UAE or Pakistan?", "Rules on home education are set by each country, and they change. Ask the education ministry where you live; we do not give legal advice."),
+    ("Can a homeschooled child do science practicals?", "At IGCSE and O Level, the sciences have a written Alternative to Practical paper instead of a lab exam. Cambridge notes that this option does not exist at AS and A Level, so check the syllabus early."),
+    ("Can tuition replace a school?", "Tuition on its own is not a school. Many families combine it with homeschooling or a private-candidate entry. Valeem's Homeschool Pathways and Private Candidate Programme are built for that.", ("Homeschool Pathways", B + "/homeschool-pathways/")),
+    ], 'Online School, Homeschool or Tuition: Your Questions.', 'Online school vs homeschool vs tuition for Cambridge IGCSE and O Level families',
+    'Online school, homeschool or tuition? How each works, how exams are sat, how to check an online school is Cambridge-approved, and which fits your child.',
+    'ONLINE SCHOOL VS HOMESCHOOL GUIDE', ('dua', 'taha', 'aiza'), 'Not Sure Which Route Fits?', "Tell us your child's grade, board and country. A counsellor will arrange a free demo and talk through the options with you.",
+    [REL[k] for k in ('alev', 'pk', 'sa', 'ae', 'atp', 'oi', 'move')] + [('Homeschool Pathways', '/homeschool-pathways/')], 'A child learning at home on a laptop')
