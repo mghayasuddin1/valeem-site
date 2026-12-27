@@ -68,7 +68,62 @@ T_CSS = ('.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320p
          '.tcard dt{font-weight:700;color:var(--plum-deep)}.tcard dd{margin:0;color:var(--muted)}.tcard .t-links{font-size:.9rem;margin:0}'
          '@media (max-width:600px){.tgrid{grid-template-columns:1fr}.tcard .t-meta div{grid-template-columns:1fr;gap:0}}')
 
-cards = '\n'.join(_tcard(t) for t in TEACHERS)
+# ---------------------------------------------------------------------
+# TEACHER VIDEOS: intro reels posted on the Valeem Facebook page (facebook.com/studyatvaleem).
+# Ghayas, 27 Dec 2026: embed the Facebook reels (not YouTube). Click-to-play: nothing loads from Facebook
+# until a visitor taps, so the page stays fast. Standing approval: after the first video, later reels are
+# added the same way (manual s7 #12). Description = the reel's own caption, nothing added.
+# slug (card id or ''), display name, subject, Facebook reel id, upload date, caption
+from urllib.parse import quote
+VIDEOS = [
+    ('shoaib', 'Sir Shoaib Ahmed Ghani', 'Chemistry', '1163861663288962', '2026-12-27',
+     'Meet Sir Shoaib, Chemistry teacher for O Level, IGCSE and A Level.'),
+]
+
+
+def _fb_embed(rid):
+    return 'https://www.facebook.com/plugins/video.php?href=' + quote(f'https://www.facebook.com/reel/{rid}/', safe='') + '&show_text=false&width=300&autoplay=true'
+
+
+def _vcard(v):
+    slug, name, subj, rid, _d, cap = v
+    face = (f'<img src="/our-teachers/images/{slug}.webp" alt="" width="120" height="120" loading="lazy">'
+            if slug and os.path.exists(f'{R}/our-teachers/images/{slug}.webp') else f'<span class="ini" aria-hidden="true">{_ini(name.replace("Ms ", "").replace("Sir ", "").replace("Dr ", "").replace("Prof. Mrs ", ""))}</span>')
+    more = f'<a href="#{slug}">Read {name.split()[1] if name.startswith(("Sir", "Ms", "Dr")) else name}\'s profile</a> · ' if slug else ''
+    return f'''      <figure class="vcard" id="video-{rid}">
+        <button type="button" class="vplay" data-src="{_fb_embed(rid)}" aria-label="Play {name}'s intro video (opens the Facebook player)">
+          {face}<span class="vbtn" aria-hidden="true">&#9658;</span><span class="vname">{name}</span><span class="vsub">{subj}</span>
+        </button>
+        <figcaption>{cap}<br>{more}<a href="https://www.facebook.com/reel/{rid}/" rel="noopener" target="_blank">Watch on Facebook</a></figcaption>
+      </figure>'''
+
+
+V_CSS = ('.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,300px));gap:20px;margin-top:24px}'
+         '.vcard{margin:0}.vplay{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;'
+         'width:100%;aspect-ratio:9/16;max-height:520px;border-radius:18px;background:linear-gradient(160deg,var(--plum),#2e1250);color:#fff;text-align:center;padding:20px}'
+         '.vplay:focus-visible{outline:3px solid #FF8B00;outline-offset:3px}'
+         '.vplay img,.vplay .ini{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.6)}'
+         '.vplay .ini{display:grid;place-items:center;background:#FF8B00;font:700 2rem/1 var(--display)}'
+         '.vbtn{width:64px;height:64px;border-radius:50%;background:#FF8B00;display:grid;place-items:center;font-size:1.6rem;padding-left:5px;box-sizing:border-box}'
+         '.vname{font:700 1.15rem/1.2 var(--display)}.vsub{opacity:.85;font-size:.95rem}'
+         '.vcard iframe{width:100%;aspect-ratio:9/16;max-height:520px;border:0;border-radius:18px;background:#000}'
+         '.vcard figcaption{font-size:.9rem;color:var(--muted);margin-top:10px}'
+         '@media (max-width:600px){.vgrid{grid-template-columns:1fr;justify-items:center}.vcard{width:100%;max-width:320px}}')
+V_JS = ('<script>document.querySelectorAll(".vplay").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");'
+        'f.src=b.dataset.src;f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;'
+        'b.replaceWith(f);if(window.gtag)gtag("event","teacher_video_play",{location:b.closest("figure").id});});});</script>')
+vcards = '\n'.join(_vcard(v) for v in VIDEOS)
+videos_ld = [{"@context": "https://schema.org", "@type": "VideoObject", "name": f"{v[1]}, {v[2]} teacher at Valeem", "description": v[5],
+              "thumbnailUrl": [f"{B}/our-teachers/images/{v[0]}.webp" if v[0] and os.path.exists(f'{R}/our-teachers/images/{v[0]}.webp') else B + '/new-home/images/share.jpg'],
+              "uploadDate": v[4] + "T21:00:00+05:00", "embedUrl": _fb_embed(v[3]).replace('&autoplay=true', ''), "url": f"{url}#video-{v[3]}", "publisher": ORG} for v in VIDEOS]
+
+
+def _with_video(t):
+    v = next((x for x in VIDEOS if x[0] == t[0]), None)
+    return _tcard(t).replace('<p class="t-links">', f'<p class="t-links"><a href="#video-{v[3]}">Watch the intro video</a> · ', 1) if v else _tcard(t)
+
+
+cards = '\n'.join(_with_video(t) for t in TEACHERS)
 checks = ''.join(f'<li><b>{a}</b>{b_}</li>' for a, b_ in [
     ('Application', 'Every teacher applies with their subjects, levels and teaching history.'),
     ('Proof of subject expertise', 'An A or B grade in the subject, or a BSc, MSc or PhD in it.'),
@@ -89,7 +144,15 @@ main = page_hero(f'<a href="{B}/about/">About</a> / Our teachers', 'Our teachers
                  "Valeem's teachers teach Cambridge, Pearson Edexcel and other boards one-to-one, live online. Each one passes four checks before teaching: an application, proof of subject expertise, a one-to-one interview, and onboarding and training. Here are some of them, with their subjects, qualifications and how they teach.",
                  HERO_CTA, [('i-user', '650+ vetted educators'), ('i-cap', 'Four checks'), ('i-globe', 'Families in 14+ countries')], 'a-level.webp', 'A teacher giving a live online lesson') \
     + f'''
-<section id="teachers">
+<section id="videos">
+  <div class="wrap">
+    <div class="head"><p class="kicker">On video</p><h2>Meet Our Teachers on Video.</h2><p class="lede">Short introductions in the teachers' own words. Tap to play.</p></div>
+    <div class="vgrid">
+{vcards}
+    </div>
+  </div>
+</section>
+<section id="teachers" class="wash">
   <div class="wrap">
     <div class="head"><p class="kicker">Profiles</p><h2>Teachers Families Can Book.</h2><p class="lede">Ask your counsellor for any teacher below when you book the free demo.</p></div>
     <div class="tgrid">
@@ -97,7 +160,7 @@ main = page_hero(f'<a href="{B}/about/">About</a> / Our teachers', 'Our teachers
     </div>
   </div>
 </section>
-<section id="checks" class="wash">
+<section id="checks">
   <div class="wrap">
     <div class="head"><p class="kicker">How we choose</p><h2>Four Checks Before Anyone Teaches.</h2></div>
     <ol class="steps-plain">{checks}</ol>
@@ -106,7 +169,7 @@ main = page_hero(f'<a href="{B}/about/">About</a> / Our teachers', 'Our teachers
 </section>
 ''' + form_section([], title='Book a Free Demo With One of Our Teachers.', lede="Tell us the subject, board and grade, and which teacher you would like. A counsellor will arrange a free demo at your time.", form_title='Register for a free trial lesson', wash=False) + fs
 h = head('Our Teachers: O Level, IGCSE and A Level Tutors | Valeem', "Meet some of Valeem's online O Level, IGCSE and A Level teachers: their subjects, qualifications, experience and teaching style. Book a free demo.",
-         url, 'Our Teachers | Valeem', "Meet some of Valeem's online teachers.", B + '/new-home/images/share.jpg', [people, ld, crumbs_ld('Our teachers', url)])
-h = h.replace('</style>', T_CSS + '</style>', 1)
-write(f'{R}/our-teachers/index.html', absimg(page(h, ' data-lead="OUR TEACHERS PAGE"', '', main), 'new-home'))
+         url, 'Our Teachers | Valeem', "Meet some of Valeem's online teachers.", B + '/new-home/images/share.jpg', [people, ld, crumbs_ld('Our teachers', url)] + videos_ld)
+h = h.replace('</style>', T_CSS + V_CSS + '</style>', 1)
+write(f'{R}/our-teachers/index.html', absimg(page(h, ' data-lead="OUR TEACHERS PAGE"', '', main), 'new-home').replace('</body>', V_JS + '\n</body>', 1))
 print('built our-teachers page')
