@@ -184,6 +184,9 @@ def build(base, c, k):
     for sid in DROP:
         s, cnt = re.subn(r'<section id="' + sid + r'"[^>]*>.*?</section>\s*', '', s, count=1, flags=re.S)
         assert cnt == 1, sid
+    # Saudi country page only (Work queue #40, #42): its comparison and class-times sections stay on that page
+    for sid in ('choosing', 'class-times'):
+        s = re.sub(r'<section id="' + sid + r'"[^>]*>.*?</section>\s*', '', s, count=1, flags=re.S)
     s, cnt = re.subn(r'<section class="fold-wrap[^"]*">.*?</section>\s*', '', s, flags=re.S)
     assert cnt >= 1
     L = LOCAL[c['slug']]
