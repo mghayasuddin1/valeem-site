@@ -4,7 +4,7 @@
 # (display name, photo, subjects, qualifications, bio, intro video may be published; phone and email never).
 # Bios are edited from the teachers' own text into third person. Results the teachers reported (grade counts, pass rates)
 # are NOT shown until Ghayas confirms them (manual s2: no unapproved statistic or result). Phone, email, LinkedIn: not shown.
-# Photos: crops from the form uploads. Duaa and Maliha show initials until they send clear headshots (Ghayas, 25 Dec: go live without waiting).
+# Photos: crops from the form uploads. Duaa and Maliha: photos Ghayas sent on 30 Dec 2026 (Maliha's with a mask, his choice).
 # =====================================================================
 url = f'{B}/our-teachers/'
 TEACHERS = [
