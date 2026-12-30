@@ -230,7 +230,7 @@ FACTORS = [('i-cap', 'Grade or level', 'Grade 5 to A Level'), ('i-repeat', 'Clas
            ('i-clock', 'Class length', 'Minutes per class'), ('i-lock', 'Fixed time slot', 'A time reserved only for your child'),
            ('i-calendar', 'Number of months', 'Longer plans cost less per month')]
 def fees_section(sid='fees', wash=True, kicker='How fees work', title='One Monthly Fee, Built Around Your Child.',
-                 lede='Tuition is a monthly plan. Your counsellor shares the fee after the free demo, based on five things.', extra=''):
+                 lede='Online tuition starts from $9 per hour, billed monthly. Your counsellor shares your exact plan after the free demo, based on five things.', extra=''):
     lis = '\n'.join(f'      <li><span class="badge"><svg class="icon"><use href="#{i}"/></svg></span><div><b>{t}</b><span>{d}</span></div></li>' for i, t, d in FACTORS)
     return f'''<section id="{sid}"{' class="wash"' if wash else ''}>
   <div class="wrap fees-grid">
@@ -552,7 +552,7 @@ rep('''      <li><b>Tell us what you need</b><span>Level, subject or course, and
       <li><b>Free demo at your time</b><span>A live trial class, scheduled around you.</span></li>
       <li><b>We match the teacher</b><span>A vetted teacher who suits your child.</span></li>
       <li><b>Monthly plan and invoice</b><span>Once you are happy, classes continue month to month.</span></li>''')
-rep('<!-- 9. WHY VALEEM -->', fees_section(wash=False, lede='Tuition is a monthly plan. Your counsellor shares the fee after the free demo, based on five things.') + '\n<!-- 9. WHY VALEEM -->')
+rep('<!-- 9. WHY VALEEM -->', fees_section(wash=False, lede='Online tuition starts from $9 per hour, billed monthly. Your counsellor shares your exact plan after the free demo, based on five things.') + '\n<!-- 9. WHY VALEEM -->')
 rep('<section id="why">', '<section id="why" class="wash">')
 rep('<h3>Trained subject teachers</h3><p>Selected for their subject and trained to teach live online.</p>', '<h3>Vetted subject teachers</h3><p>Proven subject expertise, interviewed and trained.</p>')
 rep('<section id="team" class="wash">', '<section id="team">')
@@ -578,7 +578,7 @@ home_faq = [
  ]),
  ("Online Tuition", [
   ("Which levels does Valeem teach?", "One-to-one live tuition for IGCSE, O Level and A Level students, usually from Grade 8 upwards. We also support younger students from Grade 5 with English, Maths and homework."),
-  ("How much does online tuition cost?", "Tuition is a monthly plan. The fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares the fee after the free demo."),
+  ("How much does online tuition cost?", "Online tuition starts from $9 per hour, billed monthly. The exact fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares your plan after the free demo."),
   ("How does payment work?", "Once you are happy with the demo and the teacher, we send a monthly invoice and the plan renews each month. Many families pay from a Saudi or Pakistani bank account."),
  ]),
  ("Skills & Homeschool", [
@@ -636,7 +636,7 @@ tq = [
   ("Which levels does Valeem teach?", "IGCSE, O Level and A Level (AS and A2), usually from Grade 8 upwards. We also teach younger students from Grade 5 in English and Maths, and help with homework."),
   ("Which subjects can my child study?", "All subjects offered for IGCSE, O Level and A Level in schools in Pakistan and Saudi Arabia. We match a teacher with proven expertise in that subject, an A or B grade or a relevant degree, who has passed our interview and training."),
   ("Are classes one-to-one?", "Yes. Every Online Tuition class is live and one-to-one, so the teacher follows your child's syllabus, pace and goals."),
-  ("How much does online tuition cost?", "Tuition is a monthly plan. The fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares the fee after the free demo."),
+  ("How much does online tuition cost?", "Online tuition starts from $9 per hour, billed monthly. The exact fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares your plan after the free demo."),
   ("How do we pay?", "We send a monthly invoice and the plan renews each month. Many families pay from a Saudi or Pakistani bank account."),
   ("What time are classes for families in Saudi Arabia?", "Classes are scheduled after school in Saudi time (AST, UTC+3), at times that suit your child.", ("Saudi time", B + "/online-tuition-saudi-arabia/")),
   ("Can my child try a class first?", "Yes. The first class is a free live demo at your time. If the teacher isn't the right fit later, we arrange another."),

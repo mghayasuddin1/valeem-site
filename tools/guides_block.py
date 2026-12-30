@@ -45,7 +45,8 @@ PC = {
            ('Late stage 1 closes', 'Wednesday 17 March 2027 (late fee applies)')],
      link=('British Council Pakistan: private candidate registration', 'https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates/registration'),
      contact='After paying, follow the SRS instructions for sending your registration summary and payment slip to the British Council before the deadline.',
-     extra_q=[("Can I sit O Levels privately after leaving school in Pakistan?", "Yes. Many students in Pakistan sit O Levels and A Levels as private candidates, to retake a subject, add one, or study at their own pace. You register on the British Council SRS and pay a fee per subject.")],
+     extra_q=[("Can I sit O Levels privately after leaving school in Pakistan?", "Yes. Many students in Pakistan sit O Levels and A Levels as private candidates, to retake a subject, add one, or study at their own pace. You register on the British Council SRS and pay a fee per subject."),
+              ("How much does Valeem's online tuition cost in Pakistan?", "One-to-one online tuition for families in Pakistan starts from Rs 2,499 per hour, billed monthly. The exact fee depends on the level, classes per week and class length, and a counsellor shares it after the free demo. British Council exam fees are separate.")],
      lead='PAKISTAN PRIVATE CANDIDATE GUIDE', cc='PK', quotes=('ansari', 'aiza', 'dua')),
 }
 
@@ -230,7 +231,7 @@ q = [("", [
     ("What is the Valeem Private Candidate Programme?", "One-to-one online preparation for students who sit O Level, IGCSE or A Level exams privately. Each subject gets a vetted teacher, and the plan works back from your exam series so the syllabus is finished in time for past papers."),
     ("Who is it for?", "Students who don't sit exams through a school: homeschoolers, students whose school doesn't offer Cambridge exams, students adding or retaking a subject, and students far from a Cambridge school. Many of our families are in Saudi Arabia."),
     ("Does Valeem register my child for the exams?", "No. You register with the British Council or another approved centre. Our guides explain the steps and dates, and the counsellor helps you keep track of them."),
-    ("How much does it cost?", "It's a monthly plan per subject. The fee depends on the level, classes per week and class length. A counsellor shares it after the free demo."),
+    ("How much does it cost?", "One-to-one tuition starts from $9 per hour, billed as a monthly plan per subject. The exact fee depends on the level, classes per week and class length. A counsellor shares it after the free demo."),
     ("Can we start in the middle of the year?", "Yes. We look at how much time is left before the series you choose and build the plan around it. If the time is too short, we say so and suggest the next series."),
 ])]
 fs, ld = faq(q, title='Private Candidate Programme: Your Questions Answered.')

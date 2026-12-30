@@ -68,7 +68,7 @@ def how_section(name):
 <section id="how" class="wash">
   <div class="wrap">
     <div class="head"><p class="kicker">How Valeem works</p><h2>Free Demo, Vetted Teacher, Monthly Plan.</h2>
-    <p class="lede">Every teacher passes four checks, and you meet them monthly. <a href="{B}/online-tuition/">See teachers, fees and refunds</a>.</p></div>
+    <p class="lede">Classes start from $9 per hour. Every teacher passes four checks, and you meet them monthly. <a href="{B}/online-tuition/">See teachers, fees and refunds</a>.</p></div>
     <div class="cta-row"><a class="btn btn-primary" href="#demo" data-cta="how">Book a Free Demo</a></div>
   </div>
 </section>
@@ -201,7 +201,7 @@ _cmp = [
  ('What families say', 'Public reviews from real families tell you more than a tutor\'s own claims.',
   'Rated 4.9 out of 5 from 38 Google reviews (checked 30 December 2026).'),
  ('How fees work', 'Ask how a plan is charged before you start.',
-  'A customised monthly plan, charged by the hour of teaching. A counsellor shares the exact plan after the free demo.'),
+  'A customised monthly plan, charged by the hour of teaching, starting from $9 per hour. A counsellor shares the exact plan after the free demo.'),
 ]
 _cmp_tr = ''.join(f'<tr><td>{a}</td><td data-label="Why it matters">{b_}</td><td data-label="At Valeem">{v}</td></tr>' for a, b_, v in _cmp)
 _tz = [('3:00 pm', '5:00 pm', '4:00 pm'), ('4:00 pm', '6:00 pm', '5:00 pm'), ('5:00 pm', '7:00 pm', '6:00 pm'), ('6:00 pm', '8:00 pm', '7:00 pm'),
@@ -240,7 +240,7 @@ for cc, c in COUNTRIES.items():
         ((f"What time are classes for families in {c['the']}?", f"Every class is booked in {c['tz']}, after school or at weekends. {c['week']}") if cc != 'SA' else
          ("What time are online classes for families in Saudi Arabia, and can they be after school?", "Yes. Most families book after school, and slots run until 9 pm Saudi time. Classes run every day, including Friday and Saturday, and timings are adjusted in Ramadan. Every class is booked in Saudi time, so you never convert.")),
         ("Which subjects do you teach?", "Every subject offered for IGCSE, O Level and A Level, including Mathematics, Additional Mathematics, Physics, Chemistry, Biology, Economics, English Language and Pakistan Studies.", ("Pakistan Studies", B + "/online-tuition/igcse-pakistan-studies-0448/")),
-        ("How much does tuition cost?", f"Tuition is a monthly plan. The fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares the fee after the free demo. {c['pay']}"),
+        ("How much does tuition cost?", f"Online tuition starts from $9 per hour, billed monthly. The exact fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares your plan after the free demo. {c['pay']}"),
         ("Can my child try a class first?", "Yes. The first class is a free live demo at your time. If the teacher isn't the right fit later, we arrange another."),
     ] + ([("How long is the free demo class?", "It is a full class, 45 to 75 minutes, with the teacher who would teach your child. It is usually booked and confirmed within 24 hours of your request."),
           ("How much notice do I need to give to move a class?", "A week's notice is ideal. If something comes up, a day's notice can usually be accommodated."),
@@ -349,7 +349,7 @@ lp_q = [("", [
     ("What does the free demo include?", "A live one-to-one class with a teacher for your child's subject and level, at a time that suits you in Saudi time. There is no charge and no obligation to continue."),
     ("When are classes for families in Saudi Arabia?", "Every class is booked in Saudi time (AST, UTC+3), after school or at weekends. The Saudi school week runs Sunday to Thursday, with Friday and Saturday as the weekend."),
     ("Which levels and subjects do you teach?", "Grade 5 to A Level, including IGCSE and O Level, for Cambridge and Edexcel. Every subject, including Mathematics, Physics, Chemistry, Biology, Economics, English, Urdu and Islamiyat."),
-    ("How much does tuition cost?", "Tuition is a monthly plan. The fee depends on the grade, the number of classes a week and class length. A counsellor shares the fee after the free demo, once we know what your child needs."),
+    ("How much does tuition cost?", "Online tuition starts from $9 per hour, billed monthly. The exact fee depends on the grade, the number of classes a week and class length. A counsellor shares it after the free demo, once we know what your child needs."),
     ("What happens after I fill in the form?", "A Valeem counsellor messages you on WhatsApp, usually within the next working hour, to understand what your child needs and fix a time for the demo."),
 ])]
 lp_fs, lp_ld = faq(lp_q, title='Before You Book: Common Questions.', wash=False)
