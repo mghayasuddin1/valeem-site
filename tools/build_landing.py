@@ -21,7 +21,7 @@ TICK = '<svg class="icon"><use href="#i-check"/></svg>'
 # =====================================================================
 # SUBJECT PAGES  /online-tuition/<slug>/
 def subj_quotes(code):
-    first = {'9708': ['dua'], '5070': ['aiza'], '9701': ['aiza'], '0620': ['aiza']}.get(code, [])
+    first = {'9708': ['dua'], '5070': ['aiza'], '9701': ['aiza'], '0620': ['aiza'], '0455': ['dua']}.get(code, [])
     rest = [k for k in ('aiza', 'zynah', 'jeddah', 'fatima', 'dua', 'ansari') if k not in first]
     return tuple(first + rest)[:3]
 # =====================================================================
@@ -115,7 +115,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": "Online Tuition", "item": B + "/online-tuition/"},
         {"@type": "ListItem", "position": 3, "name": f"{full} {code}", "item": url}]}
-    cambridge_only = code in ('2059', '0448', '2058', '0493', '3247', '0539', '9866')  # no other-board claim
+    cambridge_only = code in ('2059', '0448', '2058', '0493', '3247', '0539', '9866', '0452')  # no other-board claim
     boards_txt = '' if cambridge_only else f' We also teach {name} for Pearson Edexcel, AQA, OCR and IB.'
     tlis = '\n'.join(f'        <li>{TICK}{t}</li>' for t in topics)
     prog = 'Online Tuition: A Level' if lvl == 'A Level' else 'Online Tuition: IGCSE or O Level'

@@ -103,6 +103,8 @@ SUBJ = {
   'igcse-physics-0625': ('IGCSE Physics 0625', 'IGCSE Physics 0625'),
   'igcse-chemistry-0620': ('IGCSE Chemistry 0620', 'IGCSE Chemistry 0620'),
   'igcse-biology-0610': ('IGCSE Biology 0610', 'IGCSE Biology 0610'),
+  'igcse-economics-0455': ('IGCSE Economics 0455', 'IGCSE Economics 0455'),
+  'igcse-accounting-0452': ('IGCSE Accounting 0452', 'IGCSE Accounting 0452'),
   'igcse-pakistan-studies-0448': ('IGCSE Pakistan Studies 0448', 'IGCSE Pakistan Studies 0448'),
   'igcse-islamiyat-0493': ('IGCSE Islamiyat 0493', 'IGCSE Islamiyat 0493'),
   'igcse-urdu-0539': ('IGCSE Urdu 0539', 'IGCSE Urdu Second Language 0539'),
