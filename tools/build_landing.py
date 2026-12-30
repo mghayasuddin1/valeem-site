@@ -26,7 +26,7 @@ def subj_quotes(code):
     return tuple(first + rest)[:3]
 # =====================================================================
 sys.path.insert(0, HERE)
-from subject_detail import DETAIL, ANSWER, UPDATED
+from subject_detail import DETAIL, ANSWER, UPDATED, UPDATED_FOR
 from subject_plan import PLAN, GUIDE_LINKS
 
 
@@ -119,7 +119,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     boards_txt = '' if cambridge_only else f' We also teach {name} for Pearson Edexcel, AQA, OCR and IB.'
     tlis = '\n'.join(f'        <li>{TICK}{t}</li>' for t in topics)
     prog = 'Online Tuition: A Level' if lvl == 'A Level' else 'Online Tuition: IGCSE or O Level'
-    main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED}',
+    main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED_FOR.get(slug, UPDATED)}',
         f'{full} {code} Tuition, <em>Live and One-to-One.</em>',
         ANSWER[slug],
         f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a Free {name.split(' as a ')[0].split(' Language &')[0]} Demo</a>' + WA_BTN,
