@@ -677,7 +677,7 @@ TY_JS = """<script>
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({event: 'demo_form_submit_success', form: data.form, lead_source: data.lead_source});
   if (typeof window.gtag === 'function') window.gtag('event', 'demo_form_submit_success', data);
-  var n = 0, t = setInterval(function(){ n++; if (typeof window.fbq === 'function') { window.fbq('track', 'Lead', data); clearInterval(t); } else if (n > 20) clearInterval(t); }, 300);
+  var n = 0, t = setInterval(function(){ n++; if (typeof window.fbq === 'function') { window.fbq('track', 'Lead', data); window.fbq('track', 'Schedule', {content_name: 'tuition_free_demo', form: data.form}); clearInterval(t); } else if (n > 20) clearInterval(t); }, 300);
 })();
 </script>"""
 main = f'''<section class="page-hero">
