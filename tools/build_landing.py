@@ -172,15 +172,78 @@ COUNTRIES = {
             pay='Families pay by monthly invoice, from a UAE or Pakistani bank account.',
             schools='British, international and Pakistani curriculum schools across the Emirates', lead='UAE PAGE'),
 }
+# Saudi page answer upgrades (Work queue #40, #42; Question bank #1, #12). Valeem data from Ghayas, 30 Dec 2026
+# (Needs you #49, #51): free demo is a full class of 45-75 min, booked and confirmed within 24 hours; about 400
+# Saudi families served so far; classes after school until 9 pm Saudi time, every day incl. Fri/Sat, Ramadan
+# timings adjusted; a week's notice to move a class is ideal, a day's notice usually accommodated. No fees.
+SA_UPDATED = '30 December 2026'
+SA_ANSWER = ("Valeem teaches O Level, IGCSE and A Level one-to-one online for families in Saudi Arabia, most of them Pakistani. "
+             "Each teacher is vetted and matched to your child's board and syllabus. Classes run after school until 9 pm Saudi time, "
+             "every day. The free demo is a full class of 45 to 75 minutes, booked within 24 hours.")
+SA_TIMES_ANSWER = ("Most families in Saudi Arabia book classes after school, and slots run until 9 pm Saudi time. Classes run every day, "
+                   "Friday and Saturday included, and timings move to suit families in Ramadan. To change a class, a week's notice is ideal, "
+                   "but a day's notice can usually be accommodated.")
+_cmp = [
+ ('Who the teacher is', "A tutor's own grade or degree in the subject is the first sign they can teach it to exam standard.",
+  'Every teacher passes four checks: an application, proof of subject expertise (an A or B grade, or a BSc, MSc or PhD), a one-to-one interview, and onboarding and training.'),
+ ('One-to-one or group', 'In a one-to-one class the lesson follows your child\'s gaps, not the pace of a group.',
+  'Live one-to-one classes, with small groups when a family asks for one.'),
+ ('A trial class', 'Watching a real lesson tells you more than any advert.',
+  'A free demo that is a full class of 45 to 75 minutes, booked and confirmed within 24 hours.'),
+ ('Class times', 'Classes have to fit after school, homework and family time in Saudi time.',
+  'After school until 9 pm Saudi time, every day including Friday and Saturday. Timings are adjusted in Ramadan.'),
+ ('Board and syllabus', 'O Level, IGCSE and Edexcel papers differ, even in the same subject.',
+  'The teacher is matched to the board and syllabus code your child sits.'),
+ ('Progress updates', 'Parents need to hear how things are going before the exam, not after.',
+  'A monthly parent-teacher meeting, and a counsellor you can contact.'),
+ ('If it is not working', 'A good fit matters more than a famous name.',
+  'Valeem replaces the teacher if they are not the right fit.'),
+ ('How fees work', 'Ask how a plan is charged before you start.',
+  'A customised monthly plan, charged by the hour of teaching. A counsellor shares the exact plan after the free demo.'),
+]
+_cmp_tr = ''.join(f'<tr><td>{a}</td><td data-label="Why it matters">{b_}</td><td data-label="At Valeem">{v}</td></tr>' for a, b_, v in _cmp)
+_tz = [('3:00 pm', '5:00 pm', '4:00 pm'), ('4:00 pm', '6:00 pm', '5:00 pm'), ('5:00 pm', '7:00 pm', '6:00 pm'), ('6:00 pm', '8:00 pm', '7:00 pm'),
+       ('7:00 pm', '9:00 pm', '8:00 pm'), ('8:00 pm', '10:00 pm', '9:00 pm')]
+_tz_tr = ''.join(f'<tr><td>{a}</td><td data-label="Pakistan (PKT)">{p_}</td><td data-label="UAE (GST)">{u}</td></tr>' for a, p_, u in _tz)
+SA_SECTIONS = f'''
+<section id="choosing" class="wash">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Choosing an online tutor</p>
+      <h2>What to Compare Before You Choose an Online O Level Tutor.</h2>
+      <p class="lede">Eight questions to ask any tutor or academy, and how Valeem answers them. About 400 families in Saudi Arabia have studied with Valeem so far.</p>
+      <p class="note">By Muhammad Ghayas Uddin, Co-Founder · Updated {SA_UPDATED}</p>
+    </div>
+    <div class="dates-wrap"><table class="dates stack"><thead><tr><th>What to check</th><th>Why it matters</th><th>At Valeem</th></tr></thead><tbody>{_cmp_tr}</tbody></table></div>
+  </div>
+</section>
+
+<section id="class-times">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Class times</p>
+      <h2>Class Times in Saudi Time.</h2>
+      <p class="lede">{SA_TIMES_ANSWER}</p>
+    </div>
+    <div class="dates-wrap"><table class="dates stack"><thead><tr><th>Saudi Arabia (AST, UTC+3)</th><th>Pakistan (PKT, UTC+5)</th><th>UAE (GST, UTC+4)</th></tr></thead><tbody>{_tz_tr}</tbody></table></div>
+    <p class="note">Pakistan is two hours ahead of Saudi Arabia and the UAE one hour ahead. None of the three changes its clocks for summer, so the gap stays the same all year.</p>
+  </div>
+</section>
+'''.lstrip('\n')
+
 for cc, c in COUNTRIES.items():
     url = f"{B}/{c['folder']}/"
     q = [("", [
         (f"Do you offer online O Level, IGCSE and A Level tuition in {c['the']}?", f"Yes. Valeem teaches students across {c['the']} live and one-to-one online, for IGCSE, O Level and A Level, and younger students from Grade 5. Every teacher has proven subject expertise (an A or B grade, or a relevant degree) and has passed our interview on subject depth and communication."),
-        (f"What time are classes for families in {c['the']}?", f"Every class is booked in {c['tz']}, after school or at weekends. {c['week']}"),
+        ((f"What time are classes for families in {c['the']}?", f"Every class is booked in {c['tz']}, after school or at weekends. {c['week']}") if cc != 'SA' else
+         ("What time are online classes for families in Saudi Arabia, and can they be after school?", "Yes. Most families book after school, and slots run until 9 pm Saudi time. Classes run every day, including Friday and Saturday, and timings are adjusted in Ramadan. Every class is booked in Saudi time, so you never convert.")),
         ("Which subjects do you teach?", "Every subject offered for IGCSE, O Level and A Level, including Mathematics, Additional Mathematics, Physics, Chemistry, Biology, Economics, English Language and Pakistan Studies.", ("Pakistan Studies", B + "/online-tuition/igcse-pakistan-studies-0448/")),
         ("How much does tuition cost?", f"Tuition is a monthly plan. The fee depends on the grade, the number of months, classes per week, class length and whether you want a fixed time slot. A counsellor shares the fee after the free demo. {c['pay']}"),
         ("Can my child try a class first?", "Yes. The first class is a free live demo at your time. If the teacher isn't the right fit later, we arrange another."),
-    ] + ([("Can my child sit O Level or IGCSE exams as a private candidate in Saudi Arabia?", "Yes. In Saudi Arabia, private candidates usually register for Cambridge exams through the British Council. Our private candidate guide explains the steps, and Valeem prepares students for the exams.", ("private candidate guide", B + "/online-tuition-saudi-arabia/private-candidate-guide/"))] if cc == 'SA' else []))]
+    ] + ([("How long is the free demo class?", "It is a full class, 45 to 75 minutes, with the teacher who would teach your child. It is usually booked and confirmed within 24 hours of your request."),
+          ("How much notice do I need to give to move a class?", "A week's notice is ideal. If something comes up, a day's notice can usually be accommodated."),
+          ("What should I look for in an online O Level tutor in Saudi Arabia?", "Check the teacher's own subject qualification, whether classes are one-to-one, whether there is a free trial, class times in Saudi time, the board they teach and how progress is reported. Our comparison table above sets out how Valeem answers each one.")] if cc == 'SA' else [])
+      + ([("Can my child sit O Level or IGCSE exams as a private candidate in Saudi Arabia?", "Yes. In Saudi Arabia, private candidates usually register for Cambridge exams through the British Council. Our private candidate guide explains the steps, and Valeem prepares students for the exams.", ("private candidate guide", B + "/online-tuition-saudi-arabia/private-candidate-guide/"))] if cc == 'SA' else []))]
     fs, ld = faq(q, title=f'Tuition in {c['title']}: Your Questions Answered.')
     service = {"@context": "https://schema.org", "@type": "Service", "name": f"Online tuition in {c['the']}", "serviceType": "Online tutoring",
                "description": f"Live one-to-one online tuition for IGCSE, O Level and A Level for families in {c['the']}, in {c['short']}.",
@@ -205,10 +268,10 @@ for cc, c in COUNTRIES.items():
 </section>
 '''
     main = page_hero(f'Tuition in {c["the"]}', f'Online Tuition · {c["adj"]} families', f'O Level, IGCSE and A Level Tuition in {c['title']}, <em>in {c["short"]}.</em>',
-        f"One-to-one live classes with vetted teachers, scheduled after school in {c['tz']}.",
+        (SA_ANSWER if cc == 'SA' else f"One-to-one live classes with vetted teachers, scheduled after school in {c['tz']}."),
         '<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="Online Tuition: IGCSE, O Level or A Level">Book a Free Demo</a>' + WA_BTN,
         [('i-user', 'One-to-one'), ('i-play', 'Free demo'), ('i-clock', c['short'])], 'hero.webp', 'A student giving a thumbs up beside her laptop during an online class') + f'''
-<section id="timings" class="gulf">
+{SA_SECTIONS if cc == 'SA' else ''}<section id="timings" class="gulf">
   <div class="wrap feat">
     <figure class="photo"><img src="images/o-level.webp" alt="A student in an online class at home in the evening" width="900" height="945" loading="lazy"></figure>
     <div class="head" style="margin-bottom:0">
