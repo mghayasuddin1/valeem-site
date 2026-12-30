@@ -173,8 +173,8 @@ COUNTRIES = {
             schools='British, international and Pakistani curriculum schools across the Emirates', lead='UAE PAGE'),
 }
 # Saudi page answer upgrades (Work queue #40, #42; Question bank #1, #12). Valeem data from Ghayas, 30 Dec 2026
-# (Needs you #49, #51): free demo is a full class of 45-75 min, booked and confirmed within 24 hours; about 400
-# Saudi families served so far; classes after school until 9 pm Saudi time, every day incl. Fri/Sat, Ramadan
+# (Needs you #49, #51): free demo is a full class of 45-75 min, booked and confirmed within 24 hours; 400+
+# Saudi families served so far (Ghayas: write '400+'); Google rating 4.9 from 38 reviews, checked on Google 30 Dec 2026; classes after school until 9 pm Saudi time, every day incl. Fri/Sat, Ramadan
 # timings adjusted; a week's notice to move a class is ideal, a day's notice usually accommodated. No fees.
 SA_UPDATED = '30 December 2026'
 SA_ANSWER = ("Valeem teaches O Level, IGCSE and A Level one-to-one online for families in Saudi Arabia, most of them Pakistani. "
@@ -198,6 +198,8 @@ _cmp = [
   'A monthly parent-teacher meeting, and a counsellor you can contact.'),
  ('If it is not working', 'A good fit matters more than a famous name.',
   'Valeem replaces the teacher if they are not the right fit.'),
+ ('What families say', 'Public reviews from real families tell you more than a tutor\'s own claims.',
+  'Rated 4.9 out of 5 from 38 Google reviews (checked 30 December 2026).'),
  ('How fees work', 'Ask how a plan is charged before you start.',
   'A customised monthly plan, charged by the hour of teaching. A counsellor shares the exact plan after the free demo.'),
 ]
@@ -211,7 +213,7 @@ SA_SECTIONS = f'''
     <div class="head">
       <p class="kicker">Choosing an online tutor</p>
       <h2>What to Compare Before You Choose an Online O Level Tutor.</h2>
-      <p class="lede">Eight questions to ask any tutor or academy, and how Valeem answers them. About 400 families in Saudi Arabia have studied with Valeem so far.</p>
+      <p class="lede">Nine questions to ask any tutor or academy, and how Valeem answers them. 400+ families in Saudi Arabia have studied with Valeem so far, and families rate us 4.9 out of 5 on Google.</p>
       <p class="note">By Muhammad Ghayas Uddin, Co-Founder · Updated {SA_UPDATED}</p>
     </div>
     <div class="dates-wrap"><table class="dates stack"><thead><tr><th>What to check</th><th>Why it matters</th><th>At Valeem</th></tr></thead><tbody>{_cmp_tr}</tbody></table></div>
