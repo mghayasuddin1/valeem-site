@@ -28,6 +28,7 @@ def subj_quotes(code):
 sys.path.insert(0, HERE)
 from subject_detail import DETAIL, ANSWER, UPDATED, UPDATED_FOR
 from subject_plan import PLAN, GUIDE_LINKS
+from study_kit import kit_section, has_kit
 
 
 def exam_section(d, full, code):
@@ -102,14 +103,14 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     url = f'{B}/online-tuition/{slug}/'
     lvl_full = {'O Level': 'Cambridge O Level', 'IGCSE': 'Cambridge IGCSE', 'A Level': 'Cambridge International A Level' if code == '9866' else 'Cambridge International AS & A Level'}[lvl]
     q = [("", list(DETAIL.get(slug, {}).get('faq', [])) + list(PLAN[slug]['faq']) + [
-        (f"How much is {full} tuition?", "It is a monthly plan. A counsellor shares the fee after the free demo."),
+        (f"How much is {full} tuition?", "It starts from $9 per hour, billed as a monthly plan. A counsellor shares the exact fee for your child after the free demo."),
     ])]
     fs, ld = faq(q, title=f'{full} {code}: Your Questions Answered.')
     course = {"@context": "https://schema.org", "@type": "Course", "name": f"{full} {name if False else ''}".strip() + f" {code} online tuition".replace(f'{full}  ', f'{full} '),
               "courseCode": code, "description": f"Live one-to-one online tuition for {lvl_full} {name} ({code}) with a vetted teacher. Free demo, monthly plans.",
               "url": url, "provider": ORG, "educationalLevel": lvl,
               "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "Live one-to-one classes, scheduled by arrangement"},
-              "offers": {"@type": "Offer", "category": "Paid", "description": "Monthly plan; fee shared after a free demo class."}}
+              "offers": {"@type": "Offer", "category": "Paid", "description": "From $9 per hour, billed monthly; exact plan shared after a free demo class."}}
     course["name"] = f"{full} {code} online tuition"
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
@@ -122,7 +123,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED_FOR.get(slug, UPDATED)}',
         f'{full} {code} Tuition, <em>Live and One-to-One.</em>',
         ANSWER[slug],
-        f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a Free {name.split(' as a ')[0].split(' Language &')[0]} Demo</a>' + WA_BTN,
+        f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a Free {name.split(' as a ')[0].split(' Language &')[0]} Demo</a>' + ('<a class="btn btn-ghost" href="#study-kit">Free study kit</a>' if has_kit(slug) else '') + WA_BTN,
         GULF_PILLS, 'levels.webp', f'A student smiling at his laptop during a live {name} lesson') + f'''
 <section id="syllabus">
   <div class="wrap">
@@ -137,7 +138,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
   </div>
 </section>
 {exam_section(DETAIL[slug], full, code) if slug in DETAIL else ''}{extra_section(DETAIL[slug]['extra']) if 'extra' in DETAIL.get(slug, {}) else ''}
-
+{kit_section(slug, full, code)}
 {plan_section(PLAN[slug], full)}
 ''' + how_section(name) + testimonials(keys=PLAN[slug]['quotes'], lede='From families who learn with Valeem.') + form_section([], title=f'Book a Free {full} Demo.', lede=f'Tell us where your child needs help in {name}. A counsellor will call to arrange the class.', form_title='Register for a free trial lesson', wash=False) + fs + f'''
 <section id="more-subjects" class="wash">

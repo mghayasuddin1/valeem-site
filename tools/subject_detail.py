@@ -284,7 +284,7 @@ DETAIL = {
 
 # 40-60 word answer under the main heading of each subject page (facts as in DETAIL above).
 UPDATED = '15 December 2026'
-UPDATED_FOR = {'igcse-physics-0625': '29 December 2026', 'igcse-chemistry-0620': '29 December 2026', 'igcse-biology-0610': '29 December 2026'}
+UPDATED_FOR = {'o-level-mathematics-4024': '30 December 2026', 'igcse-physics-0625': '29 December 2026', 'igcse-chemistry-0620': '29 December 2026', 'igcse-biology-0610': '29 December 2026'}
 ANSWER = {
  'o-level-mathematics-4024': "O Level Maths 4024 is two papers of two hours and 100 marks each: Paper 1 without a calculator, Paper 2 with one. Valeem teaches it one-to-one online. A vetted maths teacher finds the gaps in a free demo, then works through the syllabus and past papers at times that suit your family.",
  'o-level-additional-mathematics-4037': "Add Maths 4037 is the step between O Level Maths and A Level. It has two equal papers of two hours and 80 marks, and the first is non-calculator. Valeem's teachers take students through functions, trigonometry and calculus one-to-one online, with a free demo first to check that algebra is strong enough.",
