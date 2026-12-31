@@ -72,6 +72,7 @@ REL = {
     'ig': ('IGCSE or GCSE: the difference for families abroad', '/guides/igcse-vs-gcse/'),
     'dsa': ('Distance education options in Saudi Arabia', '/guides/distance-education-saudi-arabia/'),
     'os': ('Online school, homeschool or tuition?', '/guides/online-school-vs-homeschool-vs-tuition/'),
+    'hc': ('A Cambridge homeschool curriculum, age 5 to IGCSE', '/guides/cambridge-homeschool-curriculum/'),
 }
 BCPK = 'https://www.britishcouncil.pk/exam/international-schools-igcse-a-levels/private-candidates'
 
@@ -520,7 +521,7 @@ g_page('distance-education-saudi-arabia', 'Distance education in Saudi Arabia', 
     ], 'Distance Education in Saudi Arabia: Your Questions Answered.', 'Distance education options in Saudi Arabia for Pakistani families',
     'Distance education options for Pakistani families in Saudi Arabia: international schools, British Council private entry, FBISE matric and 2027 dates.',
     'SAUDI DISTANCE EDUCATION GUIDE', ('aiza', 'affan', 'nabiha'), 'Planning Your Child\'s Route in Saudi Arabia?', "Tell us your child's grade, board and city. A counsellor will arrange a free demo and help you plan the subjects and exam dates.",
-    [REL[k] for k in ('sa', 'os', 'alev', 'ibcc', 'oi', 'move', 'time', 'pk')], 'A parent and child planning study at home in Saudi Arabia')
+    [REL[k] for k in ('sa', 'os', 'hc', 'alev', 'ibcc', 'oi', 'move', 'time', 'pk')], 'A parent and child planning study at home in Saudi Arabia')
 
 
 # ---------- Online school, homeschool or tuition (Work queue #23, built 25 Dec 2026) ----------
@@ -579,4 +580,65 @@ g_page('online-school-vs-homeschool-vs-tuition', 'Online school, homeschool or t
     ], 'Online School, Homeschool or Tuition: Your Questions.', 'Online school vs homeschool vs tuition for Cambridge IGCSE and O Level families',
     'Online school, homeschool or tuition? How each works, how exams are sat, how to check an online school is Cambridge-approved, and which fits your child.',
     'ONLINE SCHOOL VS HOMESCHOOL GUIDE', ('dua', 'taha', 'aiza'), 'Not Sure Which Route Fits?', "Tell us your child's grade, board and country. A counsellor will arrange a free demo and talk through the options with you.",
-    [REL[k] for k in ('alev', 'dsa', 'pk', 'sa', 'ae', 'atp', 'oi', 'move')] + [('Homeschool Pathways', '/homeschool-pathways/')], 'A child learning at home on a laptop')
+    [REL[k] for k in ('hc', 'alev', 'dsa', 'pk', 'sa', 'ae', 'atp', 'oi', 'move')] + [('Homeschool Pathways', '/homeschool-pathways/')], 'A child learning at home on a laptop')
+
+
+# ---------- Cambridge homeschool curriculum to IGCSE / O Level (Work queue #29, built 31 Dec 2026) ----------
+# Sources read 31 Dec 2026:
+# - Cambridge Pathway factsheet for parents (PDF 420067): four stages, Primary age 5+, Lower Secondary 11+, Upper Secondary 14+,
+#   Advanced 16+; "a clear path ... from age 5 to 19"; each stage "can also be offered separately"; IGCSE and AS & A Level at the
+#   end of Upper Secondary and Advanced.
+# - Cambridge Lower Secondary brochure (PDF 607719): typically ages 11 to 14, Stages 7, 8 and 9; 13 subjects; Checkpoint at the end of
+#   the programme; "Registered Cambridge International Schools can download free teaching resources".
+# - Cambridge Help Centre: Primary Checkpoint and Lower Secondary Checkpoint are "not available to private candidates" (feedback is
+#   based on the teaching group); Lower Secondary Checkpoint subjects: English, English as a Second Language, Mathematics, Science,
+#   Global Perspectives; schools must be registered for Cambridge Primary to enter Primary Checkpoint; Cambridge does not offer
+#   home schooling or distance learning courses; private candidates register with a Cambridge school that accepts them; some
+#   syllabuses or options are closed to private candidates ("Before you start" in each syllabus).
+# No statement on whether home education is allowed anywhere (manual s2, s11). No fees. Anisa Saba Abbasi reviews.
+GUIDE_DATE, GUIDE_ISO = '31 December 2026', '2026-12-31'
+HC = dict(path='https://www.cambridgeinternational.org/Images/420067-cambridge-pathway-factsheet-for-parents-print-version.pdf',
+          ls='https://www.cambridgeinternational.org/Images/607719-cambridge-lower-secondary-brochure.pdf',
+          lsc='https://help.cambridgeinternational.org/hc/en-gb/articles/360000058017-Can-private-candidates-enter-for-Cambridge-Lower-Secondary-Checkpoint',
+          pc='https://help.cambridgeinternational.org/hc/en-gb/articles/360000058197-Can-private-candidates-enter-for-Cambridge-Primary-Checkpoint',
+          lss='https://help.cambridgeinternational.org/hc/en-gb/articles/23411560563602-Which-subjects-are-offered-for-Cambridge-Lower-Secondary-Checkpoint',
+          hs=OS['hs'])
+sec = g_sec('stages', 'The Cambridge Pathway', 'The Stages From Age 5 to IGCSE and O Level.', g_table(('Stage', 'Typical age', 'Cambridge test at the end', 'Open to a homeschooled child?'), [
+        ('Cambridge Primary', '5 and up', 'Primary Checkpoint', 'Not for the Checkpoint test: only schools registered for Cambridge Primary can enter it.'),
+        ('Cambridge Lower Secondary (Stages 7, 8, 9)', '11 to 14', 'Lower Secondary Checkpoint', 'The Checkpoint test is not open to private candidates.'),
+        ('Cambridge Upper Secondary (IGCSE, O Level)', '14 and up', 'IGCSE or O Level exams, subject by subject', 'Yes, as a private candidate at a centre that accepts private candidates, for syllabuses open to them.'),
+        ('Cambridge Advanced (AS and A Level)', '16 and up', 'AS and A Level exams', 'Yes, as a private candidate, with fewer lab and coursework options.')])
+        + f'<p class="note">Sources: <a href="{HC["path"]}" rel="noopener">Cambridge Pathway factsheet for parents</a>, <a href="{HC["pc"]}" rel="noopener">Primary Checkpoint</a> and <a href="{HC["lsc"]}" rel="noopener">Lower Secondary Checkpoint</a> answers in the Cambridge Help Centre, checked {GUIDE_DATE}. A Level details: <a href="{B}/guides/a-levels-without-school/">A Levels without a school</a>.</p>',
+        'Cambridge describes one path from age 5 to 19 in four stages. Each stage builds on the one before, and Cambridge says each can also be offered on its own, so a child can join at any point.') \
+    + g_sec('no-checkpoint', 'Before age 14', 'No Checkpoint Test at Home: What That Means.', g_cards([
+        ('Why Checkpoint is closed', 'Cambridge says Primary and Lower Secondary Checkpoint are not available to private candidates, because the feedback is built around the teaching group a child studies in.'),
+        ('What Checkpoint covers', 'At Lower Secondary the tests are in English, English as a Second Language, Mathematics, Science and Global Perspectives. Those are the subjects to keep strongest at home too.'),
+        ('Keep your own record', 'Without a Cambridge test before IGCSE, write down what your child covered each year, with marked work. A school that admits your child later will ask for it.'),
+        ('Teaching resources', 'Cambridge\'s free Lower Secondary teaching resources are downloaded by registered Cambridge schools. Textbooks written for these stages are sold by publishers.')])
+        + f'<p class="note">Sources: <a href="{HC["lss"]}" rel="noopener">Cambridge Help Centre, Lower Secondary Checkpoint subjects</a> and the <a href="{HC["ls"]}" rel="noopener">Cambridge Lower Secondary brochure</a>, checked {GUIDE_DATE}.</p>', wash=True) \
+    + g_sec('plan', 'A plan by age', 'From Home Learning to the First IGCSE or O Level.', g_steps([
+        ('Ages 5 to 11: build the basics', 'Reading, writing, number and science, at the pace of the Cambridge Primary stage. A steady daily routine matters more than covering every topic.'),
+        ('Ages 11 to 14: follow Lower Secondary', 'Cambridge lists 13 Lower Secondary subjects, from English, Mathematics and Science to Computing, Humanities and Global Perspectives. Keep English, Maths and Science central, and start the subjects your child will later sit.'),
+        ('Around age 13: choose boards and syllabus codes', 'Pick IGCSE or O Level codes subject by subject. Read each syllabus\'s "Before you start" section: Cambridge says some syllabuses and options are not open to private candidates.'),
+        ('Plan for Pakistan if you may return', 'If your child may study in Pakistan later, plan Urdu, Islamiyat and Pakistan Studies early for IBCC equivalence.'),
+        ('Age 14 and up: register as a private candidate', 'Find a Cambridge school or British Council office in your country that accepts private candidates, and register before the normal deadline. Exams are always sat in person.')])
+        + f'<p class="note">Sources: <a href="{HC["ls"]}" rel="noopener">Cambridge Lower Secondary brochure</a> and <a href="{HC["hs"]}" rel="noopener">Cambridge Help Centre, home schooling</a>, checked {GUIDE_DATE}. Country steps: <a href="{B}/guides/o-level-private-candidate-pakistan/">Pakistan</a>, <a href="{B}/online-tuition-saudi-arabia/private-candidate-guide/">Saudi Arabia</a>, <a href="{B}/online-tuition-uae/private-candidate-guide/">UAE</a>, <a href="{B}/guides/ibcc-equivalence-o-level-a-level/">IBCC equivalence</a>.</p>') \
+    + g_sec('where-valeem', 'Where we fit', 'Homeschool Pathways at Valeem.', g_cards([
+        ('Three stages', 'Explorers (ages 7 to 9), Innovators (10 to 12) and Scholars (13 to 14), with guidance towards O Level, IGCSE and A Level.'),
+        ('Live small groups', 'Live online classes in small batches of 8 to 12 students, with a parent counsellor.'),
+        ('Exams stay with Cambridge', 'Valeem is not a Cambridge school or exam centre. When your child is ready, they register as a private candidate, and our Private Candidate Programme can prepare them one-to-one.'),
+        ('Free parent orientation', f'Sunday 10 January 2027, 11:00 am Pakistan time, in Karachi or on Zoom. <a href="{B}/homeschool-orientation/">Details and sign-up</a>.')])
+        + f'<div class="cta-row"><a class="btn btn-ghost" href="{B}/homeschool-pathways/">Homeschool Pathways</a> <a class="btn btn-ghost" href="{B}/private-candidate-programme/">Private Candidate Programme</a></div>', wash=True)
+g_page('cambridge-homeschool-curriculum', 'Cambridge homeschool curriculum', 'A Cambridge Homeschool Curriculum: <em>From Age 5 to IGCSE and O Level.</em>',
+    "Cambridge runs no homeschool course, but its curriculum has clear stages: Primary from age 5, Lower Secondary from 11 to 14, then IGCSE or O Level from about 14. A homeschooled child can follow these stages at home. The Checkpoint tests are not open to private candidates, so the first Cambridge exams are IGCSE or O Level, sat privately.",
+    [('i-file', 'Cambridge sources'), ('i-cap', 'Ages 5 to 16'), ('i-globe', 'Pakistan and the Gulf')], sec, [
+    ("Is there an official Cambridge homeschool curriculum?", "No. Cambridge says it does not offer home schooling or distance learning courses. Families follow the Cambridge stages at home and enter IGCSE or O Level exams as private candidates."),
+    ("Can a homeschooled child take Cambridge Checkpoint?", "No. Cambridge says Primary Checkpoint and Lower Secondary Checkpoint are not available to private candidates, because the feedback is based on the teaching group a child studies in."),
+    ("At what age do children start IGCSE or O Level?", "Cambridge puts Upper Secondary, where IGCSE and O Level sit, at age 14 and up."),
+    ("Which subjects should we cover before IGCSE?", "Lower Secondary Checkpoint tests English, English as a Second Language, Mathematics, Science and Global Perspectives, so keep those strong. Then add the subjects your child will sit, such as a second science or Urdu."),
+    ("Is homeschooling allowed in Pakistan, Saudi Arabia or the UAE?", "Rules on home education are set by each country and can change. Ask the education ministry where you live; this guide does not give legal advice."),
+    ("How does Valeem help homeschooling families?", "Homeschool Pathways gives children aged 7 to 14 live small-group classes in three stages, with guidance towards IGCSE and O Level. Older students can prepare one-to-one in our Private Candidate Programme.", ("Homeschool Pathways", B + "/homeschool-pathways/")),
+    ], 'Homeschool Curriculum: Your Questions.', 'Cambridge homeschool curriculum from age 5 to IGCSE and O Level',
+    'A Cambridge homeschool curriculum from age 5 to IGCSE and O Level: the stages and ages, why Checkpoint is closed to private candidates, and a plan by age.',
+    'HOMESCHOOL CURRICULUM GUIDE', ('dua', 'taha', 'aiza'), 'Planning Your Child\'s Homeschool Years?', "Tell us your child's age, current level and country. A counsellor will arrange a free demo and help you plan the stages towards IGCSE or O Level.",
+    [REL[k] for k in ('os', 'dsa', 'alev', 'pk', 'ibcc', 'oi', 'time')] + [('Homeschool Pathways', '/homeschool-pathways/')], 'A parent helping a child with schoolwork at home')
