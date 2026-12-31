@@ -78,6 +78,8 @@ from urllib.parse import quote
 VIDEOS = [
     ('shoaib', 'Sir Shoaib Ahmed Ghani', 'Chemistry', '1163861663288962', '2026-12-27',
      'Meet Sir Shoaib, Chemistry teacher for O Level, IGCSE and A Level.'),
+    ('moosa', 'Prof. Mrs Moosa', 'Urdu', '1987076992676661', '2026-12-29',
+     'Meet Prof. Mrs Moosa, Urdu teacher for O Level, IGCSE and A Level.'),
 ]
 
 
