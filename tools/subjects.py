@@ -83,3 +83,7 @@ SUBJECTS = [
   ['Reading: multiple-choice and matching questions', 'Argumentative and discursive essays', 'Descriptive and narrative writing', 'Set poetry', 'Set novel', 'Set short story collections'],
   'formal essay Urdu and analysing the set texts'),
 ]
+
+# 17 more subjects, 1 January 2027
+from subjects_jan27 import SUBJECTS as _JAN27  # noqa
+SUBJECTS += _JAN27

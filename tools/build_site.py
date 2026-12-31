@@ -615,7 +615,7 @@ open(R + '/new-home/index.html', 'w').write(home)
 url = B + '/online-tuition/'
 def subj_links(exclude=None):
     out = []
-    for lvl in ('O Level', 'IGCSE', 'A Level'):
+    for lvl in ('O Level', 'IGCSE', 'Edexcel IGCSE', 'A Level'):
         items = ''.join(f'<li><a href="{B}/online-tuition/{sl}/">{lv} {nm} <small>{cd}</small></a></li>' for sl, lv, nm, cd, *_ in SUBJECTS if lv == lvl and sl != exclude)
         if items: out.append(f'      <h3 class="subj-h">{lvl}</h3>\n      <ul class="subj">{items}</ul>')
     return '\n'.join(out)

@@ -119,6 +119,9 @@ SUBJ = {
 }
 # 18 Dec 2026 (Work queue #20): titles lead with the plain words people search
 # ("O Level Maths", "A Level Physics"); the syllabus code comes second, in brackets.
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from subjects_jan27 import PAGES as _P27, seo as _seo27  # noqa
+SUBJ.update({s_: _seo27(s_) for s_ in _P27})
 for slug, (short, full) in SUBJ.items():
     name, code = short.rsplit(' ', 1)
     t = f'{name} Tutor Online ({code}) | Valeem'

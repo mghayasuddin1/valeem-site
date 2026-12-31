@@ -4,6 +4,8 @@ scheme and marks their own work. No stock photo, pills, caps labels or card grid
 arrangement and the order of the page. QUESTIONS are Valeem originals, never past-paper questions; calculated answers
 were checked by running them. Subject teachers review them (31 Dec 2026)."""
 import re
+from scenes import scene, S as SCENES, CSS as SCENE_CSS
+import subjects_jan27 as J
 
 FAMILY = {}
 for fam, slugs in {
@@ -14,6 +16,8 @@ for fam, slugs in {
 }.items():
     for s_ in slugs.split():
         FAMILY[s_] = fam
+
+FAMILY.update(J.FAMILY)
 
 CIRCUIT = '''<svg viewBox="0 0 360 150" role="img" aria-label="A 6.0 volt battery in series with a 4.0 ohm resistor and an 8.0 ohm resistor" class="fig"><path d="M168 28H40V118H90M150 118H210M270 118H320V28H182"/><path d="M168 14V42M182 20V36" /><rect x="90" y="106" width="60" height="24"/><rect x="210" y="106" width="60" height="24"/><text x="157" y="62">6.0 V</text><text x="102" y="98">4.0 Ω</text><text x="222" y="98">8.0 Ω</text></svg>'''
 TANGENT = '''<svg viewBox="0 0 360 194" role="img" aria-label="Sketch of the curve y = x squared + 2x + 1 with a straight line touching it at one point" class="fig"><path d="M14 150H346M170 6V190"/><path class="hot" d="M32.4 19.3Q138 280.7 243.6 19.3"/><path d="M170 186L247.8 11" stroke-dasharray="6 5"/><circle cx="234" cy="42" r="4.5"/><text x="66" y="40">y = x² + 2x + 1</text><text x="258" y="24">y = kx − 3</text></svg>'''
@@ -73,6 +77,8 @@ QUESTIONS = {
    [(1, '<span lang="ur" dir="rtl">انسان کی خواہشیں بے شمار ہیں</span>'), (1, '<span lang="ur" dir="rtl">ہر خواہش اتنی شدید ہے کہ اس پر جان نکلتی ہے</span>'), (1, '<span lang="ur" dir="rtl">بہت سے ارمان پورے ہونے پر بھی دل نہیں بھرتا</span>')], 'This verse shows the skill. The set texts for your exam year are in the Cambridge syllabus.'),
 }
 
+QUESTIONS.update(J.QUESTIONS)
+
 CSS = """
 main .kicker{display:none}main .btn{text-align:center;text-transform:none;letter-spacing:0;border-radius:8px;box-shadow:none;font-size:1rem}main .btn:hover{transform:none}
 main section{padding:60px 0}main .head{gap:10px;margin-bottom:26px}main h2{font-size:clamp(1.5rem,2.7vw,2.05rem);font-weight:700}
@@ -124,6 +130,39 @@ main .ac-body{padding:10px 0 20px}.ac-grid{display:grid;grid-template-columns:19
 .ac-t thead{display:none}.ac-t,.ac-t tbody,.ac-t tr,.ac-t td{display:block}.ac-t td{border:0;padding:2px 0}.ac-t tr{border-bottom:1px solid var(--line);padding:12px 0}.ac-t td[data-label]::before{content:attr(data-label) ": ";font-weight:600}}
 """
 
+DEPTH = """
+@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+:root{interpolate-size:allow-keywords}
+main details::details-content{height:0;overflow:clip;transition:height .32s ease,content-visibility .32s allow-discrete}main details[open]::details-content{height:auto}
+main .btn{transition:background .2s,box-shadow .2s,transform .12s}main .btn-primary{box-shadow:0 10px 22px -10px rgba(190,84,0,.75)}main .btn:active{transform:translateY(2px);box-shadow:none}
+.ac-hero .qp{box-shadow:9px 9px 0 -1px #fdfbff,9px 9px 0 0 #cfc4da,18px 18px 0 -1px #faf6fd,18px 18px 0 0 #cfc4da,0 46px 70px -30px rgba(42,17,64,.45);transform-origin:20% 0;animation:qp .9s cubic-bezier(.18,.85,.25,1) both}
+@keyframes qp{from{transform:translateY(34px) rotate(-1.7deg);box-shadow:0 0 0 -1px #fff,0 0 0 0 #cfc4da,0 0 0 -1px #fff,0 0 0 0 #cfc4da,0 10px 20px -14px rgba(42,17,64,.3)}}
+.qp-m:not([hidden]){animation:mk .5s cubic-bezier(.2,.8,.2,1) both}@keyframes mk{from{opacity:0;transform:translateY(-14px)}}
+.qp-m label{transition:background .25s,padding .25s}.qp-m label:has(:checked){background:#f3ecf9;padding-left:10px}
+.ac-grid{padding-bottom:20px}main .ac-body{background:#fff;position:relative;z-index:1}.sc+script+.ac-body,.ac-body{padding-top:24px}
+.ac-bar span{transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.js .ac-bar:not(.in) span{transform:scaleX(0)}.ac-bar span:nth-child(2){transition-delay:.12s}.ac-bar span:nth-child(3){transition-delay:.24s}.ac-bar span:nth-child(4){transition-delay:.36s}
+.ac-ao{margin-top:30px}.ac-ao h3{font:700 1.15rem/1.3 var(--display);color:var(--plum-deep);margin-bottom:12px}.ac-ao ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ac-ao li{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3.4em;gap:16px;align-items:center}.ac-ao i{display:block;height:14px;border-radius:0 7px 7px 0;background:#ece4f4;overflow:hidden}.ac-ao i::before{content:"";display:block;height:100%;width:var(--w);background:var(--orange);border-radius:0 7px 7px 0;transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.js .ac-ao:not(.in) i::before{transform:scaleX(0)}.ac-ao b{font-variant-numeric:tabular-nums;text-align:right;color:var(--plum-deep)}
+.ac-topics.nt li{padding:15px 0}.ac-topics.nt b{display:block;font:700 1.06rem/1.35 var(--display);color:var(--plum-deep)}.ac-topics.nt span{color:var(--muted)}
+.ac-t td:first-child{min-width:4.6em}.ac-steps{position:relative}.ac-steps li{position:relative;padding:0 0 30px;grid-template-columns:66px minmax(0,1fr)}.ac-steps li:last-child{padding-bottom:6px}
+.ac-steps li::before{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--orange);display:grid;place-items:center;font-size:1.25rem;color:var(--plum-deep);position:relative;z-index:1;transition:background .4s,color .4s}
+.ac-steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:0;width:4px;background:var(--orange);transform-origin:top;transition:transform .7s ease}.js .ac-steps li:not(.in)::after{transform:scaleY(0)}.ac-steps li.in::before{background:var(--orange)}
+.ac-steps li>div{padding-top:8px}
+.ac-nav a{position:relative;transition:color .2s,padding .2s}.ac-nav a::before{content:"";position:absolute;left:0;top:50%;width:0;height:3px;background:var(--orange);transition:width .25s}.ac-nav a.on{color:var(--plum-deep);font-weight:700;padding-left:26px}.ac-nav a.on::before{width:16px}
+.ac-dl div{transition:border-color .3s}.ac-dl div:hover{border-top-color:var(--orange)}
+.f-science #lose,.f-maths #exam,.f-commerce #lose,.f-reading #classes{background:var(--gr,#f6f1fa);margin:28px -34px;padding:42px 34px 36px;border-radius:14px}.f-commerce #lose,.f-reading #classes{--gr:#fff4e8}
+@media(max-width:960px){.f-science #lose,.f-maths #exam,.f-commerce #lose,.f-reading #classes{margin:20px calc(50% - 50vw);padding:36px calc(50vw - 50%);border-radius:0}}
+@media(max-width:640px){.qp th,.qp td{padding:6px 7px;font-size:.92rem}.ac-hero .qp{box-shadow:5px 5px 0 -1px #fdfbff,5px 5px 0 0 #cfc4da,10px 10px 0 -1px #faf6fd,10px 10px 0 0 #cfc4da,0 30px 44px -24px rgba(42,17,64,.4)}.ac-ao li{grid-template-columns:minmax(0,1fr) 3em;gap:6px 12px}.ac-ao i{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.ac *,.ac *::before,.ac *::after{animation:none!important;transition:none!important}.js .ac-bar span,.js .ac-ao i::before,.js .ac-steps li::after{transform:none!important}}
+"""
+
+MOVE = """<script>
+(function(){var d=document,r=d.documentElement,q=function(s){return [].slice.call(d.querySelectorAll(s))};if(!('IntersectionObserver' in window))return;r.classList.add('js');
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{rootMargin:'0px 0px -22% 0px'});q('.ac-bar,.ac-ao,.ac-steps li').forEach(function(x){o.observe(x)});
+var L=q('.ac-nav a'),n=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)L.forEach(function(a){a.classList.toggle('on',a.hash=='#'+x.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});L.forEach(function(a){var t=d.getElementById(a.hash.slice(1));if(t)n.observe(t)});
+var p=d.querySelector('.ac-hero .qp');if(p&&matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){var h=d.querySelector('.ac-hero');p.addEventListener('animationend',function(e){if(e.target!==p)return;p.style.animation='none';p.style.transition='transform .35s ease-out';
+h.addEventListener('pointermove',function(e){if(p.contains(d.activeElement)){p.style.transform='';return}var b=p.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;p.style.transform='perspective(1400px) rotateY('+Math.max(-1,Math.min(1,x))*3+'deg) rotateX('+Math.max(-1,Math.min(1,-y))*2+'deg)'});h.addEventListener('pointerleave',function(){p.style.transform=''})})}})();
+</script>"""
+
 JS = """<script>
 (function(){var q=document.getElementById('try'),b=q.querySelector('.qp-b'),m=q.querySelector('.qp-m'),c=m.querySelectorAll('input'),s=m.querySelector('.qp-s'),t=0;
 c.forEach(function(x){t+=+x.value});function f(){var n=0;c.forEach(function(x){if(x.checked)n+=+x.value});s.textContent='Your mark: '+n+' out of '+t}
@@ -137,7 +176,7 @@ def fonts(slug):
 
 
 def style(slug):
-    return fonts(slug) + f'<style>{CSS}</style>'
+    return fonts(slug) + f'<style>{CSS}{DEPTH}{SCENE_CSS if slug in SCENES else ""}</style>'
 
 
 def plain(h):
@@ -147,10 +186,26 @@ def plain(h):
 
 def bar(papers):
     pc = [(p, float(m.group(1))) for p, t, k, w in papers for m in [re.search(r'(\d+(?:\.\d+)?)%', k)] if m]
-    if len(pc) != len(papers) or not 98.5 <= sum(x for _, x in pc) <= 101:
+    if len(papers) - len(pc) > 1 or not 98.5 <= sum(x for _, x in pc) <= 101:
         return ''
     lab = lambda p: re.match(r'(Paper|Component) \d', p).group(0).replace('Component', 'Paper')
     return '<div class="ac-bar" aria-hidden="true">' + ''.join(f'<span style="flex:{x:g} 1 0">{x:g}%<small>{lab(p)}</small></span>' for p, x in pc) + '</div>'
+
+
+def topic_list(slug, topics):
+    n = J.NOTES.get(slug)
+    if not n:
+        return '<ul class="ac-topics">' + ''.join(f'<li>{t}</li>' for t in topics) + '</ul>'
+    return '<ul class="ac-topics nt">' + ''.join(f'<li><b>{t}</b><span>{n[t]}</span></li>' for t in topics) + '</ul>'
+
+
+def ao(slug):
+    """What the marks reward: assessment objective weights from the syllabus."""
+    a = J.AO.get(slug)
+    if not a:
+        return ''
+    ab = 'about ' if slug.startswith('edexcel') else ''
+    return '<div class="ac-ao"><h3>What the marks reward' + (', roughly' if ab else '') + '</h3><ul>' + ''.join(f'<li><span>{t}</span><i style="--w:{w}%"></i><b>{w}%</b></li>' for t, w in a) + '</ul></div>'
 
 
 def academic(c):
@@ -170,8 +225,8 @@ def academic(c):
     rows = ''.join(f'<tr><td>{p}</td><td data-label="Time">{t}</td><td data-label="Marks">{m}</td><td>{w}</td></tr>' for p, t, m, w in d['papers'])
     dl = lambda items: '<dl class="ac-dl">' + ''.join(f'<div><dt>{a}</dt><dd>{b_}</dd></div>' for a, b_ in items) + '</dl>'
     S = {
-     'exam': f'''<section id="exam"><div class="head"><h2>How {c['full']} {c['code']} is assessed</h2></div>{bar(d['papers'])}<table class="ac-t"><thead><tr><th>Paper</th><th>Time</th><th>Marks</th><th>What it tests</th></tr></thead><tbody>{rows}</tbody></table><p class="note">{d['note']} Always check the syllabus for your child's exam year.</p></section>''',
-     'syllabus': f'''<section id="syllabus"><div class="head"><h2>What the {c['name']} syllabus covers</h2></div><ul class="ac-topics">{''.join(f'<li>{t}</li>' for t in c['topics'])}</ul><p class="note">{c['boards']}</p></section>''',
+     'exam': f'''<section id="exam"><div class="head"><h2>How {c['full']} {c['code']} is assessed</h2></div>{bar(d['papers'])}<table class="ac-t"><thead><tr><th>Paper</th><th>Time</th><th>Marks</th><th>What it tests</th></tr></thead><tbody>{rows}</tbody></table><p class="note">{d['note']} Always check the syllabus for your child's exam year.</p>{ao(slug)}</section>''',
+     'syllabus': f'''<section id="syllabus"><div class="head"><h2>What the {c['name']} syllabus covers</h2></div>{topic_list(slug, c['topics'])}<p class="note">{c['boards']}</p></section>''',
      'lose': f'''<section id="lose"><div class="head"><h2>Where students most often lose marks</h2></div>{dl(d['loses'])}</section>''',
      'classes': f'''<section id="classes"><div class="head"><h2>{plan['h2'].rstrip('.')}</h2><p class="lede">{plan['intro']}</p></div><ol class="ac-steps">{''.join(f'<li><div><b>{t}</b><span>{x}</span></div></li>' for t, x in plan['steps'])}</ol></section>''',
      'extra': (f'''<section id="about-subject"><div class="head"><h2>{d['extra'][1].rstrip('.')}</h2><p class="lede">{d['extra'][2]}</p></div>{dl(d['extra'][3])}</section>''' if 'extra' in d else ''),
@@ -183,4 +238,5 @@ def academic(c):
     order = [o for o in order if S[o]]
     nav = ''.join(f'<li><a href="#{names[o][0]}">{names[o][1]}</a></li>' for o in order) + '<li><a href="#faqs">Questions</a></li><li><a href="#demo" data-cta="contents">Free demo</a></li>'
     return f'''{style(slug)}<div class="ac f-{fam}">{hero}
-<div class="ac-body"><div class="wrap ac-grid"><nav class="ac-nav" aria-label="On this page"><b>On this page</b><ul>{nav}</ul></nav><div>{''.join(S[o] for o in order)}</div></div></div></div>'''
+{scene(slug)}
+<div class="ac-body"><div class="wrap ac-grid"><nav class="ac-nav" aria-label="On this page"><b>On this page</b><ul>{nav}</ul></nav><div>{''.join(S[o] for o in order)}</div></div></div></div>{MOVE}'''

@@ -103,7 +103,7 @@ def extra_section(x):
 for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
     full = f'{lvl} {name}'
     url = f'{B}/online-tuition/{slug}/'
-    lvl_full = {'O Level': 'Cambridge O Level', 'IGCSE': 'Cambridge IGCSE', 'A Level': 'Cambridge International A Level' if code == '9866' else 'Cambridge International AS & A Level'}[lvl]
+    lvl_full = {'Edexcel IGCSE': 'Pearson Edexcel International GCSE', 'O Level': 'Cambridge O Level', 'IGCSE': 'Cambridge IGCSE', 'A Level': 'Cambridge International A Level' if code == '9866' else 'Cambridge International AS & A Level'}[lvl]
     q = [("", list(DETAIL.get(slug, {}).get('faq', [])) + list(PLAN[slug]['faq']) + [
         (f"How much is {full} tuition?", "It starts from $9 per hour, billed as a monthly plan. A counsellor shares the exact fee for your child after the free demo."),
     ])]
@@ -118,8 +118,9 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": "Online Tuition", "item": B + "/online-tuition/"},
         {"@type": "ListItem", "position": 3, "name": f"{full} {code}", "item": url}]}
-    cambridge_only = code in ('2059', '0448', '2058', '0493', '3247', '0539', '9866', '0452')  # no other-board claim
+    cambridge_only = code in ('2059', '0448', '2058', '0493', '3247', '0539', '9866', '0452', '2210', '7081', '7707', '9990', '9699', '9231', '0510', '0417', '0500', '9093')  # no other-board claim
     boards_txt = '' if cambridge_only else f' We also teach {name} for Pearson Edexcel, AQA, OCR and IB.'
+    if lvl == 'Edexcel IGCSE': boards_txt = f' We also teach {name} for Cambridge.'
     tlis = '\n'.join(f'        <li>{TICK}{t}</li>' for t in topics)
     prog = 'Online Tuition: A Level' if lvl == 'A Level' else 'Online Tuition: IGCSE or O Level'
     top = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED_FOR.get(slug, UPDATED)}',

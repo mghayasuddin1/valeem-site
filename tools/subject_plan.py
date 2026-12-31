@@ -272,3 +272,7 @@ PLAN = {
      ("Do I need O Level Urdu before 9866?", "A strong O Level or the same standard of reading and writing makes a big difference. The demo shows whether a short bridging course is needed.")],
     ('minahil', 'ansari'), ('o-level-urdu-3247', 'igcse-urdu-0539', 'a-level-economics-9708'), ('ibcc', 'move')),
 }
+
+# 17 more subjects, 1 January 2027
+import subjects_jan27 as _J  # noqa
+PLAN.update(_J.PLAN)

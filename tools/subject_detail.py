@@ -366,3 +366,7 @@ ANSWER = {
  'a-level-economics-9708': "A Level Economics 9708 is two multiple-choice papers worth a third of the grade and two data-response and essay papers worth the rest. AS is the first pair. Valeem's economics teachers work one-to-one online on theory, diagrams and essays that reach a judgement, with written feedback. Start with a free demo class.",
  'a-level-urdu-9866': "A Level Urdu has a new syllabus. From June 2027, Urdu Language & Literature 9866 replaces 9686, with three equal papers: reading, writing and literature. Cambridge offers it only at centres in Pakistan. Valeem's Urdu teachers prepare students for the new papers one-to-one online, from essay writing to the set texts.",
 }
+
+# 17 more subjects, 1 January 2027
+import subjects_jan27 as _J  # noqa
+DETAIL.update(_J.DETAIL); ANSWER.update(_J.ANSWER); UPDATED_FOR.update(_J.UPDATED_FOR)
