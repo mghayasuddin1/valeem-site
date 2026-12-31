@@ -4,14 +4,17 @@ Parts read: Exam guide (bullets), Syllabus checklist, Smart notes, Topic tests, 
 import html, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 REVIEWED = {'o-level-mathematics-4024': ('a Valeem maths teacher', '30 December 2026',
-            'https://www.cambridgeinternational.org/Images/662480-2025-2027-syllabus.pdf', 'Cambridge 4024 syllabus, 2025 to 2027')}
+            'https://www.cambridgeinternational.org/Images/662480-2025-2027-syllabus.pdf', 'Cambridge 4024 syllabus, 2025 to 2027'),
+            'igcse-mathematics-0580': ('a Valeem maths teacher', '31 December 2026',
+            'https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf', 'Cambridge 0580 syllabus, 2025 to 2027')}
 
 
 def inl(s):
-    s = re.sub(r'\\([\[\]*_|<>\\])', r'\1', s)
+    s = re.sub(r'\\([\[\]*_|<>:\\])', r'\1', s)
     s = html.escape(s, quote=False)
     s = re.sub(r'(?<=\d) (?=\d)', '\u00a0', s)
     s = re.sub(r'\^\(([^)]*)\)', r'<sup>\1</sup>', s)
+    s = re.sub(r'\s?\(Extended\)', ' <span class="kit-x">Extended</span>', s)
     return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
 
 
@@ -48,6 +51,7 @@ def kit_section(slug, full, code):
         return ''
     who, when, src, srcname = REVIEWED[slug]
     S = dict(parts(open(f'{HERE}/kits/{slug}.md', encoding='utf-8').read(), 2))
+    tier = ' Extended-only work is labelled.' if '(Extended)' in S['Topic tests'] else ''
     tips = [b for b in re.split(r'\n\s*\n', S['Exam guide']) if b.startswith('- ')][0]
     n = 0
     chk = ''
@@ -83,7 +87,7 @@ def kit_section(slug, full, code):
     <div class="head">
       <p class="kicker">Free from Valeem</p>
       <h2>Free {full} {code} Study Kit.</h2>
-      <p class="lede">Notes for all {len(notes)} topics, {total} practice questions with worked answers, a syllabus checklist and a formula sheet. No sign-up. Your ticks and scores stay on this device.</p>
+      <p class="lede">Notes for all {len(notes)} topics, {total} practice questions with worked answers, a syllabus checklist and a formula sheet.{tier} No sign-up. Your ticks and scores stay on this device.</p>
     </div>
     {fold('kit-exam', 'Exam-day guide', 'Timing, equipment and accuracy', blocks(tips))}
     {fold('kit-list', 'Syllabus checklist', 'Tick off what you can do without notes', chk)}
