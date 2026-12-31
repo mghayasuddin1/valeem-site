@@ -21,7 +21,7 @@ TICK = '<svg class="icon"><use href="#i-check"/></svg>'
 # =====================================================================
 # SUBJECT PAGES  /online-tuition/<slug>/
 def subj_quotes(code):
-    first = {'9708': ['dua'], '5070': ['aiza'], '9701': ['aiza'], '0620': ['aiza']}.get(code, [])
+    first = {'9708': ['dua'], '5070': ['aiza'], '9701': ['aiza'], '0620': ['aiza'], '0455': ['dua']}.get(code, [])
     rest = [k for k in ('aiza', 'zynah', 'jeddah', 'fatima', 'dua', 'ansari') if k not in first]
     return tuple(first + rest)[:3]
 # =====================================================================
@@ -29,6 +29,7 @@ sys.path.insert(0, HERE)
 from subject_detail import DETAIL, ANSWER, UPDATED, UPDATED_FOR
 from subject_plan import PLAN, GUIDE_LINKS
 from study_kit import kit_section, has_kit
+from page_looks import LOOKS
 
 
 def exam_section(d, full, code):
@@ -116,11 +117,11 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
         {"@type": "ListItem", "position": 1, "name": "Valeem", "item": B + "/"},
         {"@type": "ListItem", "position": 2, "name": "Online Tuition", "item": B + "/online-tuition/"},
         {"@type": "ListItem", "position": 3, "name": f"{full} {code}", "item": url}]}
-    cambridge_only = code in ('2059', '0448', '2058', '0493', '3247', '0539', '9866')  # no other-board claim
+    cambridge_only = code in ('2059', '0448', '2058', '0493', '3247', '0539', '9866', '0452')  # no other-board claim
     boards_txt = '' if cambridge_only else f' We also teach {name} for Pearson Edexcel, AQA, OCR and IB.'
     tlis = '\n'.join(f'        <li>{TICK}{t}</li>' for t in topics)
     prog = 'Online Tuition: A Level' if lvl == 'A Level' else 'Online Tuition: IGCSE or O Level'
-    main = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED_FOR.get(slug, UPDATED)}',
+    top = page_hero(f'<a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}', f'Syllabus {code} · Updated {UPDATED_FOR.get(slug, UPDATED)}',
         f'{full} {code} Tuition, <em>Live and One-to-One.</em>',
         ANSWER[slug],
         f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a Free {name.split(' as a ')[0].split(' Language &')[0]} Demo</a>' + ('<a class="btn btn-ghost" href="#study-kit">Free study kit</a>' if has_kit(slug) else '') + WA_BTN,
@@ -140,7 +141,16 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
 {exam_section(DETAIL[slug], full, code) if slug in DETAIL else ''}{extra_section(DETAIL[slug]['extra']) if 'extra' in DETAIL.get(slug, {}) else ''}
 {kit_section(slug, full, code)}
 {plan_section(PLAN[slug], full)}
-''' + how_section(name) + testimonials(keys=PLAN[slug]['quotes'], lede='From families who learn with Valeem.') + form_section([], title=f'Book a Free {full} Demo.', lede=f'Tell us where your child needs help in {name}. A counsellor will call to arrange the class.', form_title='Register for a free trial lesson', wash=False) + fs + f'''
+'''
+    if slug in LOOKS:
+        dt = DETAIL[slug]
+        rows_ = ''.join(f'<tr><td>{p}</td><td data-label="Time">{t}</td><td data-label="Marks">{m}</td><td data-label="What it tests">{w}</td></tr>' for p, t, m, w in dt['papers'])
+        top = LOOKS[slug](dict(full=full, code=code, detail=dt, plan=PLAN[slug], topics=topics, answer=ANSWER[slug], updated=UPDATED_FOR.get(slug, UPDATED),
+            h1=f'{full} {code} Tuition, Live and One-to-One', crumbs=f'<p class="crumbs"><a href="{B}/">Home</a> / <a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}</p>',
+            ctas=f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a Free {name} Demo</a>' + ('<a class="btn btn-ghost" href="#study-kit">Free study kit</a>' if has_kit(slug) else '') + WA_BTN,
+            table=f'<div class="dates-wrap"><table class="dates stack"><thead><tr><th>Paper</th><th>Time</th><th>Marks</th><th>What it tests</th></tr></thead><tbody>{rows_}</tbody></table></div><p class="note">{dt["note"]} Always check the syllabus for your child\'s exam year.</p>',
+            boards=f'{lvl_full} {code}.{boards_txt}', kit=kit_section(slug, full, code)))
+    main = top + how_section(name) + testimonials(keys=PLAN[slug]['quotes'], lede='From families who learn with Valeem.') + form_section([], title=f'Book a Free {full} Demo.', lede=f'Tell us where your child needs help in {name}. A counsellor will call to arrange the class.', form_title='Register for a free trial lesson', wash=False) + fs + f'''
 <section id="more-subjects" class="wash">
   <div class="wrap">
     <div class="head"><p class="kicker">Often taken together</p><h2>Related Subjects and Guides.</h2></div>
