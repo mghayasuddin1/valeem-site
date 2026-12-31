@@ -6,7 +6,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REVIEWED = {'o-level-mathematics-4024': ('a Valeem maths teacher', '30 December 2026',
             'https://www.cambridgeinternational.org/Images/662480-2025-2027-syllabus.pdf', 'Cambridge 4024 syllabus, 2025 to 2027'),
             'igcse-mathematics-0580': ('a Valeem maths teacher', '31 December 2026',
-            'https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf', 'Cambridge 0580 syllabus, 2025 to 2027')}
+            'https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf', 'Cambridge 0580 syllabus, 2025 to 2027'),
+            'igcse-physics-0625': ('the Valeem team', '31 December 2026',
+            'https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf', 'Cambridge 0625 syllabus, 2026 to 2028')}
+# Formula sheet subtitle where the exam gives no list
+FS_SUB = {'igcse-physics-0625': 'Learn these by heart: the exam expects you to recall them'}
 
 
 def inl(s):
@@ -92,7 +96,7 @@ def kit_section(slug, full, code):
     {fold('kit-exam', 'Exam-day guide', 'Timing, equipment and accuracy', blocks(tips))}
     {fold('kit-list', 'Syllabus checklist', 'Tick off what you can do without notes', chk)}
     {tp}
-    {fold('kit-formulas', 'Formula sheet', 'Given in the exam, and what to learn by heart', fs)}
+    {fold('kit-formulas', 'Formula sheet', FS_SUB.get(slug, 'Given in the exam, and what to learn by heart'), fs)}
     <p class="note">Written by Valeem and reviewed by {who}, {when}. All questions are original. Topics follow the <a href="{src}" rel="noopener">{srcname}</a>.</p>
     <div class="cta-row"><a class="btn btn-primary" href="#demo" data-cta="kit">Book a Free Demo</a></div>
   </div>
