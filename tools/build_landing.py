@@ -432,6 +432,7 @@ print('built Saudi free-demo landing page')
 
 exec(open(os.path.join(HERE, 'guides_block.py')).read())
 exec(open(os.path.join(HERE, 'maths_uae.py')).read())
+exec(open(os.path.join(HERE, 'tuition_hub.py')).read())
 
 
 # =====================================================================

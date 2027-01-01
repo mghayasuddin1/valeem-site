@@ -63,7 +63,7 @@ REL = {
     'atp': ('Alternative to Practical for O Level sciences', '/guides/alternative-to-practical-o-level-science/'),
     'alev': ('A Levels without a school', '/guides/a-levels-without-school/'),
     'move': ('Moving back to Pakistan from the Gulf', '/guides/moving-back-to-pakistan-from-the-gulf/'),
-    'ibcc': ('IBCC equivalence for students abroad', '/guides/ibcc-equivalence-o-level-a-level/'),
+    'ibcc': ('IBCC equivalence calculator and rules', '/guides/ibcc-equivalence-o-level-a-level/'),
     'pk': ('Private candidates in Pakistan', '/guides/o-level-private-candidate-pakistan/'),
     'sa': ('Private candidates in Saudi Arabia', '/online-tuition-saudi-arabia/private-candidate-guide/'),
     'ae': ('Private candidates in the UAE', '/online-tuition-uae/private-candidate-guide/'),
