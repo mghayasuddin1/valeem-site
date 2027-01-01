@@ -61,6 +61,8 @@ META = {
        'Distance education options in Saudi Arabia for Pakistani families: international schools, British Council private entry, FBISE matric, 2027 dates.'),
   'guides/online-school-vs-homeschool-vs-tuition/': ('Online School vs Homeschool vs Tuition | Valeem',
        'Online school, homeschool or tuition? How each works, how Cambridge exams are sat, how to check an online school is approved, and which fits.'),
+  'guides/cambridge-homeschool-curriculum/': ('Homeschool Curriculum to IGCSE and O Level | Valeem',
+       'A Cambridge homeschool curriculum from age 5 to IGCSE and O Level: the stages and ages, why Checkpoint is closed to private candidates, a plan by age.'),
   'guides/igcse-vs-gcse/': ('IGCSE vs GCSE: The Difference for Families Abroad',
        'IGCSE vs GCSE explained: who sets each, 9 to 1 and A* to G grades, what UK universities and IBCC accept, and which suits families in the Gulf.'),
   'guides/o-level-vs-igcse/': ('O Level or IGCSE? A Guide for Pakistani Families',
