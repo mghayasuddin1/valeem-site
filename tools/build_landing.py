@@ -30,6 +30,7 @@ from subject_detail import DETAIL, ANSWER, UPDATED, UPDATED_FOR
 from subject_plan import PLAN, GUIDE_LINKS
 from study_kit import kit_section, has_kit
 from page_looks import LOOKS
+import keyword_pages as KW
 from academic import academic, plain, style as ac_style, QUESTIONS
 
 
@@ -148,7 +149,7 @@ for slug, lvl, name, code, focus, topics, hard in SUBJECTS:
         dt = DETAIL[slug]
         rows_ = ''.join(f'<tr><td>{p}</td><td data-label="Time">{t}</td><td data-label="Marks">{m}</td><td data-label="What it tests">{w}</td></tr>' for p, t, m, w in dt['papers'])
         top = (LOOKS.get(slug) or academic)(dict(slug=slug, name=name, full=full, code=code, detail=dt, plan=PLAN[slug], topics=topics, answer=ANSWER[slug], updated=UPDATED_FOR.get(slug, UPDATED),
-            h1=f'{full} {code} Tuition, Live and One-to-One', crumbs=f'<p class="crumbs"><a href="{B}/">Home</a> / <a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}</p>',
+            h1=KW.P[slug]['h1'] if slug in KW.P else f'{full} {code} Tuition, Live and One-to-One', crumbs=f'<p class="crumbs"><a href="{B}/">Home</a> / <a href="{B}/online-tuition/">Online Tuition</a> / {full} {code}</p>',
             ctas=f'<a class="btn btn-primary" href="#demo" data-cta="hero" data-prog="{prog}">Book a free {name.split(" as a ")[0].split(" Language &")[0]} demo</a>' + ('<a class="btn btn-ghost" href="#study-kit">Free study kit</a>' if has_kit(slug) else '') + WA_BTN,
             table=f'<div class="dates-wrap"><table class="dates stack"><thead><tr><th>Paper</th><th>Time</th><th>Marks</th><th>What it tests</th></tr></thead><tbody>{rows_}</tbody></table></div><p class="note">{dt["note"]} Always check the syllabus for your child\'s exam year.</p>',
             boards=f'{lvl_full} {code}.{boards_txt}', kit=kit_section(slug, full, code)))
@@ -330,6 +331,7 @@ for cc, c in COUNTRIES.items():
       <p class="lede">We teach every IGCSE, O Level and A Level subject. These are the ones families in {c['the']} ask for most.</p>
     </div>
 {subj_links()}
+    {'<p class="note">Looking for maths? See our <a href="' + B + '/online-tuition-uae/maths-tutor/">maths tutor page for the UAE</a>.</p>' if cc == 'AE' else ''}
   </div>
 </section>
 ''' + guide + vet_section(title='Every Teacher Passes Four Checks.') + fees_section() + f'''
@@ -429,6 +431,7 @@ write(f'{R}/online-tuition-saudi-arabia/free-demo/index.html', absimg(html_, 'on
 print('built Saudi free-demo landing page')
 
 exec(open(os.path.join(HERE, 'guides_block.py')).read())
+exec(open(os.path.join(HERE, 'maths_uae.py')).read())
 
 
 # =====================================================================

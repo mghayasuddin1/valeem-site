@@ -73,6 +73,7 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 - Online tuition in Dubai: https://www.valeem.com/online-tuition-uae/dubai/
 - Online tuition in Abu Dhabi: https://www.valeem.com/online-tuition-uae/abu-dhabi/
 - Online tuition in Sharjah: https://www.valeem.com/online-tuition-uae/sharjah/
+- Online maths tutor in the UAE (Cambridge IGCSE 0580 and 0980, Edexcel 4MA1, O Level 4024, A Level 9709, Grades 5 to 8): https://www.valeem.com/online-tuition-uae/maths-tutor/
 - Teach with Valeem: https://www.valeem.com/teach-at-valeem/
 - Valeem in the news (funding, LEAP 2023 Riyadh, IBA Karachi): https://www.valeem.com/in-the-news/
 - Private candidate guide (Saudi Arabia): https://www.valeem.com/online-tuition-saudi-arabia/private-candidate-guide/
@@ -98,9 +99,9 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 - Valeem does not register students for exams; families register with the British Council or another approved centre.
 
 ## Subject pages (one-to-one online tuition)
-- O Level Mathematics (4024), with a free study kit (notes for all 9 topics, 90 original practice questions with worked answers, syllabus checklist, formula sheet): https://www.valeem.com/online-tuition/o-level-mathematics-4024/
+- O Level Mathematics (4024), with a free study kit (notes for all 9 topics, 90 original practice questions with worked answers, syllabus checklist, formula sheet), with June 2026 grade boundaries, a grade checker and June 2027 exam dates: https://www.valeem.com/online-tuition/o-level-mathematics-4024/
 - O Level Additional Mathematics (4037): https://www.valeem.com/online-tuition/o-level-additional-mathematics-4037/
-- O Level Physics (5054): https://www.valeem.com/online-tuition/o-level-physics-5054/
+- O Level Physics (5054), with June 2026 grade boundaries, a grade checker and June 2027 exam dates: https://www.valeem.com/online-tuition/o-level-physics-5054/
 - O Level Chemistry (5070): https://www.valeem.com/online-tuition/o-level-chemistry-5070/
 - O Level Biology (5090): https://www.valeem.com/online-tuition/o-level-biology-5090/
 - O Level Economics (2281): https://www.valeem.com/online-tuition/o-level-economics-2281/
@@ -108,9 +109,9 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 - O Level English Language (1123): https://www.valeem.com/online-tuition/o-level-english-language-1123/
 - O Level Islamiyat (2058): https://www.valeem.com/online-tuition/o-level-islamiyat-2058/
 - O Level Urdu First Language (3247): https://www.valeem.com/online-tuition/o-level-urdu-3247/
-- IGCSE Mathematics (0580), with a free study kit (notes for all 9 topics, 90 original practice questions with worked answers, Core and Extended labelled): https://www.valeem.com/online-tuition/igcse-mathematics-0580/
-- IGCSE Physics (0625; Core or Extended, Paper 6 Alternative to Practical for private candidates), with a free study kit (notes for all 6 topics, 60 original practice questions with worked answers, Core and Extended labelled): https://www.valeem.com/online-tuition/igcse-physics-0625/
-- IGCSE Chemistry (0620; Core or Extended, qualitative analysis notes given in practical papers): https://www.valeem.com/online-tuition/igcse-chemistry-0620/
+- IGCSE Mathematics (0580), with a free study kit (notes for all 9 topics, 90 original practice questions with worked answers, Core and Extended labelled), with June 2026 grade boundaries, a grade checker and June 2027 exam dates: https://www.valeem.com/online-tuition/igcse-mathematics-0580/
+- IGCSE Physics (0625; Core or Extended, Paper 6 Alternative to Practical for private candidates), with a free study kit (notes for all 6 topics, 60 original practice questions with worked answers, Core and Extended labelled), with June 2026 grade boundaries, a grade checker and June 2027 exam dates: https://www.valeem.com/online-tuition/igcse-physics-0625/
+- IGCSE Chemistry (0620; Core or Extended, qualitative analysis notes given in practical papers), with June 2026 grade boundaries, a grade checker and June 2027 exam dates: https://www.valeem.com/online-tuition/igcse-chemistry-0620/
 - IGCSE Biology (0610; 21 topics, Core or Extended): https://www.valeem.com/online-tuition/igcse-biology-0610/
 - IGCSE Computer Science (0478; two written papers, no calculator): https://www.valeem.com/online-tuition/igcse-computer-science-0478/
 - IGCSE Business (0264; replaces Business Studies 0450 from 2027): https://www.valeem.com/online-tuition/igcse-business-0264/
@@ -120,7 +121,7 @@ Online, worldwide. Main regions: Saudi Arabia, United Arab Emirates, Qatar, Kuwa
 - IGCSE Islamiyat (0493): https://www.valeem.com/online-tuition/igcse-islamiyat-0493/
 - IGCSE Urdu as a Second Language (0539): https://www.valeem.com/online-tuition/igcse-urdu-0539/
 - A Level Urdu Language & Literature (9866, replaces 9686 from June 2027, centres in Pakistan only): https://www.valeem.com/online-tuition/a-level-urdu-9866/
-- A Level Mathematics (9709): https://www.valeem.com/online-tuition/a-level-mathematics-9709/
+- A Level Mathematics (9709), with June 2026 grade boundaries, a grade checker and June 2027 exam dates: https://www.valeem.com/online-tuition/a-level-mathematics-9709/
 - A Level Physics (9702): https://www.valeem.com/online-tuition/a-level-physics-9702/
 - A Level Chemistry (9701): https://www.valeem.com/online-tuition/a-level-chemistry-9701/
 - A Level Biology (9700): https://www.valeem.com/online-tuition/a-level-biology-9700/

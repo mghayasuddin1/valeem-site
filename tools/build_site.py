@@ -132,6 +132,7 @@ FOOTER = f'''<footer>
         <li><a href="{B}/homeschool-pathways/">Homeschool Pathways</a></li>
         <li><a href="{B}/online-tuition-saudi-arabia/">Tuition in Saudi Arabia</a></li>
         <li><a href="{B}/online-tuition-uae/">Tuition in the UAE</a></li>
+        <li><a href="{B}/online-tuition-uae/maths-tutor/">Maths tutor in the UAE</a></li>
         <li><a href="{B}/private-candidate-programme/">Private candidates</a></li>
         <li><a href="{B}/guides/">Guides</a></li>
       </ul></div>

@@ -6,6 +6,7 @@ were checked by running them. Subject teachers review them (31 Dec 2026)."""
 import re
 from scenes import scene, S as SCENES, CSS as SCENE_CSS
 import subjects_jan27 as J
+import keyword_pages as KW
 
 FAMILY = {}
 for fam, slugs in {
@@ -176,7 +177,7 @@ def fonts(slug):
 
 
 def style(slug):
-    return fonts(slug) + f'<style>{CSS}{DEPTH}{SCENE_CSS if slug in SCENES else ""}</style>'
+    return fonts(slug) + f'<style>{CSS}{DEPTH}{SCENE_CSS if slug in SCENES else ""}{KW.CSS if slug in KW.P else ""}</style>'
 
 
 def plain(h):
@@ -194,6 +195,7 @@ def bar(papers):
 
 def topic_list(slug, topics):
     n = J.NOTES.get(slug)
+    if slug in KW.P: n = dict(zip(topics, KW.P[slug]['notes'])); assert len(n) == len(KW.P[slug]['notes']), slug
     if not n:
         return '<ul class="ac-topics">' + ''.join(f'<li>{t}</li>' for t in topics) + '</ul>'
     return '<ul class="ac-topics nt">' + ''.join(f'<li><b>{t}</b><span>{n[t]}</span></li>' for t in topics) + '</ul>'
@@ -201,7 +203,7 @@ def topic_list(slug, topics):
 
 def ao(slug):
     """What the marks reward: assessment objective weights from the syllabus."""
-    a = J.AO.get(slug)
+    a = J.AO.get(slug) or KW.P.get(slug, {}).get('ao')
     if not a:
         return ''
     ab = 'about ' if slug.startswith('edexcel') else ''
@@ -235,6 +237,10 @@ def academic(c):
     names = {'exam': ('exam', 'The exam'), 'syllabus': ('syllabus', 'Syllabus'), 'lose': ('lose', 'Lost marks'), 'classes': ('classes', 'How we teach it'), 'kit': ('study-kit', 'Free study kit'),
              'extra': ('about-subject', (d['extra'][0] if 'extra' in d else ''))}
     order = {'science': 'exam extra kit syllabus lose classes', 'maths': 'classes exam kit syllabus lose extra', 'commerce': 'extra exam lose classes syllabus kit', 'reading': 'lose classes exam syllabus extra kit'}[fam].split()
+    if slug in KW.P:  # keyword pages: notes, grade checker and dates right after the exam table
+        S.update(KW.sections(slug, c['full'], c['code']))
+        names.update(grades=('grades', 'Grade checker'), dates=('dates', 'June 2027 dates'), guide=('guide', 'Topic notes'))
+        order = ['exam', 'grades', 'syllabus', 'guide', 'kit', 'dates'] + [o for o in order if o not in ('exam', 'syllabus', 'kit')]
     order = [o for o in order if S[o]]
     nav = ''.join(f'<li><a href="#{names[o][0]}">{names[o][1]}</a></li>' for o in order) + '<li><a href="#faqs">Questions</a></li><li><a href="#demo" data-cta="contents">Free demo</a></li>'
     return f'''{style(slug)}<div class="ac f-{fam}">{hero}

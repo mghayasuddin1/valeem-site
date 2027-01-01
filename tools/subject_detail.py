@@ -370,3 +370,9 @@ ANSWER = {
 # 17 more subjects, 1 January 2027
 import subjects_jan27 as _J  # noqa
 DETAIL.update(_J.DETAIL); ANSWER.update(_J.ANSWER); UPDATED_FOR.update(_J.UPDATED_FOR)
+
+# Keyword cycle 2, 2 January 2027
+import keyword_pages as _K  # noqa
+for _s, _p in _K.P.items():
+    DETAIL[_s] = {**DETAIL[_s], 'faq': list(DETAIL[_s]['faq']) + _p['faq']}
+    UPDATED_FOR[_s] = '2 January 2027'

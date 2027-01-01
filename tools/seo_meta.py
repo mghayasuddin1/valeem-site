@@ -130,6 +130,11 @@ for slug, (short, full) in SUBJ.items():
     if len(d) > 155: d = f'{name} ({code}) one-to-one online tuition with a vetted teacher. Past papers and classes in your time zone. Free demo.'
     META[f'online-tuition/{slug}/'] = (t, d)
 
+from keyword_pages import P as _KW  # noqa
+for s_, p_ in _KW.items():
+    META[f'online-tuition/{s_}/'] = (p_['title'], p_['desc'])
+META['online-tuition-uae/maths-tutor/'] = ('Maths Tutor in the UAE | Online, One to One | Valeem', 'Online maths tutor for students in Dubai, Abu Dhabi and across the UAE. IGCSE, Edexcel, O Level and A Level, one to one. Free demo class.')
+
 EXTRA = {}  # pages added by other builders register here via tools/seo_meta_extra.py if present
 try:
     sys.path.insert(0, str(pathlib.Path(__file__).parent))

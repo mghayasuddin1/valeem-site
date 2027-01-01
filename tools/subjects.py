@@ -87,3 +87,7 @@ SUBJECTS = [
 # 17 more subjects, 1 January 2027
 from subjects_jan27 import SUBJECTS as _JAN27  # noqa
 SUBJECTS += _JAN27
+
+# Keyword cycle 2: fuller topic list for A Level Maths
+import keyword_pages as _K  # noqa
+SUBJECTS = [(*x[:5], _K.P[x[0]]['topics'], x[6]) if 'topics' in _K.P.get(x[0], {}) else x for x in SUBJECTS]
