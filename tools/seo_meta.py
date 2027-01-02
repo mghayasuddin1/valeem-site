@@ -135,6 +135,8 @@ for slug, (short, full) in SUBJ.items():
 from keyword_pages import P as _KW  # noqa
 for s_, p_ in _KW.items():
     META[f'online-tuition/{s_}/'] = (p_['title'], p_['desc'])
+META['online-tuition/free-study-kits/'] = ('Free O Level, IGCSE & A Level Notes and Tests | Valeem',
+  'Free study kits for 28 subjects: short notes, topic tests with answers, syllabus checklists and formula sheets. Original questions. No sign-up.')
 META['online-tuition-uae/maths-tutor/'] = ('Maths Tutor in the UAE | Online, One to One | Valeem', 'Online maths tutor for students in Dubai, Abu Dhabi and across the UAE. IGCSE, Edexcel, O Level and A Level, one to one. Free demo class.')
 
 EXTRA = {}  # pages added by other builders register here via tools/seo_meta_extra.py if present

@@ -134,6 +134,7 @@ FOOTER = f'''<footer>
         <li><a href="{B}/online-tuition-uae/">Tuition in the UAE</a></li>
         <li><a href="{B}/online-tuition-uae/maths-tutor/">Maths tutor in the UAE</a></li>
         <li><a href="{B}/private-candidate-programme/">Private candidates</a></li>
+        <li><a href="{B}/online-tuition/free-study-kits/">Free study kits</a></li>
         <li><a href="{B}/guides/">Guides</a></li>
       </ul></div>
       <div><h4>Valeem</h4><ul>
