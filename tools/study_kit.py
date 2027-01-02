@@ -39,10 +39,18 @@ _JAN27 = {
     'o-level-urdu-3247': ('https://www.cambridgeinternational.org/Images/721463-2027-syllabus.pdf', 'Cambridge 3247 syllabus, 2027'),
 }
 REVIEWED.update({k: ('the Valeem team', '2 January 2027') + v for k, v in _JAN27.items()})
-IN_REVIEW = {}  # slug: (syllabus URL, name) for a kit that is live before its review; the page then says so
-SHEET_NAME = {k: 'Quick reference sheet' for k in ('o-level-urdu-3247', 'o-level-english-language-1123', 'igcse-english-second-language-0510', 'o-level-islamiyat-2058', 'o-level-pakistan-studies-2059')}
+IN_REVIEW = {
+    'a-level-accounting-9706': ('https://www.cambridgeinternational.org/Images/697417-2026-2028-syllabus.pdf', 'Cambridge 9706 syllabus, 2026 to 2028'),
+    'a-level-business-9609': ('https://www.cambridgeinternational.org/Images/697371-2026-2028-syllabus.pdf', 'Cambridge 9609 syllabus, 2026 to 2028'),
+    'a-level-computer-science-9618': ('https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf', 'Cambridge 9618 syllabus, 2027 to 2029'),
+    'edexcel-igcse-biology-4bi1': ('https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Biology/2017/specification-and-sample-assessments/international-gcse-biology-2017-specification1.pdf', 'Pearson Edexcel 4BI1 specification'),
+    'edexcel-igcse-chemistry-4ch1': ('https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chemistry/2017/specification-and-sample-assessments/international-gcse-chemistry-2017-specification.pdf', 'Pearson Edexcel 4CH1 specification'),
+    'edexcel-igcse-physics-4ph1': ('https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Physics/2017/specification-and-sample-assessments/international-gcse-physics-2017-specification.pdf', 'Pearson Edexcel 4PH1 specification'),
+}  # slug: (syllabus URL, name) for a kit that is live before its review; the page then says so
+SHEET_NAME = {k: 'Quick reference sheet' for k in ('o-level-urdu-3247', 'o-level-english-language-1123', 'igcse-english-second-language-0510', 'o-level-islamiyat-2058', 'o-level-pakistan-studies-2059', 'a-level-computer-science-9618')}
 # Formula sheet subtitle where the exam gives no list
-FS_SUB = {**{k: 'The facts to have at your fingertips' for k in _JAN27}, 'igcse-physics-0625': 'Learn these by heart: the exam expects you to recall them'}
+FS_SUB = {**{k: 'The facts to have at your fingertips' for k in _JAN27}, 'igcse-physics-0625': 'Learn these by heart: the exam expects you to recall them',
+          'a-level-accounting-9706': 'Learn these by heart: they are not printed in the exam'}
 
 
 def inl(s):

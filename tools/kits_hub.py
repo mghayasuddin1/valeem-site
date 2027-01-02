@@ -30,7 +30,7 @@ s.onclick=function(){a.hidden=false;s.hidden=true};b.querySelector('.nx').onclic
 var f=d.querySelectorAll('.sk-f button'),g=d.querySelectorAll('.sk-g');f.forEach(function(x){x.onclick=function(){f.forEach(function(y){y.setAttribute('aria-pressed',y==x)});g.forEach(function(y){y.hidden=x.dataset.l&&x.dataset.l!=y.dataset.l})}})})();</script>""" % json.dumps(_try, ensure_ascii=False).replace('</', '<\\/')
 _q = [
  ('Are the study kits really free?', 'Yes. You can read every note and try every question on the page. There is no sign-up, and no payment.'),
- ('Who writes and checks them?', f'Valeem writes them from the official Cambridge and Pearson syllabuses. The Valeem team then reviews each kit, and its page shows the review date. If you find a mistake, tell us on WhatsApp.'),
+ ('Who writes and checks them?', f'Valeem writes them from the official Cambridge and Pearson syllabuses. The Valeem team then reviews each kit. The page shows the review date, or says that the review is still in progress. If you find a mistake, tell us on WhatsApp.'),
  ('Are these past paper questions?', 'No. Every question is original, written for the kit. Use the kit to learn a topic, then practise with official past papers from Cambridge or Pearson.'),
  ('Can I print or download a kit?', 'The kits are web pages, so that your ticks and scores can be saved on your device. You can print a page from your browser after you open the parts that you need.'),
  ('Will my ticks and scores be saved?', 'Yes, in the browser that you used, on that device only. Valeem does not receive them. They go if you clear your browser data.'),
