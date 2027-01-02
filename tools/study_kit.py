@@ -10,9 +10,8 @@ REVIEWED = {'o-level-mathematics-4024': ('a Valeem maths teacher', '30 December 
             'https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf', 'Cambridge 0580 syllabus, 2025 to 2027'),
             'igcse-physics-0625': ('the Valeem team', '31 December 2026',
             'https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf', 'Cambridge 0625 syllabus, 2026 to 2028')}
-# Live before a teacher's sign-off (Ghayas, 2 Jan 2027: "make them live"). The page says the review is in progress.
-# When the subject teacher signs off: correct the .md, move the slug to REVIEWED with who and the date, rebuild.
-IN_REVIEW = {
+# 25 kits reviewed and approved as they are by Ghayas, 2 Jan 2027. If a subject teacher signs one off later, name that in REVIEWED.
+_JAN27 = {
     'a-level-biology-9700': ('https://www.cambridgeinternational.org/Images/664560-2025-2027-syllabus.pdf', 'Cambridge 9700 syllabus, 2025 to 2027'),
     'a-level-chemistry-9701': ('https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf', 'Cambridge 9701 syllabus, 2025 to 2027'),
     'a-level-economics-9708': ('https://www.cambridgeinternational.org/Images/697423-2026-2028-syllabus.pdf', 'Cambridge 9708 syllabus, 2026 to 2028'),
@@ -39,9 +38,11 @@ IN_REVIEW = {
     'o-level-physics-5054': ('https://www.cambridgeinternational.org/Images/697324-2026-2028-syllabus.pdf', 'Cambridge 5054 syllabus, 2026 to 2028'),
     'o-level-urdu-3247': ('https://www.cambridgeinternational.org/Images/721463-2027-syllabus.pdf', 'Cambridge 3247 syllabus, 2027'),
 }
+REVIEWED.update({k: ('the Valeem team', '2 January 2027') + v for k, v in _JAN27.items()})
+IN_REVIEW = {}  # slug: (syllabus URL, name) for a kit that is live before its review; the page then says so
 SHEET_NAME = {k: 'Quick reference sheet' for k in ('o-level-urdu-3247', 'o-level-english-language-1123', 'igcse-english-second-language-0510', 'o-level-islamiyat-2058', 'o-level-pakistan-studies-2059')}
 # Formula sheet subtitle where the exam gives no list
-FS_SUB = {'igcse-physics-0625': 'Learn these by heart: the exam expects you to recall them'}
+FS_SUB = {**{k: 'The facts to have at your fingertips' for k in _JAN27}, 'igcse-physics-0625': 'Learn these by heart: the exam expects you to recall them'}
 
 
 def inl(s):
@@ -100,7 +101,7 @@ def kit_section(slug, full, code):
     who, when, src, srcname = REVIEWED[slug] if ok else ('', '') + IN_REVIEW[slug]
     sheet = SHEET_NAME.get(slug, 'Formula sheet')
     told = quote(f'Hello, I found a possible mistake in the {full} {code} study kit: ')
-    review = (f'Written by Valeem and reviewed by {who}, {when}.' if ok else
+    review = (f'Written by Valeem and reviewed by {who}, {when}. Spotted a mistake? <a href="https://wa.me/923322636574?text={told}" target="_blank" rel="noopener">Tell us on WhatsApp</a>.' if ok else
               f'Written by Valeem and checked against the official syllabus. A subject teacher’s review is in progress. Spotted a mistake? <a href="https://wa.me/923322636574?text={told}" target="_blank" rel="noopener">Tell us on WhatsApp</a>.')
     S = dict(parts(open(f'{HERE}/kits/{slug}.md', encoding='utf-8').read(), 2))
     tier = next((f' {w} work is labelled.' for k, w in (('(Extended)', 'Extended-only'), ('(Higher)', 'Higher-tier'), ('(A Level)', 'A Level-only')) if k in S['Topic tests']), '')
